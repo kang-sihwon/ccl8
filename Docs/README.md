@@ -9,6 +9,7 @@
 | 제작 목표, 확정 범위, 역할 분담을 확인할 때 | [Direction](Direction.md) |
 | 플레이 흐름, 전투, 콘텐츠 기획을 다룰 때 | [GameDesign](GameDesign.md) |
 | 그래픽 스타일, 지도 제작 기준과 채택 시안을 다룰 때 | [ArtDirection](ArtDirection.md) |
+| 벨레스·타르넬·로덴의 길별 몬스터, 세력권과 권장 레벨을 찾을 때 | [테른 강 유역 몬스터 분포도와 배치표](ArtDirection/EtherWorldMap/Atlas/VelesTarnelRoden-v1/EncounterAtlas/index.html) |
 | 세계관과 시나리오를 다룰 때 | [NarrativeConcept](NarrativeConcept.md) |
 
 ## 시스템

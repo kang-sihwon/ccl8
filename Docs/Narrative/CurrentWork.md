@@ -2,6 +2,8 @@
 
 ## 현재 결과와 다음 선택
 
+[테른 강 유역 몬스터 분포도와 배치표](../ArtDirection/EtherWorldMap/Atlas/VelesTarnelRoden-v1/EncounterAtlas/index.html)는 세 도시와 강변·항로·유역 곁길의 배치 후보다. 기존 생활권의 수량과 위치를 따르고 연결로 조우와 세부 지역 레벨을 제안한다. [독립 재검토](Reviews/2026-11-29-tern-encounter-atlas-review.html)는 PASS이며, 실제 이동과 난도는 플레이 검증 전이다.
+
 [타르넬 사람과 집](Drafts/2026-10-31-ether-taiga-dawn/2026-11-28-tarnel-households/index.html)은 높은 시장단 555가구, 운반꾼 동네 274가구, 나루 위 집터 138가구의 주민 3,200명을 다룬다. Codex가 [기존 NPC 23명의 상세 생애](Drafts/2026-10-31-ether-taiga-dawn/2026-11-28-tarnel-households/people.html)와 나머지 주민 3,178명의 외모·개인사를 작성했다. [독립 재검토](Reviews/2026-11-29-tarnel-households-review.html)에서 PASS를 받았고 개별 인물 설정은 제작 후보다. [결정 78](../decisions/0078-tarnel-council-hearing.html)로 델마·베니크·팔도의 시의원 겸직과 장날 청원에서 내는 의견을 정했다.
 
 [결정 74](../decisions/0074-regional-officeholders.html)로 [세력별 주요 인물 24명](Drafts/2026-10-31-ether-taiga-dawn/2026-11-28-faction-figures.html#representation)을 확정했다. [지역 스토리와 대본](Drafts/2026-10-31-ether-taiga-dawn/2026-11-28-regional-officeholder-scenes.html)은 타르넬·로덴부터 동부 평야의 곡물 방출, 니베르 구조와 세라디온 귀환까지 해당 원고와 연결한다. [독립 재검토](Reviews/2026-11-28-regional-officeholder-adoption-review.html)에서 북부 합류 시점과 아르베나 구조 선택을 확인했다.
