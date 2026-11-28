@@ -6,6 +6,7 @@ Orbis의 그래픽 스타일을 ccl8의 마을, 전투 구간, 보스 공간에 
 
 | 문서 | 읽는 때 |
 |---|---|
+| [타르넬 NPC 23명 실사 시안](ArtDirection/TarnelResidents-2026-11-29/index.html) | 첫 기항 배역의 얼굴·전신·실내 전신과 일터에서 보이는 버릇을 인물별로 확인할 때 |
 | [벨레스 자연환경 사진 자료집](ArtDirection/VelesNature-2026-11-26/index.html) · [장면별 배치 제안](ArtDirection/VelesNature-2026-11-26/README.md) | 나루에서 상류 개울까지 실제 자연, 게임, 벨레스 화면을 비교하고 나무와 관목을 어디에 모을지 정할 때 |
 | [중세 주거 건축 도감](ArtDirection/MedievalDwellings-2026-11-26/README.md) · [사진 갤러리](ArtDirection/MedievalDwellings-2026-11-26/index.html) | 유럽과 지중해의 농가·점포 주택·저택·거주용 성 109곳에서 집의 평면, 지붕선과 규모를 비교할 때 |
 | [벨레스 B안 건축 키트 비교](ArtDirection/VelesBuildingKits-2026-11-18.md) | 조사한 16종 중 제외 9종의 사유와 남은 7종의 공방·주택 활용안을 비교할 때 |
