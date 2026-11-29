@@ -64,6 +64,7 @@
 | 화면을 읽고 사용하는 데 생긴 문제 | UI/UX Reviewer | 레이아웃 시안은 Graphic Designer, 화면 구조·위젯 설계는 ccl8-design, 실제 동작은 ccl8-verify |
 | 전투 규칙·성장·보상의 기획 | Game Designer Assistant | UE 책임·수명·인터페이스는 ccl8-design |
 | 몬스터의 전투 역할과 조우 | Game Designer Assistant | 서식·분포는 Worldbuilding Studio와 Map Maker, 기원·전승은 Mythology Creator, 외형은 Concept Art Creator |
+| 레퍼런스 건물을 UE 레벨에 조립 | ccl8-modular-building | 양식 조사는 Reference Research, 건물 콘셉트는 Concept Art Creator, 배치 위치는 Map Maker, 보행·시야 확인은 ccl8-verify |
 | 게임 화면 만들기 | ccl8-design(화면 구조·위젯 설계와 구현) | 레이아웃 시안·아이콘·표기 체계는 Graphic Designer, 사용성 검토는 UI/UX Reviewer, 실제 동작은 ccl8-verify |
 | 장면·대사 결과물이 중심이고 세계 설정도 바뀜 | Creative Fiction Writer | 세력·생활·지리의 인과와 변경 영향은 Worldbuilding Studio |
 
@@ -80,6 +81,7 @@
 | 지도·배치 도안 | `Docs/ArtDirection/EtherWorldMap/`의 좌표 자료와 `Atlas/` 뷰어. 생성·검사 스크립트는 `Tools/WorldBuilding/` | 화풍·UI는 [결정 46](../decisions/0046-unified-map-v2-adoption.md), 이미지 추가 제작 중단과 좌표 도안 활용은 [결정 55](../decisions/0055-map-art-reference-handoff.md)·[결정 56](../decisions/0056-map-reference-cleanup.md)을 따른다 |
 | 전투·조우·성장·보상 기획 | 초안은 [GameDesign](../GameDesign.md), 승인한 규칙·수치는 해당 Foundation 문서 | GameDesign에서 확정이라 적지 않은 규칙은 AI 초안이다. 확정은 사용자 승인 뒤 결정으로 기록한다 |
 | 화면·사용 흐름 검토 | 대화의 지적 목록. 기준은 [UIFoundation](../UIFoundation.md) | 화면 수정은 수정 요청이 있을 때 한다 |
+| UE 건물 조립 | 조립 명세 JSON과 레퍼런스·캡처 비교는 `Docs/ArtDirection/<주제>-<YYYY-MM-DD>/` 세트에 두고 `index.html`로 보인다. 측정·조립·검사 스크립트는 `Tools/WorldBuilding/`, 측정값·실행 결과는 다시 만들 수 있는 `Saved/WorldBuilding/<작업>/`, 검증 증거는 `Saved/Tests/` | 건물 외형은 사용자 검토가 필요하다. 레벨 반영 범위는 [Coding](../Coding.md)의 파일 경계를 따른다 |
 | 다중 출처 조사 | 서사 레퍼런스는 `Docs/Narrative/Research/`, 시각·에셋 조사는 `Docs/ArtDirection/`, 도구 조사는 `Docs/AgentToolingResearch/`. 여러 세션에 걸친 진행은 `Docs/Work/` 지도 | 조사는 판단 근거다. 채택은 해당 분야의 승인 절차를 따른다 |
 | 음악·스토리보드 등 정한 위치가 없는 결과 | [ccl8-docs](../../.agents/skills/ccl8-docs/SKILL.md)로 소유 문서와 위치를 먼저 정한다 | 소유 문서가 정한 절차 |
 
@@ -92,6 +94,7 @@
 | 버그 원인 추적 | [ccl8-debug](../../.agents/skills/ccl8-debug/SKILL.md) | 재현·가설·수정 확인 |
 | 코드 검토 | [ccl8-review](../../.agents/skills/ccl8-review/SKILL.md) | 규칙·사양에 맞는지 검토 |
 | 실제 게임 실행 확인 | [ccl8-verify](../../.agents/skills/ccl8-verify/SKILL.md) | 화면·코드만으로 확인할 수 없는 동작 검증 |
+| 모듈 부재로 건물 조립 | [ccl8-modular-building](../../.agents/skills/ccl8-modular-building/SKILL.md) | 부재 측정·조립 명세·전용 맵 조립·검사 |
 | 일반 문서 저장·정리 | [ccl8-docs](../../.agents/skills/ccl8-docs/SKILL.md), [ccl8-writing](../../.agents/skills/ccl8-writing/SKILL.md) | 문서 소유·등록과 문장 검토 |
 | 코드 위치·호출 관계 | [graft](../../.agents/skills/graft/SKILL.md) | 해당 코드 작업의 읽기 도구 |
 | 스킬·에이전트 지침 작성 | [writing-for-agents](../../.agents/skills/writing-for-agents/SKILL.md) | 선택 조건과 실행 지침을 명료하게 작성 |

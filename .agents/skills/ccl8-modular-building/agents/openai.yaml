@@ -1,0 +1,4 @@
+interface:
+  display_name: "ccl8 Modular Building"
+  short_description: "레퍼런스 건물을 모듈 부재로 UE 레벨에 조립·검사"
+  default_prompt: "$ccl8-modular-building 레퍼런스 건물을 정하고 부재 측정·조립 명세·전용 맵 조립·검사까지 진행해줘."
