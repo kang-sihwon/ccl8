@@ -150,4 +150,5 @@ new ResizeObserver(resize).observe(canvas);
 resize();fit();info(0,0,locations.get('V01'));
 const query=new URLSearchParams(location.search);
 if(query.has('id')&&locations.has(query.get('id'))){const p=locations.get(query.get('id'));goto(p.x,p.y,p,p.level)}
+else if(query.get('x')?.trim()&&query.get('y')?.trim()){goto(Number(query.get('x')),Number(query.get('y')))}
 

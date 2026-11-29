@@ -26,7 +26,8 @@ function showArea(code){
 }
 function pick(row,changeArea=false){
  selected=row;
- if(changeArea||area==="all"){area=row.area;close=false;$("filter").value=area;}
+ if(changeArea||area==="all"||area!==row.area){area=row.area;close=false;$("filter").value=area;}
+ if(["VT","TR","X"].includes(row.area))close=true;
  render();
 }
 function bounds(){
@@ -35,6 +36,10 @@ function bounds(){
    return [x-half*1.4,y-half,x+half*1.4,y+half];
  }
  return sectors[area][3];
+}
+function passageTile([x,y]){
+ const i=Math.floor((x-atlas.origin[0])/atlas.size[0]), j=Math.floor((y-atlas.origin[1])/atlas.size[1]);
+ return [i,j].join("_");
 }
 function renderMap(){
  const svg=$("map");svg.replaceChildren();
@@ -60,6 +65,20 @@ function renderMap(){
  if(large){
    const [l,b,r,t]=geo.limits,[x,y]=screen([l,t]);
    g.append(node("image",{x,y,width:(r-l)*s,height:(t-b)*s,href:"../TernBasin377/relief.webp",preserveAspectRatio:"none",opacity:.53}));
+ }
+ if(close){
+   // 원본 타일의 제목과 눈금을 잘라 내고 지형 도곽만 세계 격자에 맞춘다.
+   const size=atlas.size, origin=atlas.origin;
+   for(let i=Math.floor((worldLeft-origin[0])/size[0]);i<=Math.floor((worldRight-origin[0])/size[0]);i++){
+     for(let j=Math.floor((worldBottom-origin[1])/size[1]);j<=Math.floor((worldTop-origin[1])/size[1]);j++){
+       const tile=atlas.tiles[i+"_"+j];
+       if(!tile||!["VT","TR"].includes(tile.region))continue;
+       const [x,y]=screen([origin[0]+i*size[0],origin[1]+(j+1)*size[1]]);
+       const frame=node("svg",{x,y,width:size[0]*s,height:size[1]*s,viewBox:"48 86 1084 1160",overflow:"hidden",preserveAspectRatio:"none","data-passage-tile":i+"_"+j});
+       frame.append(node("image",{href:"../TernPassage/"+tile.url,width:1180,height:1344}));
+       g.append(frame);
+     }
+   }
  }
  const step=[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].find(n=>n*s>=67)||50000;
  const axisValue=v=>large?String(v/1000):number(v);
@@ -92,6 +111,30 @@ function renderMap(){
      if(["walk","back","detour","haul","road","retreat"].includes(d.kind))line(d.p,d.kind==="back"?"#4e795e":"#846c54",1.7,{"stroke-dasharray":d.kind==="detour"?"3 4":"none"});
    }
  }
+ if(close){
+   for(const plan of localPlans){
+     const [, ,x,y]=plan.site;
+     if(x<worldLeft-220||x>worldRight+220||y<worldBottom-220||y>worldTop+220)continue;
+     for(const lane of plan.lanes)line(lane,"#947f5a",3.5);
+     for(const [wx,wy,w,h,angle] of [...plan.fields,...plan.homes]){
+       const [px,py]=screen([wx,wy]);
+       g.append(node("rect",{x:-w*s/2,y:-h*s/2,width:w*s,height:h*s,transform:"translate("+px+" "+py+") rotate("+(-angle*180/Math.PI)+")",fill:w>32?"#cebf83":"#a69279",stroke:"#776b5d","stroke-width":.8}));
+     }
+     for(const [name,wx,wy,r] of plan.land){
+       const [px,py]=screen([wx,wy]);
+       g.append(node("circle",{cx:px,cy:py,r:Math.max(2,r*s),fill:"#abb39a","fill-opacity":.65,stroke:"#697763"}));
+       g.append(node("text",{x:px+4,y:py-4,"font-size":11,fill:"#27372d",stroke:"#fbfaf0","stroke-width":2.8,"paint-order":"stroke","data-landmark":name},name));
+     }
+   }
+ }
+ svg.onclick=e=>{
+   if(e.target.closest(".marker"))return;
+   const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+   if(!inPlot([local.x,local.y]))return;
+   const point=[cx+(local.x-left-pw/2)/s,cy-(local.y-plotTop-ph/2)/s];
+   if(stageAt(...point)>377)return;
+   selected={id:"",point,area,name:"선택 좌표",unassigned:true};close=true;render();
+ };
  for(const points of atlas.paths.boat)line(points,"#137783",large?3:2.3);
  for(const points of atlas.paths.road)line(points,"#77543a",large?1.6:2.2,{"stroke-dasharray":"5 4"});
  for(const row of placements){
@@ -113,13 +156,14 @@ function renderMap(){
    for(const [key,name,lv,p] of cityPins)pins.push({point:p,title:name+" "+lv,type:"civic",fn:()=>showArea(key),city:true});
  }
  for(const row of placements){
-   if(row.area!==area&&!(area==="all"&&["VT","TR","X"].includes(row.area)))continue;
+   if(!close&&row.area!==area&&!(area==="all"&&["VT","TR","X"].includes(row.area)))continue;
    if(close&&row!==selected&&!inPlot(screen(row.point)))continue;
    const title=mapNames[row.id]||row.name;
    const activePoint=row.id==="RU2"&&$("phase").value!=="entry"?row.route.at(-1):row.point;
    pins.push({point:activePoint,title:title+" "+row.level,type:row.type,fn:()=>pick(row),chosen:row===selected,full:row.name});
  }
  // 표식은 원좌표에 고정하고 겹치는 글자만 인출선으로 옮긴다.
+ if(selected?.unassigned)pins.push({point:selected.point,title:"선택 좌표",type:"civic",chosen:true,fn:()=>{}});
  const labels=[];
  pins.sort((a,b)=>Number(Boolean(b.chosen))-Number(Boolean(a.chosen)));
  for(const p of pins){
@@ -154,14 +198,23 @@ function render(){
  const card=$("card");card.replaceChildren();
  if(selected){
    const r=selected;
-   const meta=document.createElement("p");meta.className="meta";meta.textContent=r.id+" · 동/북 "+coord(r.point)+" m";
+   const detailLink=document.createElement("a"),tile=passageTile(r.point),sourceTile=atlas.tiles[tile];
+   if(sourceTile&&["VT","TR"].includes(sourceTile.region)){
+     detailLink.href="../TernPassage/index.html?tile="+tile+"&mode="+(["VT1","TR1"].includes(r.id)?"boat":"road");
+     detailLink.textContent="이 타일과 이웃 도면 보기";
+   }else{
+     const site=sites.find(s=>s[0]===r.id);
+     detailLink.href="../TernBasin377/index.html?"+(site?"id="+site[0]:"x="+r.point[0]+"&y="+r.point[1]);
+     detailLink.textContent="유역 상세 원도에서 보기";
+   }
+   const meta=document.createElement("p");meta.className="meta";meta.textContent=(r.id?r.id+" · ":"")+"동/북 "+coord(r.point)+" m";
    if(r.id==="RU2"&&$("phase").value!=="entry")meta.textContent+=" · 차단 뒤 "+coord(r.route.at(-1))+" m";
-   const title=document.createElement("h3");title.textContent=r.name+" · Lv."+r.level;
-   const info=document.createElement("p");info.textContent=r.owner+" · "+r.members;
-   const note=document.createElement("p");note.textContent=r.encounter;
-   const scale=button(close?"권역으로 돌아가기":"선택 좌표 확대",()=>{close=!close;render();});scale.className="action";
+   const title=document.createElement("h3");title.textContent=r.unassigned?r.name:r.name+" · Lv."+r.level;
+   const info=document.createElement("p");info.textContent=r.unassigned?"이 좌표의 개별 몬스터·세력·레벨 배치는 미지정이다. 주변의 표식을 누르면 해당 무리의 배치를 확인할 수 있다.":r.owner+" · "+r.members;
+   const note=document.createElement("p");note.textContent=r.encounter||"";
+   const scale=button(close?"권역으로 돌아가기":"선택 좌표 확대",()=>{if(r.unassigned){showArea(area);return;}close=!close;render();});scale.className="action";
    const target=document.createElement("a");target.href="#row-"+r.id;target.textContent="배치표에서 보기";
-   card.append(meta,title,info,note,scale," ",target);
+   card.append(meta,title,info,note,scale);if(!r.unassigned)card.append(" ",target);card.append(document.createElement("br"),detailLink);
  }else{
    const h=document.createElement("h3");h.textContent="이 지도에서 찾기";
    const p=document.createElement("p");p.textContent=area==="all"?"숲문에서 수원 공동, 어살에서 높은 운반길, 배수굴에서 제방까지 권역별로 살펴볼 수 있다.":"표식 옆 숫자는 길의 권장 레벨이다. 표식이나 아래 장소를 골라 개체와 접근 조건을 확인한다.";
