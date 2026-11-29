@@ -721,3 +721,134 @@ Framing: phone held at eye level, waist-up, face, hands and the action clearly v
 Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
 Landscape 3:2. No text, letters, logo, watermark or border.
 ```
+
+## 2026-11-29 다시 만든 지시문
+
+[README](README.md#2026-11-29-다시-만든-것)의 재생성에 실제로 넘긴 지시문이다. 감싸는 지시는 [세브린 지시문](../Sevrin/prompts.md#실행-방법)과 같다. 참조가 없는 작업은 참조 줄을 `Do not pass any referenced_image_paths.`로 바꿨다. 위의 켈·피아 지시문과 미라·에다 얼굴 기준 지시문은 첫 생성 기록으로 남긴다.
+
+| 파일 | 참조 |
+|---|---|
+| mira/r01-face.png | 기존 mira/r01-face.png, 기존 mira/s03-habit.png |
+| eda/r01-face.png | 기존 eda/r01-face.png, 기존 eda/s03-habit.png |
+| kel/r01-face.png | 없음 |
+| kel/s01-body-ref.png | kel/r01-face.png |
+| kel/s02-room-fullbody.png | kel/r01-face.png, kel/s01-body-ref.png |
+| kel/s03-habit.png | kel/r01-face.png |
+| pia/r01-face.png | 없음 |
+| pia/s01-body-ref.png | pia/r01-face.png |
+| pia/s02-room-fullbody.png | pia/r01-face.png, pia/s01-body-ref.png |
+| pia/s03-habit.png | pia/r01-face.png |
+
+참조의 `기존`은 다시 만들기 전 파일이고, 나머지는 이번에 새로 만든 같은 인물의 파일이다. 켈의 전신 기준은 처음에 다른 인물과 같은 비율 문장(`about 7.7 heads tall`)으로 만들었지만 약 6.5등신이 나와 아래 지시문으로 다시 만들었다. 표정집 지시문은 [Expressions/prompts.txt](../Expressions/prompts.txt)에 있다.
+
+### mira/r01-face
+```text
+Clean identity reference photo of the same woman as in the reference images: Mira, 34, a cooper. Keep her face, age, skin tone, eye color, copper-tinged auburn curly hair tied at the nape, and the cluster of light freckles across the bridge of her nose exactly as they are.
+Close head-and-shoulders portrait: the frame is cropped at the upper chest just below the collarbones, the head fills most of the frame with only a little space above the hair. This is NOT a full-body or half-body photo: no waist, no hands, no apron bib below the chest.
+Front view, looking straight into the camera, neutral relaxed expression with the mouth closed. An ordinary, non-model face with natural asymmetry. Clothing visible at the shoulders: linen shirt and the shoulder straps of a heavy canvas work apron.
+Plain light-grey seamless studio backdrop. Soft, even front light, no strong shadows, neutral white balance. Natural real skin, soft natural processing, no HDR, no sharpening, no grain, no beauty retouching.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### eda/r01-face
+```text
+Clean identity reference photo of the same woman as in the reference images: Eda, 46, a boatwright. Keep her face, age, skin tone, ash-blonde hair cut short at cheek height, blue eyes with fine sun creases at the corners, and narrow chin exactly as they are.
+Close head-and-shoulders portrait: the frame is cropped at the upper chest just below the collarbones, the head fills most of the frame with only a little space above the hair. This is NOT a full-body or half-body photo: no waist, no hands, no apron bib below the chest.
+Front view, looking straight into the camera, neutral relaxed expression with the mouth closed. An ordinary, non-model face with natural asymmetry. Clothing visible at the shoulders: canvas work shirt and the shoulder straps of a leather work apron.
+Plain light-grey seamless studio backdrop. Soft, even front light, no strong shadows, neutral white balance. Natural real skin, soft natural processing, no HDR, no sharpening, no grain, no beauty retouching.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### kel/r01-face
+```text
+Clean identity reference photo of a real person: Kel, 28, a man, landing porter at a river village. An ordinary, plain, non-model working man's face, the kind of face you pass at a market without noticing: not handsome, not an actor, not a fitness model, no chiseled cheekbones, no intense or smouldering look. Slightly heavy, broad features: a wide fleshy nose, small deep-set eyes, a thick neck, ruddy weathered skin. Thick, strongly waved dark brown hair, a little untidy. A short beard trimmed close on the chin so that a deep vertical cleft in the middle of the chin is clearly visible, splitting the chin tip in two.
+Build: the tallest of the villagers, a very broad back, long from shoulders to waist, a thick neck, heavy and strong.
+Close head-and-shoulders portrait: the frame is cropped at the upper chest just below the collarbones, the head fills most of the frame with only a little space above the hair. This is NOT a full-body or half-body photo: no waist, no hands, no apron bib below the chest.
+Front view, looking straight into the camera, neutral relaxed expression with the mouth closed. Clothing visible at the shoulders: an ordinary mustard-yellow wool waistcoat that covers BOTH shoulders and the whole chest, buttoned at the front; on top of it, ONE thick quilted cloth pad is stitched onto the LEFT shoulder only, its weave pressed flat and slightly shiny from carrying loads; linen shirt with rolled sleeves, dark trousers, boots.
+Plain light-grey seamless studio backdrop. Soft, even front light, no strong shadows, neutral white balance. Natural real skin, soft natural processing, no HDR, no sharpening, no grain, no beauty retouching.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### kel/s01-body-ref
+```text
+Clean full-body identity reference photo of the same person as in the reference image: Kel, 28, a man, landing porter. Keep the face, age, hair and features exactly as in the reference: an ordinary, plain, non-model face with slightly heavy broad features and a wide nose, thick strongly waved dark brown hair, a short close-trimmed beard with a deep vertical cleft in the middle of the chin clearly visible.
+Body: 185 cm tall and 91 kg; the tallest of the villagers, a very broad back, long from shoulders to waist, a thick neck, heavy and strong. He is a TALL man, not a stocky one: his whole height equals 7.7 times his head height (crown of the hair to the chin), so his head looks small for his big frame. Long legs: the crotch sits at about the midpoint of his height and the legs are clearly longer than the torso. Broad, heavy shoulders and back, but tall and long-limbed, not squat.
+Pose: standing naturally, front view, standing tall and easy, arms relaxed at the sides, looking at the camera with a neutral expression and the mouth closed. Whole body visible from head to feet.
+Costume: an ordinary mustard-yellow wool waistcoat that covers BOTH shoulders and the whole chest, buttoned at the front; on top of it, ONE thick quilted cloth pad is stitched onto the LEFT shoulder only, its weave pressed flat and slightly shiny from carrying loads; linen shirt with rolled sleeves, dark trousers, boots.
+Plain light-grey seamless studio backdrop and floor. Soft, even light, no strong shadows, neutral white balance. Long lens at waist height, minimal perspective distortion.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### kel/s02-room-fullbody
+```text
+Casual smartphone photo, a candid full-body snapshot taken by a friend with a modern phone camera on a bright day. Soft natural phone processing, no HDR, no sharpening, true-to-life colors, no cinematic color grading. Not a painting, not CGI, not a game render.
+The person in the reference images: the first image fixes the face, hair and features; the second image fixes the height, body proportions and costume. Kel, 28, a man, landing porter, 185 cm tall and 91 kg; the tallest of the villagers, a very broad back, long from shoulders to waist, a thick neck, heavy and strong; about 7.7 heads tall.
+They stand in the great chamber of a carefully restored medieval manor house at a living-history museum. The room is clean and calm: smooth pale lime-plastered walls with no cracks or stains, wide polished oak floorboards with a soft sheen, a tall arched window letting in diffuse daylight, a plain wooden door about 2 meters high in the side wall for scale, and only one carved wooden chair and a simple table with a plain linen cloth. Large empty wall areas, no tapestries, no clutter, no small objects. Everything in frame is pre-industrial: no modern objects, no visitors, no signs.
+Costume: an ordinary mustard-yellow wool waistcoat that covers BOTH shoulders and the whole chest, buttoned at the front; on top of it, ONE thick quilted cloth pad is stitched onto the LEFT shoulder only, its weave pressed flat and slightly shiny from carrying loads; linen shirt with rolled sleeves, dark trousers, boots.
+Pose: standing relaxed near the window, standing tall and easy, whole body visible from head to feet, nothing in his hands, glancing slightly to the side of the camera with a small natural expression.
+Light: soft, even daylight from the tall window, gentle falloff across the plaster wall, no harsh shadows.
+Framing: phone held at chest height about three meters away, full body centered with a little space above the head and below the feet.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### kel/s03-habit
+```text
+Casual smartphone photo, a candid waist-up snapshot taken by a friend with a modern phone camera. Soft natural phone processing, no HDR, no sharpening, true-to-life colors, no cinematic color grading. Not a painting, not CGI, not a game render.
+The person in the reference image (same face, hair and features): Kel, 28, a man, landing porter; the tallest of the villagers, a very broad back, long from shoulders to waist, a thick neck, heavy and strong.
+Setting: the edge of a clean, smooth stone quay at a living-history museum. The camera looks slightly downward, so the whole background is only plain smooth stone paving and the calm, even grey surface of the water. No buildings, no trees, no boats, no houses, no horizon, no sky, no visitors, no signs, no clutter.
+Costume: an ordinary mustard-yellow wool waistcoat that covers BOTH shoulders and the whole chest, buttoned at the front; on top of it, ONE thick quilted cloth pad is stitched onto the LEFT shoulder only, its weave pressed flat and slightly shiny from carrying loads; linen shirt with rolled sleeves, dark trousers, boots.
+Action: He carries one side of a full wooden water barrel by its handle with his arms bent low, lowering his handle to match the height of the other carrier (only the other carrier's hand on the far handle is visible at the frame edge).
+Light: soft, even natural daylight, no harsh shadows.
+Framing: phone held at eye level, waist-up, face, hands and the action clearly visible.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Landscape 3:2. No text, letters, logo, watermark or border.
+```
+
+### pia/r01-face
+```text
+Clean identity reference photo of a real person: Pia, 17, a teenage girl, apprentice at a village repair workshop. a short dark-brown fringe cut straight across with straight eyebrows visible beneath it, the rest of the hair cut short and practical around the ears and nape, so both large ears are clearly visible and stick out slightly. An ordinary, non-model girl's face with natural asymmetry, youthful, no makeup.
+Build: narrow shoulders, thin wrists and ankles, slim and still growing.
+Close head-and-shoulders portrait: the frame is cropped at the upper chest just below the collarbones, the head fills most of the frame with only a little space above the hair. This is NOT a full-body or half-body photo: no waist, no hands, no apron bib below the chest.
+Front view, looking straight into the camera, neutral relaxed expression with the mouth closed. Clothing visible at the shoulders: linen shirt and the neck strap of a plain work apron.
+Plain light-grey seamless studio backdrop. Soft, even front light, no strong shadows, neutral white balance. Natural real skin, soft natural processing, no HDR, no sharpening, no grain, no beauty retouching.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### pia/s01-body-ref
+```text
+Clean full-body identity reference photo of the same person as in the reference image: Pia, 17, a teenage girl, apprentice at the workshop. Keep the face, age, hair and features exactly as in the reference: a short straight dark-brown fringe with straight eyebrows beneath it, short hair around the ears and nape, large ears clearly showing.
+Body: 165 cm tall and 53 kg; narrow shoulders, thin wrists and ankles, slim and still growing. Realistic proportions for this age, height and weight: about 7.2 heads tall.
+Pose: standing naturally, front view, slightly awkward, upright, arms relaxed at the sides, looking at the camera with a neutral expression and the mouth closed. Whole body visible from head to feet.
+Costume: a work apron far too wide for her, wrapped twice around her waist so spare cloth sticks out at both sides, linen shirt, dark trousers, a worn wooden ruler tucked into the back of the apron strings.
+Plain light-grey seamless studio backdrop and floor. Soft, even light, no strong shadows, neutral white balance. Long lens at waist height, minimal perspective distortion.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Photorealistic photograph, not a painting, not CGI. Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### pia/s02-room-fullbody
+```text
+Casual smartphone photo, a candid full-body snapshot taken by a friend with a modern phone camera on a bright day. Soft natural phone processing, no HDR, no sharpening, true-to-life colors, no cinematic color grading. Not a painting, not CGI, not a game render.
+The person in the reference images: the first image fixes the face, hair and features; the second image fixes the height, body proportions and costume. Pia, 17, a teenage girl, apprentice at the workshop, 165 cm tall and 53 kg; narrow shoulders, thin wrists and ankles, slim and still growing; about 7.2 heads tall.
+They stand in the great chamber of a carefully restored medieval manor house at a living-history museum. The room is clean and calm: smooth pale lime-plastered walls with no cracks or stains, wide polished oak floorboards with a soft sheen, a tall arched window letting in diffuse daylight, a plain wooden door about 2 meters high in the side wall for scale, and only one carved wooden chair and a simple table with a plain linen cloth. Large empty wall areas, no tapestries, no clutter, no small objects. Everything in frame is pre-industrial: no modern objects, no visitors, no signs.
+Costume: a work apron far too wide for her, wrapped twice around her waist so spare cloth sticks out at both sides, linen shirt, dark trousers, a worn wooden ruler tucked into the back of the apron strings.
+Pose: standing relaxed near the window, slightly awkward, upright, whole body visible from head to feet, holding the worn wooden ruler loosely in one hand, glancing slightly to the side of the camera with a small natural expression.
+Light: soft, even daylight from the tall window, gentle falloff across the plaster wall, no harsh shadows.
+Framing: phone held at chest height about three meters away, full body centered with a little space above the head and below the feet.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Portrait 2:3 (vertical). No text, letters, logo, watermark or border.
+```
+
+### pia/s03-habit
+```text
+Casual smartphone photo, a candid waist-up snapshot taken by a friend with a modern phone camera. Soft natural phone processing, no HDR, no sharpening, true-to-life colors, no cinematic color grading. Not a painting, not CGI, not a game render.
+The person in the reference image (same face, hair and features): Pia, 17, a teenage girl, apprentice at the workshop; narrow shoulders, thin wrists and ankles, slim and still growing.
+Setting: a clean workshop corner with a smooth pale plaster wall and a plain wooden table with a sheet of paper and the ruler, at a living-history museum. Everything in frame is pre-industrial: no modern objects, no visitors, no signs, no clutter.
+Costume: a work apron far too wide for her, wrapped twice around her waist so spare cloth sticks out at both sides, linen shirt, dark trousers, a worn wooden ruler tucked into the back of the apron strings.
+Action: Copying the marks of a worn wooden ruler onto paper at a table, mouth pressed shut, only her eyes moving between the ruler and the paper.
+Light: soft, even natural daylight, no harsh shadows.
+Framing: phone held at eye level, waist-up, face, hands and the action clearly visible.
+Image quality: clean and smooth. Gentle tonal gradients; fabric, plaster, wood and skin read as soft surfaces at natural scale. Natural skin. No crunchy micro-texture, no embossed or patterned fabric, no grain, no noise, no HDR, no oversharpening or edge halos.
+Landscape 3:2. No text, letters, logo, watermark or border.
+```
