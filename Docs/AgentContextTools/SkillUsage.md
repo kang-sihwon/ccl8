@@ -32,7 +32,7 @@
 
 ## 게임 제작·조사 스킬 15개
 
-기존 Worldbuilding Studio·Map Maker와 신규 13개를 함께 안내한다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 [Jenova 전체 조사](../AgentToolingResearch/2026-11-04-jenova-resources.md)에, 도구별 원본 주소는 [도구별 용도](../AgentToolingResearch/2026-11-04-jenova-resources/tools.md)에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.
+기존 Worldbuilding Studio·Map Maker와 신규 13개를 함께 안내한다. Jenova의 Deep Research를 참고한 스킬은 세션 스킬 `anthropic-skills:deep-research`와 이름이 겹치지 않게 `reference-research`로 부른다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 [Jenova 전체 조사](../AgentToolingResearch/2026-11-04-jenova-resources.md)에, 도구별 원본 주소는 [도구별 용도](../AgentToolingResearch/2026-11-04-jenova-resources/tools.md)에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.
 
 | 분야·스킬 | 맡길 일과 요청 예 | 관련 스킬과 맡길 부분 |
 |---|---|---|
@@ -50,7 +50,7 @@
 | [Storyboard Artist](../../.agents/skills/storyboard-artist/SKILL.md) | 컷신·보스 등장·추격의 숏·카메라·연속성. “보스 등장부터 조작권 반환까지 보드로 짜줘” | 장면·대사는 Creative Fiction Writer, 시각 기준은 Concept Art Creator, 전투로의 연결은 Game Designer Assistant |
 | [UI/UX Reviewer](../../.agents/skills/ui-ux-reviewer/SKILL.md) | HUD·메뉴·인벤토리의 정보·상태·입력 흐름 검토. “패드로 장비를 바꾸는 화면 흐름을 검토해줘” | 시각 제작은 Graphic Designer, 정보·규칙 구조는 Game Designer Assistant, 실제 입력·플레이 확인은 ccl8-verify, UE 구조는 ccl8-design |
 | [Music Composition Assistant](../../.agents/skills/music-composition-assistant/SKILL.md) | 지역·인물·보스 모티프·화성·편성·악보. “탐험 테마를 보스전에서 변주하는 구조를 짜줘” | 문화·정서는 Worldbuilding Studio, 장면 흐름은 Storyboard Artist, 전투 단계는 Game Designer Assistant |
-| [Deep Research](../../.agents/skills/deep-research/SKILL.md) | 역사·건축·무기·생태·기술의 다중 출처 조사. “하천 도시의 물류·방어 사례를 출처와 함께 비교해줘” | 세계관 적용은 Worldbuilding Studio, 규칙 설계는 Game Designer Assistant, 신화 비교는 Mythology Creator, 일반 문서 저장은 ccl8-docs, 서사 조사 기록은 ccl8-narrative |
+| [Reference Research](../../.agents/skills/reference-research/SKILL.md) | 역사·건축·무기·생태·기술과 게임 에셋의 다중 출처 조사. “하천 도시의 물류·방어 사례를 출처와 함께 비교해줘” | 세계관 적용은 Worldbuilding Studio, 규칙 설계는 Game Designer Assistant, 신화 비교는 Mythology Creator, 일반 문서 저장은 ccl8-docs, 서사 조사 기록은 ccl8-narrative |
 
 ### 역할이 겹칠 때의 선택
 
@@ -58,11 +58,14 @@
 |---|---|---|
 | 지역 사건과 주인공의 선택을 미리 설계 | Creative Fiction Writer | Game Designer Assistant가 전투 판단을, Character Creator가 동기를 보완 |
 | 사용자가 선택하며 장면을 진행 | Roleplay Game Master | 모의 결과를 플롯 후보로 남길 때 Creative Fiction Writer와 ccl8-narrative 제안 |
-| 도시·세력의 성립과 변화 | Worldbuilding Studio | 지도 배치 자체는 Map Maker |
+| 도시·세력의 성립과 변화(설정 결과물이 중심) | Worldbuilding Studio | 지도 배치 자체는 Map Maker, 그 변화가 만드는 장면은 Creative Fiction Writer |
 | 신·괴물의 기원과 전승 | Mythology Creator | 교리·성직·분파·의례 제도는 Religion Creator |
 | 캐릭터·환경의 형태와 재료 | Concept Art Creator | 로고·아이콘·홍보물의 시각 구성은 Graphic Designer |
-| 화면을 읽고 사용하는 데 생긴 문제 | UI/UX Reviewer | 이미지·레이아웃 제작은 Graphic Designer, 실제 동작은 ccl8-verify |
+| 화면을 읽고 사용하는 데 생긴 문제 | UI/UX Reviewer | 레이아웃 시안은 Graphic Designer, 화면 구조·위젯 설계는 ccl8-design, 실제 동작은 ccl8-verify |
 | 전투 규칙·성장·보상의 기획 | Game Designer Assistant | UE 책임·수명·인터페이스는 ccl8-design |
+| 몬스터의 전투 역할과 조우 | Game Designer Assistant | 서식·분포는 Worldbuilding Studio와 Map Maker, 기원·전승은 Mythology Creator, 외형은 Concept Art Creator |
+| 게임 화면 만들기 | ccl8-design(화면 구조·위젯 설계와 구현) | 레이아웃 시안·아이콘·표기 체계는 Graphic Designer, 사용성 검토는 UI/UX Reviewer, 실제 동작은 ccl8-verify |
+| 장면·대사 결과물이 중심이고 세계 설정도 바뀜 | Creative Fiction Writer | 세력·생활·지리의 인과와 변경 영향은 Worldbuilding Studio |
 
 스킬은 작업 방법을 제공한다. 이미지·악보·3D·게임 동작을 요청하면 현재 세션에서 실제 도구를 확인하고 그 도구의 스킬도 선택 안내에 포함한다. 콘셉트 그림은 완성 메시가 아니며, 악보는 최종 음원이 아니고, 역할극은 실제 전투 테스트가 아니다. 사용할 도구가 없으면 가능한 범위와 미실행 항목을 알린다.
 
