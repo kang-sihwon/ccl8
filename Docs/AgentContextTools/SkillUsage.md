@@ -32,25 +32,25 @@
 
 ## 게임 제작·조사 스킬 15개
 
-기존 Worldbuilding Studio·Map Maker와 신규 13개를 함께 안내한다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 [Jenova 전체 조사](../AgentToolingResearch/2026-11-04-jenova-resources.md)에 있다.
+기존 Worldbuilding Studio·Map Maker와 신규 13개를 함께 안내한다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 [Jenova 전체 조사](../AgentToolingResearch/2026-11-04-jenova-resources.md)에, 도구별 원본 주소는 [도구별 용도](../AgentToolingResearch/2026-11-04-jenova-resources/tools.md)에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.
 
-| 분야·스킬 | 맡길 일과 요청 예 | 함께 제안할 관련 스킬 |
+| 분야·스킬 | 맡길 일과 요청 예 | 관련 스킬과 맡길 부분 |
 |---|---|---|
-| [Game Designer Assistant](../../.agents/skills/game-designer-assistant/SKILL.md) | 전투·성장·조우·보상·경제. “무기를 고정하지 않고 지역의 보스전과 성장 흐름을 짜줘” | Creative Fiction Writer, Map Maker, ccl8-design, ccl8-verify |
-| [Creative Fiction Writer](../../.agents/skills/creative-fiction-writer/SKILL.md) | 사건·장면·대사·복선. “벨레스에서 로덴으로 이어지는 전투 중심 플롯을 구체화해줘” | Character Creator, Game Designer Assistant, ccl8-narrative |
-| [Worldbuilding Studio](../../.agents/skills/worldbuilding-studio/SKILL.md) | 세계 규칙·도시·세력·문화·생활의 인과관계. “세계수가 물류와 권력에 미치는 영향을 정리해줘” | Map Maker, Religion Creator, Conlang Creator |
-| [Map Maker](../../.agents/skills/map-maker/SKILL.md) | 세계·지역·정착지·던전 지도와 부분 수정. “상위 지도를 유지하면서 로덴 평면도를 만들어줘” | Worldbuilding Studio, Game Designer Assistant |
-| [Character Creator](../../.agents/skills/character-creator/SKILL.md) | 주인공·동료·적대자의 동기·결점·관계·말투. “동료의 욕망과 두려움이 충돌하는 선택을 만들어줘” | Creative Fiction Writer, Concept Art Creator |
-| [Mythology Creator](../../.agents/skills/mythology-creator/SKILL.md) | 창세·신계·전승·괴물 기원. “지역의 환경과 역사에서 보스의 기원과 금기를 도출해줘” | Religion Creator, Game Designer Assistant, Concept Art Creator |
-| [Religion Creator](../../.agents/skills/religion-creator/SKILL.md) | 가상 종교의 교리·의례·교단·분파. “같은 세계수 신앙이 도시마다 갈라지는 이유와 생활 의례를 짜줘” | Mythology Creator, Worldbuilding Studio, Character Creator |
-| [Conlang Creator](../../.agents/skills/conlang-creator/SKILL.md) | 가상 언어·문자·어원·명명 규칙. “기존 이름을 유지하면서 북부 지명의 공통 어근을 만들어줘” | Worldbuilding Studio, Map Maker, Graphic Designer |
-| [Roleplay Game Master](../../.agents/skills/roleplay-game-master/SKILL.md) | 사용자 선택에 따른 NPC 반응·분기 모의 진행. “내가 주인공을 맡아 협상 장면을 시험할게” | Character Creator, Creative Fiction Writer, Game Designer Assistant |
-| [Concept Art Creator](../../.agents/skills/concept-art-creator/SKILL.md) | 캐릭터·괴물·환경·장비의 형태·재질·기능 시안. “보스의 이동 방식이 읽히는 실루엣 시안을 만들어줘” | Character Creator, Mythology Creator, 이미지 제작 스킬 |
-| [Graphic Designer](../../.agents/skills/graphic-designer/SKILL.md) | 로고·문장·아이콘·홍보물·시각 체계. “세력 문장을 작은 아이콘에서도 구별되게 만들어줘” | Worldbuilding Studio, UI/UX Reviewer, 이미지 제작 스킬 |
-| [Storyboard Artist](../../.agents/skills/storyboard-artist/SKILL.md) | 컷신·보스 등장·추격의 숏·카메라·연속성. “보스 등장부터 조작권 반환까지 보드로 짜줘” | Creative Fiction Writer, Concept Art Creator, Game Designer Assistant |
-| [UI/UX Reviewer](../../.agents/skills/ui-ux-reviewer/SKILL.md) | HUD·메뉴·인벤토리의 정보·상태·입력 흐름 검토. “패드로 장비를 바꾸는 화면 흐름을 검토해줘” | Graphic Designer, ccl8-design, ccl8-verify |
-| [Music Composition Assistant](../../.agents/skills/music-composition-assistant/SKILL.md) | 지역·인물·보스 모티프·화성·편성·악보. “탐험 테마를 보스전에서 변주하는 구조를 짜줘” | Worldbuilding Studio, Storyboard Artist, Game Designer Assistant |
-| [Deep Research](../../.agents/skills/deep-research/SKILL.md) | 역사·건축·무기·생태·기술의 다중 출처 조사. “하천 도시의 물류·방어 사례를 출처와 함께 비교해줘” | Worldbuilding Studio, Game Designer Assistant, ccl8-docs |
+| [Game Designer Assistant](../../.agents/skills/game-designer-assistant/SKILL.md) | 전투·성장·조우·보상·경제. “무기를 고정하지 않고 지역의 보스전과 성장 흐름을 짜줘” | 사건의 인과관계는 Creative Fiction Writer, 공간은 Map Maker, 배경의 제약은 Worldbuilding Studio, 구현 설계는 ccl8-design, 실제 플레이 검증은 ccl8-verify |
+| [Creative Fiction Writer](../../.agents/skills/creative-fiction-writer/SKILL.md) | 사건·장면·대사·복선. “벨레스에서 로덴으로 이어지는 전투 중심 플롯을 구체화해줘” | 배경 규칙은 Worldbuilding Studio, 인물 동기는 Character Creator, 전투 판단은 Game Designer Assistant, 선택의 모의 진행은 Roleplay Game Master, 기록·승인은 ccl8-narrative |
+| [Worldbuilding Studio](../../.agents/skills/worldbuilding-studio/SKILL.md) | 세계 규칙·도시·세력·문화·생활의 인과관계. “세계수가 물류와 권력에 미치는 영향을 정리해줘” | 지도 배치는 Map Maker, 신앙 제도는 Religion Creator, 명명 규칙은 Conlang Creator, 전체 플롯·장면은 Creative Fiction Writer, 인물 동기는 Character Creator, 전투 규칙은 Game Designer Assistant |
+| [Map Maker](../../.agents/skills/map-maker/SKILL.md) | 세계·지역·정착지·던전 지도와 부분 수정. “상위 지도를 유지하면서 로덴 평면도를 만들어줘” | 정착·세력·갈등 도출은 Worldbuilding Studio, 전투 공간은 Game Designer Assistant |
+| [Character Creator](../../.agents/skills/character-creator/SKILL.md) | 주인공·동료·적대자의 동기·결점·관계·말투. “동료의 욕망과 두려움이 충돌하는 선택을 만들어줘” | 사건·장면은 Creative Fiction Writer, 시각 설계는 Concept Art Creator, 전투상의 역할은 Game Designer Assistant |
+| [Mythology Creator](../../.agents/skills/mythology-creator/SKILL.md) | 창세·신계·전승·괴물 기원. “지역의 환경과 역사에서 보스의 기원과 금기를 도출해줘” | 사회적 영향은 Worldbuilding Studio, 신앙 조직은 Religion Creator, 전투는 Game Designer Assistant, 외형은 Concept Art Creator |
+| [Religion Creator](../../.agents/skills/religion-creator/SKILL.md) | 가상 종교의 교리·의례·교단·분파. “같은 세계수 신앙이 도시마다 갈라지는 이유와 생활 의례를 짜줘” | 신화는 Mythology Creator, 도시·세력은 Worldbuilding Studio, 성직자·신도는 Character Creator, 의례 장면은 Creative Fiction Writer |
+| [Conlang Creator](../../.agents/skills/conlang-creator/SKILL.md) | 가상 언어·문자·어원·명명 규칙. “기존 이름을 유지하면서 북부 지명의 공통 어근을 만들어줘” | 화자 문화는 Worldbuilding Studio, 의례 문구는 Religion Creator, 지도 표기는 Map Maker, 문자 시각 체계는 Graphic Designer |
+| [Roleplay Game Master](../../.agents/skills/roleplay-game-master/SKILL.md) | 사용자 선택에 따른 NPC 반응·분기 모의 진행. “내가 주인공을 맡아 협상 장면을 시험할게” | 전체 구성은 Creative Fiction Writer, NPC는 Character Creator, 조우 규칙은 Game Designer Assistant, 후보 기록은 ccl8-narrative |
+| [Concept Art Creator](../../.agents/skills/concept-art-creator/SKILL.md) | 캐릭터·괴물·환경·장비의 형태·재질·기능 시안. “보스의 이동 방식이 읽히는 실루엣 시안을 만들어줘” | 인물 설정은 Character Creator, 괴물 기원은 Mythology Creator, 공간 배치는 Map Maker, 연속 장면은 Storyboard Artist, 이미지·3D 제작은 세션의 제작 도구 스킬 |
+| [Graphic Designer](../../.agents/skills/graphic-designer/SKILL.md) | 로고·문장·아이콘·홍보물·시각 체계. “세력 문장을 작은 아이콘에서도 구별되게 만들어줘” | 게임 환경·사물은 Concept Art Creator, 사용성은 UI/UX Reviewer, 문자 규칙은 Conlang Creator, 세력 상징의 의미는 Worldbuilding Studio, 이미지 제작은 세션의 제작 도구 스킬 |
+| [Storyboard Artist](../../.agents/skills/storyboard-artist/SKILL.md) | 컷신·보스 등장·추격의 숏·카메라·연속성. “보스 등장부터 조작권 반환까지 보드로 짜줘” | 장면·대사는 Creative Fiction Writer, 시각 기준은 Concept Art Creator, 전투로의 연결은 Game Designer Assistant |
+| [UI/UX Reviewer](../../.agents/skills/ui-ux-reviewer/SKILL.md) | HUD·메뉴·인벤토리의 정보·상태·입력 흐름 검토. “패드로 장비를 바꾸는 화면 흐름을 검토해줘” | 시각 제작은 Graphic Designer, 정보·규칙 구조는 Game Designer Assistant, 실제 입력·플레이 확인은 ccl8-verify, UE 구조는 ccl8-design |
+| [Music Composition Assistant](../../.agents/skills/music-composition-assistant/SKILL.md) | 지역·인물·보스 모티프·화성·편성·악보. “탐험 테마를 보스전에서 변주하는 구조를 짜줘” | 문화·정서는 Worldbuilding Studio, 장면 흐름은 Storyboard Artist, 전투 단계는 Game Designer Assistant |
+| [Deep Research](../../.agents/skills/deep-research/SKILL.md) | 역사·건축·무기·생태·기술의 다중 출처 조사. “하천 도시의 물류·방어 사례를 출처와 함께 비교해줘” | 세계관 적용은 Worldbuilding Studio, 규칙 설계는 Game Designer Assistant, 신화 비교는 Mythology Creator, 일반 문서 저장은 ccl8-docs, 서사 조사 기록은 ccl8-narrative |
 
 ### 역할이 겹칠 때의 선택
 
@@ -65,6 +65,20 @@
 | 전투 규칙·성장·보상의 기획 | Game Designer Assistant | UE 책임·수명·인터페이스는 ccl8-design |
 
 스킬은 작업 방법을 제공한다. 이미지·악보·3D·게임 동작을 요청하면 현재 세션에서 실제 도구를 확인하고 그 도구의 스킬도 선택 안내에 포함한다. 콘셉트 그림은 완성 메시가 아니며, 악보는 최종 음원이 아니고, 역할극은 실제 전투 테스트가 아니다. 사용할 도구가 없으면 가능한 범위와 미실행 항목을 알린다.
+
+## CCL 산출물 위치와 승인
+
+제작·조사 스킬의 결과를 CCL에 남길 때 이 표로 위치와 승인 절차를 정한다. 저장소 루트의 `Docs/` 아래 새 문서는 [HTML로 작성](../WritingGuide.md#새-문서의-파일-형식)하고, 문서 지도 등록과 소유는 [ccl8-docs](../../.agents/skills/ccl8-docs/SKILL.md)가 맡는다. 대화로 답하는 요청은 대화로 끝낸다.
+
+| 결과 | 남길 곳 | 시작과 승인 |
+|---|---|---|
+| 세계관·인물·플롯·장면·대본·신화·종교·언어·주민 기록 | `Docs/Narrative/` 아래 [서사 작업 절차](../Narrative/Workflow.md)가 정한 초안·검토·조사 위치 | 작성 전에 [ccl8-narrative](../../.agents/skills/ccl8-narrative/SKILL.md)로 [서사 작업 절차](../Narrative/Workflow.md#시작)의 시작 절을 마친다. 정본 반영은 사용자 승인 뒤에 한다 |
+| 콘셉트 아트·인물 시안 | `Docs/ArtDirection/<주제>-<YYYY-MM-DD>/`에 이미지와 `index.html` 갤러리를 두고, 재생성에 쓸 입력문이 있으면 함께 둔다. [ArtDirection](../ArtDirection.md)의 하위 문서 표에 등록한다 | 최종 룩과 캐릭터 디자인은 사용자 검토가 필요하다. 채택한 화풍은 결정으로 기록한다(예: [결정 66](../decisions/0066-veles-b-art-direction.md)) |
+| 지도·배치 도안 | `Docs/ArtDirection/EtherWorldMap/`의 좌표 자료와 `Atlas/` 뷰어. 생성·검사 스크립트는 `Tools/WorldBuilding/` | 화풍·UI는 [결정 46](../decisions/0046-unified-map-v2-adoption.md), 이미지 추가 제작 중단과 좌표 도안 활용은 [결정 55](../decisions/0055-map-art-reference-handoff.md)·[결정 56](../decisions/0056-map-reference-cleanup.md)을 따른다 |
+| 전투·조우·성장·보상 기획 | 초안은 [GameDesign](../GameDesign.md), 승인한 규칙·수치는 해당 Foundation 문서 | GameDesign에서 확정이라 적지 않은 규칙은 AI 초안이다. 확정은 사용자 승인 뒤 결정으로 기록한다 |
+| 화면·사용 흐름 검토 | 대화의 지적 목록. 기준은 [UIFoundation](../UIFoundation.md) | 화면 수정은 수정 요청이 있을 때 한다 |
+| 다중 출처 조사 | 서사 레퍼런스는 `Docs/Narrative/Research/`, 시각·에셋 조사는 `Docs/ArtDirection/`, 도구 조사는 `Docs/AgentToolingResearch/`. 여러 세션에 걸친 진행은 `Docs/Work/` 지도 | 조사는 판단 근거다. 채택은 해당 분야의 승인 절차를 따른다 |
+| 음악·스토리보드 등 정한 위치가 없는 결과 | [ccl8-docs](../../.agents/skills/ccl8-docs/SKILL.md)로 소유 문서와 위치를 먼저 정한다 | 소유 문서가 정한 절차 |
 
 ## 기존 프로젝트 스킬과 함께 사용
 

@@ -5,7 +5,7 @@ description: 가상 언어의 발음·문법·어휘·문자와 문화권별 지
 
 # Conlang Creator
 
-작업 시작 전 스킬 선택·확인과 관련 스킬 안내는 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)를 따른다. 아래 관련 스킬은 후보이며 승인 없이 작업 범위를 늘리는 지시가 아니다.
+CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.md#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 필요한 깊이
 
@@ -19,10 +19,4 @@ description: 가상 언어의 발음·문법·어휘·문자와 문화권별 지
 
 ## 결과와 연결
 
-요청한 이름 목록·어휘표·문법 참조·문자 시안을 만든다. 반복 어근, 금지 음절, 표기·의미 충돌을 확인하고 신조어와 기존 승인 이름을 구분한다. CCL 기록·승인은 [ccl8-narrative](../ccl8-narrative/SKILL.md)를 따른다.
-
-관련 스킬: 화자 문화는 [worldbuilding-studio](../worldbuilding-studio/SKILL.md), 의례 문구는 [religion-creator](../religion-creator/SKILL.md), 지도 표기는 [map-maker](../map-maker/SKILL.md), 문자 시각 체계는 [graphic-designer](../graphic-designer/SKILL.md)다.
-
-## 출처와 적용
-
-[Jenova Conlang Creator](https://www.jenova.ai/a/conlang-creator)의 공개 설명을 2026-11-04에 확인해 이 저장소의 작업 지침으로 재구성했다. 내부 프롬프트나 서비스 기능의 복제가 아니다. Jenova 계정·API·자동 기억 기능을 제공하지 않으며, 현재 세션의 도구와 파일을 사용한다. 사용자의 범위·출력 요구와 프로젝트 승인 절차를 우선한다.
+요청한 이름 목록·어휘표·문법 참조·문자 시안을 만든다. 반복 어근, 금지 음절, 표기·의미 충돌을 확인하고 신조어와 기존 승인 이름을 구분한다.

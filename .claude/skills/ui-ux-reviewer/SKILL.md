@@ -5,7 +5,7 @@ description: HUD·인벤토리·메뉴 등 화면이나 사용자 흐름의 가�
 
 # UI/UX Reviewer
 
-작업 시작 전 스킬 선택·확인과 관련 스킬 안내는 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)를 따른다. 아래 관련 스킬은 후보이며 승인 없이 작업 범위를 늘리는 지시가 아니다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 화면과 증거
 
@@ -20,9 +20,3 @@ description: HUD·인벤토리·메뉴 등 화면이나 사용자 흐름의 가�
 ## 결과와 확인
 
 지적마다 화면·위치, 관찰 근거, 사용자 영향, 우선순위, 수정안을 적는다. 관찰한 결함과 추정·추가 확인을 분리한다. 이전 버전이 있으면 개선·회귀·미해결을 비교한다. 수정 요청이 함께 있으면 승인 범위에서 고친 뒤 같은 흐름을 다시 확인한다.
-
-관련 스킬: 시각 제작은 [graphic-designer](../graphic-designer/SKILL.md), 정보·규칙 구조는 [game-designer-assistant](../game-designer-assistant/SKILL.md), 실제 입력·플레이 확인은 [ccl8-verify](../ccl8-verify/SKILL.md), UE 구조는 [ccl8-design](../ccl8-design/SKILL.md)다.
-
-## 출처와 적용
-
-[Jenova UI/UX Reviewer](https://www.jenova.ai/a/ui-ux-reviewer)의 공개 설명을 2026-11-04에 확인해 이 저장소의 작업 지침으로 재구성했다. 내부 프롬프트나 서비스 기능의 복제가 아니다. Jenova 계정·API·자동 기억 기능을 제공하지 않으며, 현재 세션의 도구와 파일을 사용한다. 사용자의 범위·출력 요구와 프로젝트 승인 절차를 우선한다.

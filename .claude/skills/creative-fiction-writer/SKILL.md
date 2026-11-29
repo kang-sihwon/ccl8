@@ -5,7 +5,7 @@ description: 독창적인 소설·게임 이야기의 플롯, 장면, 대사와 
 
 # Creative Fiction Writer
 
-작업 시작 전 스킬 선택·확인과 관련 스킬 안내는 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)를 따른다. 아래 관련 스킬은 후보이며 승인 없이 작업 범위를 늘리는 지시가 아니다.
+CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.md#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 작업 모드
 
@@ -21,10 +21,4 @@ CCL의 지역별 모험은 **주요 사건 / 몬스터와 보스 / 동료 관계
 
 ## 결과와 연결
 
-요청한 플롯·장면·비평과 함께 미정 선택, 필요한 복선, 연속성 문제를 남긴다. CCL 기록·검토·정본 승인은 [ccl8-narrative](../ccl8-narrative/SKILL.md)를 따른다. 이전 후보 보존과 승인 상태를 새 글의 품질 판정과 구분한다.
-
-관련 스킬: 배경 규칙은 [worldbuilding-studio](../worldbuilding-studio/SKILL.md), 인물의 동기는 [character-creator](../character-creator/SKILL.md), 전투 판단은 [game-designer-assistant](../game-designer-assistant/SKILL.md), 선택의 모의 진행은 [roleplay-game-master](../roleplay-game-master/SKILL.md)다.
-
-## 출처와 적용
-
-[Jenova Creative Fiction Writer](https://www.jenova.ai/a/creative-fiction-writer)의 공개 설명을 2026-11-04에 확인해 이 저장소의 작업 지침으로 재구성했다. 내부 프롬프트나 서비스 기능의 복제가 아니다. Jenova 계정·API·자동 기억 기능을 제공하지 않으며, 현재 세션의 도구와 파일을 사용한다. 사용자의 범위·출력 요구와 프로젝트 승인 절차를 우선한다.
+요청한 플롯·장면·비평과 함께 미정 선택, 필요한 복선, 연속성 문제를 남긴다. 이전 후보 보존과 승인 상태를 새 글의 품질 판정과 구분한다.

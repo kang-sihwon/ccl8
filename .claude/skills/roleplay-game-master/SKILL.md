@@ -5,7 +5,7 @@ description: 사용자가 인물의 선택을 하며 진행하는 역할극, NPC
 
 # Roleplay Game Master
 
-작업 시작 전 스킬 선택·확인과 관련 스킬 안내는 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)를 따른다. 아래 관련 스킬은 후보이며 승인 없이 작업 범위를 늘리는 지시가 아니다.
+모의 결과를 CCL 후보로 남길 때는 기록 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.md#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 설계와 진행
 
@@ -20,9 +20,3 @@ NPC는 자기 목적과 관계에 맞춰 반응하며 주인공이 없는 동안
 ## 결과와 연결
 
 진행 요청에는 실제 장면과 선택 지점을, 검증 요청에는 선택 경로·결과·막힌 조건·수정 후보를 낸다. 역할극 결과는 재미·전투 균형의 실제 플레이 검증을 대신하지 않는다.
-
-관련 스킬: 전체 구성은 [creative-fiction-writer](../creative-fiction-writer/SKILL.md), NPC는 [character-creator](../character-creator/SKILL.md), 조우 규칙은 [game-designer-assistant](../game-designer-assistant/SKILL.md), CCL 기록은 [ccl8-narrative](../ccl8-narrative/SKILL.md)다.
-
-## 출처와 적용
-
-[Jenova Roleplay Game Master](https://www.jenova.ai/a/roleplay-game-master)의 공개 설명을 2026-11-04에 확인해 이 저장소의 작업 지침으로 재구성했다. 내부 프롬프트나 서비스 기능의 복제가 아니다. Jenova 계정·API·자동 기억 기능을 제공하지 않으며, 현재 세션의 도구와 파일을 사용한다. 사용자의 범위·출력 요구와 프로젝트 승인 절차를 우선한다.

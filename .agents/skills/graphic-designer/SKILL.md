@@ -5,7 +5,7 @@ description: 게임의 로고·문장·아이콘·포스터·홍보 이미지와
 
 # Graphic Designer
 
-작업 시작 전 스킬 선택·확인과 관련 스킬 안내는 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)를 따른다. 아래 관련 스킬은 후보이며 승인 없이 작업 범위를 늘리는 지시가 아니다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 메시지와 체계
 
@@ -20,9 +20,3 @@ description: 게임의 로고·문장·아이콘·포스터·홍보 이미지와
 ## 결과와 연결
 
 결과물을 열어 철자·잘림·정보 순서·대비·목표 크기를 확인하고, 출력 파일의 형식·크기와 남은 제약을 적는다. 화면용 이미지와 인쇄 납품 파일, 시안과 실제 폰트·아이콘 에셋을 구분한다.
-
-관련 스킬: 게임 환경·사물은 [concept-art-creator](../concept-art-creator/SKILL.md), 사용성은 [ui-ux-reviewer](../ui-ux-reviewer/SKILL.md), 문자 규칙은 [conlang-creator](../conlang-creator/SKILL.md), 세력 상징의 의미는 [worldbuilding-studio](../worldbuilding-studio/SKILL.md)다.
-
-## 출처와 적용
-
-[Jenova Graphic Designer](https://www.jenova.ai/a/graphic-designer)의 공개 설명을 2026-11-04에 확인해 이 저장소의 작업 지침으로 재구성했다. 내부 프롬프트나 서비스 기능의 복제가 아니다. Jenova 계정·API·자동 기억 기능을 제공하지 않으며, 현재 세션의 도구와 파일을 사용한다. 사용자의 범위·출력 요구와 프로젝트 승인 절차를 우선한다.
