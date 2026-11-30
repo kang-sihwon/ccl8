@@ -5,7 +5,7 @@ description: 독창적인 소설·게임 이야기의 플롯, 장면, 대사와 
 
 # Creative Fiction Writer
 
-CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.md#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.html#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 작업 모드
 
@@ -17,7 +17,7 @@ CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.m
 
 시간 순서와 별개로 집필하는 경우 인물의 지식·부상·소지품·관계·약속을 그 장면의 시점에 맞춰 확인한다. 인물은 그 시점까지 얻은 정보로만 말하고 행동한다. 설정 설명은 인물의 판단이나 사건 결과에 필요한 만큼 사용한다.
 
-CCL의 지역별 모험은 **주요 사건 / 몬스터와 보스 / 동료 관계 / 주인공 성장 / 다음 지역으로 이어지는 계기**를 연결한다. 전투 비중을 높일 때 전투마다 목표·압박·판단·후속 결과가 달라지게 한다. 인간 갈등과 몬스터 위협이 서로 영향을 주도록 설계한다. [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.md)에 따라 주인공의 기본·전용 무기를 정하지 않고, 성장 경로와 해결 수단을 무기 선택과 무관하게 열어 둔다.
+CCL의 지역별 모험은 **주요 사건 / 몬스터와 보스 / 동료 관계 / 주인공 성장 / 다음 지역으로 이어지는 계기**를 연결한다. 전투 비중을 높일 때 전투마다 목표·압박·판단·후속 결과가 달라지게 한다. 인간 갈등과 몬스터 위협이 서로 영향을 주도록 설계한다. [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)에 따라 주인공의 기본·전용 무기를 정하지 않고, 성장 경로와 해결 수단을 무기 선택과 무관하게 열어 둔다.
 
 ## 결과와 연결
 

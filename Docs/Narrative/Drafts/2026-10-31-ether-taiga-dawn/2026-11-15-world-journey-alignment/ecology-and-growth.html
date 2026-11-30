@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생태와 성장의 현재 대조</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="생태와-성장의-현재-대조">생태와 성장의 현재 대조</h1>
+<p>채택 범위·보류·검증 상태는 <a href="../2026-11-15-world-journey-alignment.html">상위 문서</a>를 따른다. 본문은 작성 당시 후보 기록이며 원문 전체를 정본화한 것이 아니다.</p>
+<p><strong>기존 성장 28지점의 전이와 30·14·15 예산 합계는 일치하지만, 탐색을 달리한 플레이어의 실제 레벨과 난도는 미검증이다.</strong> 수치는 계속 창작 후보다. <a href="../../../World.html#이그니스의-공급권한생활권">IB05</a>의 생태 구분을 적용해도 종·형태·경험치 예산을 새로 늘릴 근거는 없다. 상태와 후속 선택은 <a href="../2026-11-15-world-journey-alignment.html">여정 묶음</a>을 따른다.</p>
+<h2 id="다시-계산한-범위">다시 계산한 범위</h2>
+<p>원천은 <a href="../../../../ArtDirection/EtherWorldMap/Data/world-journey-continuity-v1.json">통합 JSON</a>의 <code>checkpoints</code>, <code>sources_sha256</code>, <code>placements</code>와 <a href="../2026-11-08-world-distribution-and-leveling/species-distribution.html">현행 분류</a>·<a href="../2026-11-08-world-distribution-and-leveling/variant-distribution.html">형태 표</a>·<a href="../2026-11-08-world-distribution-and-leveling/progression.html">성장 소유 문서</a>다. Python으로 원문을 읽어 다음을 대조했다. 기존 검증 JSON의 PASS를 이번 실행 결과로 복사하지 않았다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+<th>계산·한계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성장 원천과 전이</td>
+<td>28지점 일치, 인접 시작·끝 불일치 0건</td>
+<td>각 <code>source</code>·<code>pointer</code>의 기준·예산과 통합 행을 대조했다. 첫 시작 1, 마지막 60, 각 상승분=세 예산 합. 원천별 필드명을 맞춰 비교했다.</td>
+</tr>
+<tr>
+<td>예산 합계</td>
+<td>필드 30·주요 목표 14·조사/관계 15, 합계 59</td>
+<td>1+59=60. 필드와 목표의 합 44는 전투 시간 비율이 아니다.</td>
+</tr>
+<tr>
+<td>0상승 구간</td>
+<td>T345·G5P·G6P</td>
+<td>44 유지 환승, 52 유지 극지 준비, 58 유지 귀항 준비. 실제 인수가 없어도 된다는 뜻이나 교전 무보상 규칙이 아니다.</td>
+</tr>
+<tr>
+<td>기본 분류</td>
+<td>고유 ID 64, 공통 44·고유 20</td>
+<td>형태의 소속 대륙이 기본 항목의 배치 대륙에 포함되는지 확인했다. 생물학적 종 수로 해석하지 않는다.</td>
+</tr>
+<tr>
+<td>형태 분포</td>
+<td>고유 형태 ID 199, 이그니스 59·아르베나 32·오르다스 44·세라디온 47·니베르 17</td>
+<td>59+32+44+47+17=199. 전체 명부를 정본화하거나 메인 경로 필수 조우로 바꾸지 않는다.</td>
+</tr>
+<tr>
+<td>저장된 MN 배치와 현재 형태 표</td>
+<td>189기록의 대륙·준비도 범위 일치, 양수 개체 수</td>
+<td>기존 추출 <code>placements</code>를 현행 형태 표와 다시 대조했다. S1 고블린 A 1-4·B 3-5 예외도 확인했다. 이번에 모든 지역 JSON에서 배치를 다시 추출하거나 모든 권역·좌표를 재검증한 것은 아니다.</td>
+</tr>
+<tr>
+<td>원천 변경 확인</td>
+<td>24개 해시 중 22개 일치, World·Scenario 2개 변경</td>
+<td>원본 또는 LF 정규화 바이트의 SHA-256을 비교했다. 정본 둘은 후속 채택이 있어 현행 내용을 별도 서면 대조했다. 옛 해시를 갱신해 옛 검토를 새 검토처럼 만들지 않았다.</td>
+</tr>
+</tbody>
+</table>
+<p>189는 형태·수량·준비도 배정 기록 수다. 무리 수·개체 합계·고유 형태 수가 아니며 CT 구조체·사람·일반 동물·바르툴은 이 검사 밖이다. 원천 해시 일치는 자료가 같다는 증거이며 실제 생태나 새 정본과의 의미 일치를 보장하지 않는다.</p>
+<h2 id="성장의-집계와-탐색-선택">성장의 집계와 탐색 선택</h2>
+<table>
+<thead>
+<tr>
+<th>구간</th>
+<th>기준 후보</th>
+<th>필드·주요 목표·조사/관계</th>
+<th>이번 판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이그니스 S1-S6</td>
+<td>1→24</td>
+<td>11·6·6</td>
+<td>유지. NC·VR의 야외 관찰 생략·익숙한 길 귀환을 필수 조우·자동 경험치로 보정하지 않는다.</td>
+</tr>
+<tr>
+<td>아르베나</td>
+<td>24→34</td>
+<td>6·2·2</td>
+<td>유지. G1 선행 방문 없이도 G2 가능. 이미 얻은 발견은 재보상하지 않는다.</td>
+</tr>
+<tr>
+<td>오르다스</td>
+<td>34→44</td>
+<td>6·2·2</td>
+<td>유지. 외항 조사·수로 회수·고개 인수는 별도 목적이며 레벨을 입항 허가로 쓰지 않는다.</td>
+</tr>
+<tr>
+<td>세라디온 전반</td>
+<td>44→52</td>
+<td>4·2·2</td>
+<td>유지. 환승·원양 계약은 0상승 준비, 하구 조사·숲·수원은 기존 예산.</td>
+</tr>
+<tr>
+<td>니베르</td>
+<td>52→58</td>
+<td>3·1·2</td>
+<td>유지. 구조와 별도 조사의 목표 보상을 구분하고 미완료 조사를 귀환 조건으로 만들지 않는다.</td>
+</tr>
+<tr>
+<td>세라디온 결말</td>
+<td>58→60</td>
+<td>0·1·1</td>
+<td>유지. 중추 전투와 실제 분리·인수에 한 번씩 배분하는 비교안이다. G6 준비는 그 보상에 선행한다.</td>
+</tr>
+</tbody>
+</table>
+<p>G1 선행 탐색 +1/+2를 더한 비교 종점은 61/62다. 넓은 선택 탐색 +4-8의 비교 종점 64-68에는 G1도 포함되며 대륙마다 +2를 더하는 규칙이 아니다. 선택을 생략한 서사 연결이 성립해도 실제 경험치·장비·숙련이 이 기준에 도달하는지는 확인하지 않았다. 특히 NC01 사례는 전 개체 처치나 늑대전이 필요 없으므로 S1의 필드 3 예산을 어떤 행동으로 얻는지는 미검증이다. 오류를 고치겠다며 강제 사냥·레벨 맞춤·보상 증액을 추가하지 않는다.</p>
+<h2 id="생태와-이동-이유">생태와 이동 이유</h2>
+<table>
+<thead>
+<tr>
+<th>생활권</th>
+<th>기존 유지 조건과 이동의 이유</th>
+<th>막아야 할 혼동·남은 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이그니스 숲·하구·고원·설선·세계수</td>
+<td>동물·고블린 생활권·정비 시설을 구분하며 수원 기록·구조·수리·북부 기록·중앙 현지 대조로 이동한다.</td>
+<td>IB05의 E1-E3를 모든 외곽 마을에 복제하지 않는다. 새로 채택한 교역 관계가 적 배치나 전투 수를 늘리지 않는다.</td>
+</tr>
+<tr>
+<td>아르베나 공공 항만·곡창·깊은 연안</td>
+<td>선행 방문 때도 생물·생활은 존재한다. G2는 조사 계약·작업선·현장 정보의 조건이다.</td>
+<td>G2가 몬스터를 강화·생성하는 스위치가 아니다. 낮은 위험과 선택 심부가 함께 남는다.</td>
+</tr>
+<tr>
+<td>오르다스 물길·목축 고원</td>
+<td>인간의 점거·배정과 포식자의 먹이·둥지·이동을 구분한다. 외항 조사 후 현지 합의가 필요하다.</td>
+<td>종 전체를 점거조로 취급하지 않고 전투 승리가 물 사용권을 주지 않는다.</td>
+</tr>
+<tr>
+<td>세라디온 하구·성숙림·현용 수원</td>
+<td>주민·나가·관리회와 생물의 생활권이 겹친다. 현지 관측과 합의가 수원 조사로 이어진다.</td>
+<td>전 대륙 생물을 사업단의 장치로 연결하지 않는다. 숲과 수원을 한 연속 보스방으로 압축하지 않는다.</td>
+</tr>
+<tr>
+<td>니베르 해양 먹이·국소 열·시험 잔류권</td>
+<td>구호가 우선이며 별도 조사는 귀환 여력 안에서 한다. 생물·현현·계약 존재의 유지 조건을 구분한다.</td>
+<td>용 처치·현지 사냥·새 자원 획득을 귀환 필수로 두지 않는다. 실제 먹이 수지·열·보온·생산성은 미검증이다.</td>
+</tr>
+<tr>
+<td>세라디온 재방문</td>
+<td>앞선 생존·처치·주민 수원 분리는 유지하고 별도 점거 심부를 다룬다.</td>
+<td>일반 생물 전부가 후기 수준으로 오르지 않는다. 강경파를 전 세계 사건의 단일 배후로 만들지 않는다.</td>
+</tr>
+</tbody>
+</table>
+<p>근거는 <a href="../2026-11-08-world-distribution-and-leveling/regional-ecology.html">현행 지역 생태</a>와 <a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-13-world-journey-continuity/ecology-and-growth.md">이전 전체 생태 대조</a>다. 생활권의 서면 이유와 실제 AI·동시 합류·접근 창·통행 안전은 다른 검증 대상이다.</p>
+<h2 id="후속-검증의-입력">후속 검증의 입력</h2>
+<p>JC06은 탐색·선행 방문의 차이를 서사 완료·후보 성장·실제 경험치로 나누어 설명하는 강조 후보다. JH04에 같은 무기·장비·회복 조건에서 선행 방문 없음/있음, 야외 조우 적음/많음, 재방문 경로를 비교할 과제를 남긴다. 입력이 정해지기 전 특정 도착 레벨·전투 횟수·시간·재고 지속을 보장하지 않는다. 이번에는 성장 수치·원천 JSON·게임 보상 규칙을 수정하지 않았다.</p>
+<h2 id="구간별-성장-원표">구간별 성장 원표</h2>
+<p>아래 28지점은 <a href="../../../../ArtDirection/EtherWorldMap/Data/world-journey-continuity-v1.json">통합 자료</a>에 원천 JSON과 내부 위치를 함께 남겼다. 인접 행의 끝과 다음 행의 시작, 각 행의 상승분과 세 예산의 합을 비교했다. 이 표의 A0·A1·SE1 같은 식별자는 <strong>진행표 행 ID</strong>이며 지도 장소·생태 권역 ID를 대체하지 않는다.</p>
+<table>
+<thead>
+<tr>
+<th>진행표 ID</th>
+<th>구간</th>
+<th>기준</th>
+<th style="text-align:right">필드</th>
+<th style="text-align:right">주요 목표</th>
+<th style="text-align:right">조사·관계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>벨레스</td>
+<td>1→6</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>타르넬·로덴</td>
+<td>6→10</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>세르나</td>
+<td>10→14</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>켈바·하르덴</td>
+<td>14→18</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>북부</td>
+<td>18→21</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>중앙 세계수</td>
+<td>21→24</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>A0</td>
+<td>아르베나 첫 조사</td>
+<td>24→25</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>A1</td>
+<td>항만 배후</td>
+<td>25→27</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>곡창·낮은 숲</td>
+<td>27→29</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>난파선 구조</td>
+<td>29→31</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>깊은 연안</td>
+<td>31→34</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O1</td>
+<td>오르다스 외항 접수</td>
+<td>34→35</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>저수지 탐색</td>
+<td>35→37</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>점거 경계 조사</td>
+<td>37→38</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>점거 수로 회수</td>
+<td>38→40</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>고원 탐색</td>
+<td>40→42</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O6</td>
+<td>흰침 대응</td>
+<td>42→43</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>O7</td>
+<td>고개 확인·인수</td>
+<td>43→44</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>T345</td>
+<td>이그니스 환승</td>
+<td>44→44</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>SE1</td>
+<td>세라디온 하구</td>
+<td>44→45</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>SE2</td>
+<td>성숙림·키메라</td>
+<td>45→49</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>SE3</td>
+<td>현용 수원</td>
+<td>49→52</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>G5P</td>
+<td>남부항 준비</td>
+<td>52→52</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>NI1</td>
+<td>니베르 첫 상륙</td>
+<td>52→54</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>NI2</td>
+<td>구조·온열권 조사</td>
+<td>54→58</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>G6P</td>
+<td>귀항·G6 준비</td>
+<td>58→58</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>END1</td>
+<td>중추 전투</td>
+<td>58→59</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>END2</td>
+<td>분리·교대 인수</td>
+<td>59→60</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>합계</td>
+<td>시작 1에 상승분 59</td>
+<td>1→60</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table>
+<p>0상승의 환승·출항 준비·귀항 구간은 이동과 인수가 필요 없다는 뜻이 아니다. 본편 예산을 반복 정산하지 않으며 보상·장비·관계·일반 교전 경험의 실제 배분은 별도 과제다. 한 목표를 전투·협상·구조로 다르게 해결해도 목표 예산은 한 번이다.</p>
+</main></body></html>

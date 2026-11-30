@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>패키지 기록</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="패키지-기록">패키지 기록</h1>
+<p>패키지별 범위와 결과를 보존한다. 상위 문서는 <a href="../Packaging.html">Packaging</a>이다. 최근 기록이 마지막에 있다.</p>
+<p>모든 기록은 Windows 한 PC의 Development 패키지다. Shipping, 다른 PC, 외부 인터넷, NAT, Iris, 성능 목표 충족, 장시간 안정성은 검증하지 않았다. UI 도구는 게임 내부 Slate 이벤트를 쓰므로 운영체제 마우스의 수동 검사가 아니다.</p>
+<h2 id="패키지에서-얻은-규칙">패키지에서 얻은 규칙</h2>
+<ul>
+<li><strong>종료 코드만 믿지 않는다.</strong> 패키지 생성 성공을 실행 통과로 기록하지 않는다. 최초 Server 아카이브는 디스크 공간 부족으로 <code>CCLServer.pdb</code>를 복사하지 못했는데도 BuildCookRun이 성공으로 끝났다. 누락된 PDB는 스테이징에서 복사해 SHA-256을 대조했다.</li>
+<li><strong>서버 코드는 표현 포인터를 선택적으로 쓴다.</strong> 실제 패키지 첫 실행이 <code>ACCLVegetationPresentation::BeginPlay</code>의 <code>Clear</code>가 없는 레이블에 접근해 종료됐다. 시각 요소 갱신 전에 서버 모드를 확인하고, 표면의 서버 충돌, 내비게이션, 생태 계산은 유지한다. 엔진 <code>UPrimitiveComponent::NeedsLoadForServer</code>는 충돌이 없고 <code>AlwaysLoadOnServer</code>도 꺼진 컴포넌트를 뺀다(<code>&lt;Engine&gt;/Source/Runtime/Engine/Private/Components/PrimitiveComponent.cpp:2076</code>).</li>
+<li><strong>생성자의 시각 에셋 조회도 막는다.</strong> <code>CCLVegetationPresentation</code>, <code>CCLWorkshop</code>, <code>CCLVillageSteward</code>의 생성자가 서버 패키지에 없는 <code>F_VegetationLabel</code>, <code>F_KoreanLabel</code>을 찾았다. <code>BeginPlay</code>의 분기로는 그보다 앞선 생성자 조회를 막지 못하므로 <code>IsRunningDedicatedServer()</code>일 때 건너뛴다(<code>&lt;Engine&gt;/Source/Runtime/Core/Public/Misc/CoreMisc.h:152</code>). 복제와 전투, 투사체 도구는 CDO 생성자 오류를 실패로 판정한다.</li>
+<li><strong>경로로 찾는 에셋은 쿠킹 목록에 넣는다.</strong> 경로로 로딩하는 <code>DA_FoodSample</code>이 쿠킹에서 빠져 실험 준비가 끝나지 않았다. <code>Config/DefaultGame.ini</code>의 패키징 목록에 두 환경 맵과 <code>/Game/Environment</code>를 넣었다. 맵에서 직접 참조하는 것만 쿠킹할 때보다 패키지가 커지지만 경로로 고르는 에셋을 함께 전달한다.</li>
+<li><strong>Zen 저장소 오류:</strong> 첫 쿠킹의 <code>Missing chunk references</code> 오류는 <code>-SkipZenStore</code>로 쿠킹 결과를 파일에 저장해 통과했다. 프로젝트의 기본 설정은 바꾸지 않는다.</li>
+<li><strong>전달:</strong> 실행 파일만 복사하지 않고 <code>Windows</code> 또는 <code>WindowsServer</code> 폴더 전체를 쓴다. Game 사용자는 루트 <code>CCL.exe</code>를 쓰고 검사 도구는 내부 실행 파일을 직접 쓴다.</li>
+<li><strong>경고 구분:</strong> 의도한 접속 실패 타임아웃, 검사 종료 후의 연결 종료 메시지, 구역 09 중단 검사의 <code>CCL_EXPERIMENT FAIL</code>은 실패가 아니다. 취소 확인, 입력 복구, 최종 성공을 함께 대조한다.</li>
+</ul>
+<h2 id="2026-10-07-단계-7-최초-전달본">2026-10-07 단계 7 최초 전달본</h2>
+<p>노트북의 UE 5.9.0 소스 엔진에서 빌드, 쿠킹, 스테이징, 아카이브가 성공했다. 첫 게임과 도구 빌드의 UBA 실행 시간은 약 27분, 전체 UAT는 약 38분이다. 디버그 심볼을 포함한 폴더 크기는 약 3.16 GiB다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>확인한 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작, 저장, 복원</td>
+<td>실제 Enter 입력, 부분 진행, 성장, 승리 복원, 잘못된 저장 거부, 설정, 메뉴 복귀, 정상 종료</td>
+</tr>
+<tr>
+<td>방 생성과 접속</td>
+<td>메뉴에서 호스트 생성, 원격 접속, 게스트 저장 거부, 정상 종료</td>
+</tr>
+<tr>
+<td>접속 실패</td>
+<td>응답 없는 주소의 타임아웃을 메뉴에 표시하고 정상 종료</td>
+</tr>
+<tr>
+<td>사용자 실행 파일</td>
+<td>루트 <code>CCL.exe</code>에서 맵 인자 없이 시작, 저장, 복원, 자식 게임과 실행기의 정상 종료</td>
+</tr>
+<tr>
+<td>성장</td>
+<td>Standalone과 Listen 원격 조작, 소유자별 인벤토리, 장비와 훈련의 실제 피해 반영, 재스폰, 늦은 접속</td>
+</tr>
+<tr>
+<td>콘텐츠</td>
+<td>렌더링한 Standalone의 실제 AI, 거래, 퀘스트, 보스, 승리, Listen 호스트 조작과 패킷 지연 50 ms, 손실 2%</td>
+</tr>
+<tr>
+<td>전투와 이동 회귀</td>
+<td>Listen의 공격, 방어, 패링, 회피, 자원, 실제 이동 입력, 카메라, 개별 사망과 재스폰</td>
+</tr>
+</tbody>
+</table>
+<p>확인한 화면에서 메시, 머티리얼, 글꼴 누락은 없었다. 스테이징된 엔진 설정에 자동 생성 SecurityToken 키가 없는 것도 확인했다. Dedicated Server는 이전 단계의 에디터 실행 결과만 있고, UE 5.8 호환성을 확인한 결과도 아니다. 메뉴의 마우스 조작과 창 모드 전환의 수동 검사는 <a href="../SessionFoundation.html">SessionFoundation</a>의 미확인 항목을 따른다.</p>
+<p>장비 UI 검증본은 실제 게임 실행 파일을 <code>run_ui_smoke.ps1 -PackagedExecutable</code>에 넘기고 <code>-Offscreen</code>으로 렌더링했다. 1280×720과 1920×1080에서 가방 이동, 교환, 취소, 장착, 해제, 장비 8칸 표시, NPC 대화를 확인했다. 첫 쿠킹은 위의 Zen 저장소 오류를 겪었다.</p>
+<h2 id="2026-10-11-자연-환경의-server-타깃">2026-10-11 자연 환경의 Server 타깃</h2>
+<p>환경 통합은 <code>CCLServer</code>의 <code>TargetType.Server</code>와 Windows Development 게임 패키지에서 각각 확인한다. 두 패키지는 별도 아카이브 경로에 만들고 여섯 검사 맵을 쿠킹 대상으로 명시한다. 타깃 선언과 빌드, 쿠킹, 실행 성공은 구분한다.</p>
+<p>첫 Server 패키지는 UE 5.8.3에서 컴파일, 링크, 여섯 맵의 WindowsServer 쿠킹이 성공했고 UAT는 3236.68초, 종료 코드 0이었다. 실행은 19971 포트 개방 뒤 표현 레이블 접근으로 실패했다.</p>
+<h3 id="server-실행-수정과-실제-네트워크-통과">Server 실행 수정과 실제 네트워크 통과</h3>
+<p>표현 컴포넌트가 없는 서버 경로를 고치고 재패키징했다(93.71초, 종료 코드 0). 다음 실행은 쿠킹 누락으로 실험 준비를 끝내지 못했고, 쿠킹 목록을 고친 뒤 실제 <code>CCLServer.exe</code>에서 80ms 지연, 2% 손실, 조작자, 관측자, 관측자 재접속 검사를 통과했다. 서버는 실제 Server 타깃이고 클라이언트는 Editor 게임 모드다. 구역 09의 후속 변경 전 결과다.</p>
+<p>전체 검토 직후에는 에디터에서만 재검증했다. <code>LocalPlayerClassName</code> 설정, <code>DA_ItemCatalog</code> 카탈로그와 적 정의 에셋, 재접속 신원 연결은 이때 패키지에서 확인하지 않았다. 카탈로그와 적 정의는 <code>/Game/Progression</code>에 있어 항상 쿠킹 목록에 들어간다. 에디터 재검증은 <a href="../QA/FullReviewReverification-2026-10-11.html">2026-10-11 재검증 기록</a>을 따른다.</p>
+<h2 id="집계-영양-상태를-포함한-패키지">집계 영양 상태를 포함한 패키지</h2>
+<p>2026-10-11 UE 5.8.3에서 캠페인 배치 식별 수정과 집계 영양 상태를 포함한 Game과 Server 패키지를 만들었다. Game의 첫 빌드는 엔진 게임 타깃과 셰이더의 최초 생성 비용을 포함해 BuildCookRun 3126.37초였다. 후속 수정을 반영한 Game은 80.39초, Server는 275.19초였고, 구역 09 관찰 시간 수정 뒤 Game 198.15초, Server 138.02초로 모두 종료 코드 0이다.</p>
+<table>
+<thead>
+<tr>
+<th>실행</th>
+<th>확인한 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개인 세션</td>
+<td>체크포인트, 새 프로세스 재개, 승리 복원</td>
+</tr>
+<tr>
+<td>Scenario 환경 재개</td>
+<td>새 프로세스의 세계 저장 복원</td>
+</tr>
+<tr>
+<td>Playground 환경 이동</td>
+<td>세계와 지형의 맵 왕복</td>
+</tr>
+<tr>
+<td>생태 구역과 공간</td>
+<td>Game 화면, 새 프로세스 재개, 실제 Server와 Game의 첫 접속, 늦은 접속, 80ms, 2%. <a href="../EnvironmentPlan/Ecology/Nutrition.html#windows-gameserver-패키지의-생태-실행">영양 상태의 패키지 결과</a></td>
+</tr>
+<tr>
+<td>Game Listen 환경 전체</td>
+<td>80ms 지연, 2% 손실, 관측자 재접속</td>
+</tr>
+<tr>
+<td>실제 Server와 Game 환경 전체</td>
+<td><code>server_target=true</code>, <code>packaged_client=true</code>. 80ms 지연, 2% 손실, 조작자, 관측자, 관측자 재접속</td>
+</tr>
+<tr>
+<td>Game Playground 렌더링</td>
+<td>안내, 12개 구역 배치, 열린 문</td>
+</tr>
+</tbody>
+</table>
+<p>위 네 행은 구역 09 관찰 시간 수정 전 패키지 결과다. 최초 Game Listen은 구역 09의 물이 하류에 도달하기 전에 판정해 실패했고, 관찰 시간에 게임 시간 조건을 더했다. 계산식과 수량 임계값은 유지했다. 근거는 <a href="../EnvironmentPlan/Integration/Cycle.html#순환-실험의-게임-시간과-세계-시간">순환 실험의 두 시간</a>이다.</p>
+<p>실험장 관측자의 재접속은 환경 상태 복제를 검사하며 모든 캠페인 원격 프로필 복원 조합의 검증이 아니다. 프레임 계측은 기능 검사와 별개다. 18,000프레임 실행의 중단과 600프레임 재실행의 행 수 불일치로 완료 성능 수치는 없다. 근거는 <a href="../EnvironmentPlan/Integration.html#프레임-계측의-미완료-범위">프레임 계측의 미완료 범위</a>다.</p>
+<h2 id="framework-분리-후-gameserver-패키지">Framework 분리 후 Game·Server 패키지</h2>
+<p>2026-10-12 <code>KSICore</code>, <code>KSIInventory</code> 분리와 선행 인벤토리, 환경 보완을 포함한다. 최초 패키지의 서버 글꼴 로딩 오류를 고친 최종 산출물이다. 제출 범위와 모듈 독립 검증은 <a href="../FrameworkPlan/Stage2.html#패키지-검증과-제출-범위">FrameworkPlan</a>을 따른다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CCL 자동 검사</td>
+<td>163개 성공, 경고, 실패, 미실행 0</td>
+</tr>
+<tr>
+<td>Game, Server BuildCookRun</td>
+<td>78.56초, 68.30초, 종료 코드 0</td>
+</tr>
+<tr>
+<td>인벤토리 확장 복제</td>
+<td>실제 Server와 Game 2개. 음식, 탄약 상태, 소유자 전용 복제, 변경 알림, 늦은 접속</td>
+</tr>
+<tr>
+<td>음식 저장</td>
+<td>새 Game 프로세스의 동일 시각, CRC 복원, 후속 노화</td>
+</tr>
+<tr>
+<td>개인과 네트워크 세션</td>
+<td>체크포인트 새 프로세스 복원, 방 생성, 접속, 종료</td>
+</tr>
+<tr>
+<td>장비, 소비, 훈련</td>
+<td>Game Listen의 원격 조작, 개별 재스폰, 늦은 접속</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>1280×720의 장착, 이동, 소비, 세션, 대화. 장비 화면의 한글, 슬롯, 캐릭터 표시</td>
+</tr>
+<tr>
+<td>환경 네트워크</td>
+<td>실제 Server와 Game의 지연 80ms, 손실 2%, 관측자 재접속, 환경 순환</td>
+</tr>
+<tr>
+<td>사용자용 실행기</td>
+<td>루트 <code>CCL.exe</code>에서 시작, 저장, 새 프로세스 복원, 정상 종료</td>
+</tr>
+</tbody>
+</table>
+<p>빌드 영수증의 <code>TargetType</code>은 각각 Game, Server이고 패키지 내부 실행 파일은 <code>Binaries/Win64</code>의 해당 빌드 파일과 SHA-256이 일치한다. 쿠킹에 에디터 미리보기의 <code>ETonemappingMethod=Default</code> 가져오기 경고와 환경 맵의 <code>FString</code> 기반 <code>FText</code> 저장 경고가 남아, 경고 0인 빌드로 보고하지 않는다. 뒤의 두 패키지도 같은 경고가 남았고 에셋은 다시 저장하지 않았다.</p>
+<h2 id="전투-모듈-분리-후-패키지">전투 모듈 분리 후 패키지</h2>
+<p>2026-10-12 <code>KSICombat</code> 분리 후다. 경계와 자동 검사 164개, 독립 실행 27개 항목은 <a href="../FrameworkPlan/Stage3.html#단계-3-구현과-검증">Framework 단계 3</a>을 따른다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game, Server BuildCookRun</td>
+<td>347.48초, 307.31초, 종료 코드 0</td>
+</tr>
+<tr>
+<td>전투 Standalone</td>
+<td>공격, 가드, 패링, 회피, 개별 재스폰</td>
+</tr>
+<tr>
+<td>실제 Dedicated</td>
+<td>Server와 Game 클라이언트 2개, 지연 50ms, 손실 2%, 관찰자 생존, 개별 재스폰</td>
+</tr>
+<tr>
+<td>Listen 원격과 호스트</td>
+<td>두 조작자 구성의 전투와 재스폰</td>
+</tr>
+<tr>
+<td>투사체와 탄약</td>
+<td>발사자 제거 후 적중, 단일 충돌, 탄약 소비, 저장 codec</td>
+</tr>
+<tr>
+<td>성장과 게임 진행</td>
+<td>Listen에서 장비, 소비, 훈련, 재스폰, 보스, 승리</td>
+</tr>
+<tr>
+<td>사용자용 실행기와 세션</td>
+<td>루트 <code>CCL.exe</code>의 시작, 저장, 새 프로세스 복원, 정상 종료</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>1280×720 실제 렌더링, 장비, 이동, 소비, 세션, 대화. 한글, 장비 8칸, 캐릭터 표시</td>
+</tr>
+</tbody>
+</table>
+<p>패키지 Dedicated 전투 검사는 Game과 Server 실행 파일을 모두 지정해야 하고, 한쪽이 빠지면 도구가 실행을 거부한다. 환경 전체의 장시간 계측과 이전 단계 전체 회귀를 다시 한 결과는 아니다.</p>
+<h2 id="세계-모듈-분리-후-패키지">세계 모듈 분리 후 패키지</h2>
+<p>2026-10-12 Framework 단계 4의 시간, 천체, 지형, Agent, 환경, 저장 모듈을 포함한다. 모듈 경계, 자동 검사 164개, 독립 프로젝트 6개의 37개 항목, 이전 저장 호환은 <a href="../FrameworkPlan/Stage4.html#단계-4-구현과-검증">Framework 단계 4</a>를 따른다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game, Server BuildCookRun</td>
+<td>395.99초, 402.30초, 종료 코드 0. Server PDB는 위 규칙대로 보완</td>
+</tr>
+<tr>
+<td>환경 Dedicated</td>
+<td>실제 Server와 Game, 지연 80ms, 손실 2%, 재접속, 환경 순환</td>
+</tr>
+<tr>
+<td>지형 맵 왕복</td>
+<td>저장, Players, 인벤토리, 지형 복원, 충돌과 원격 준비 확인</td>
+</tr>
+<tr>
+<td>생태 공간 경로</td>
+<td>Dedicated의 지연 80ms, 손실 2%, 이동, 섭취, 저장 복원</td>
+</tr>
+<tr>
+<td>두 환경 맵 렌더링</td>
+<td>한글 조작 화면, 천체 관측, 차폐 화면, 구역 표시</td>
+</tr>
+<tr>
+<td>환경 재시작</td>
+<td>새 Game 프로세스에서 같은 저장 상태와 후속 진행</td>
+</tr>
+<tr>
+<td>사용자 실행기와 세션</td>
+<td>루트 <code>CCL.exe</code>에서 네트워크 방 생성, 접속, 클라이언트 정상 종료</td>
+</tr>
+</tbody>
+</table>
+<p>Game과 Server 빌드 영수증의 <code>TargetType</code>과 패키지 내부 실행 파일의 SHA-256을 대조했다. PDB 보완을 위해 Game 스테이징의 같은 해시 중복본 하나만 지웠고 원본 Binaries와 Game 아카이브의 심볼은 보존했다. 최종 패키지 실행의 치명적 오류, 어설션, ensure, CDO 생성자 오류를 따로 검사했다.</p>
+<h2 id="시연용-clientserver-패키지">시연용 Client·Server 패키지</h2>
+<p>2026-10-28 UE 5.8.3 소스 엔진에서 <code>CCLClient</code>(<code>TargetType.Client</code>)와 <code>CCLServer</code>(<code>TargetType.Server</code>)의 Windows Development 패키지를 만들고, 실제 Server에 Client 실행 파일을 연결해 검사했다. 로그의 공통 루트는 <code>Saved/DemoPackaging/</code>이다.</p>
+<table>
+<thead>
+<tr>
+<th>용도</th>
+<th>경로</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사용자용 Client 실행기</td>
+<td><code>Saved/DemoClientPackage/WindowsClient/CCLClient.exe</code></td>
+</tr>
+<tr>
+<td>검사에 사용한 Client</td>
+<td><code>Saved/DemoClientPackage/WindowsClient/CCL/Binaries/Win64/CCLClient.exe</code></td>
+</tr>
+<tr>
+<td>실제 Server 타깃</td>
+<td><code>Saved/DemoServerPackage/WindowsServer/CCL/Binaries/Win64/CCLServer.exe</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>결과</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server BuildCookRun</td>
+<td>1810초, 종료 코드 0</td>
+<td><code>Server-Package.log</code></td>
+</tr>
+<tr>
+<td>Client BuildCookRun</td>
+<td>2294초, 종료 코드 0</td>
+<td><code>Client-Package.log</code></td>
+</tr>
+<tr>
+<td>타깃과 아카이브</td>
+<td>빌드 영수증의 TargetType이 Server·Client이고, 아카이브의 exe·PDB 4개가 빌드 원본과 SHA-256이 같다</td>
+<td><code>Binaries/Win64/CCLServer.target</code>, <code>CCLClient.target</code></td>
+</tr>
+<tr>
+<td>환경 Dedicated</td>
+<td>실제 Server와 Client 2개, 지연 80ms·손실 2%, 관측자 재접속 성공</td>
+<td><code>Packaged-Environment-Dedicated.log</code>, <code>Saved/Tests/Environment/EnvironmentScenario-Dedicated-20261028-183401-194/result.json</code></td>
+</tr>
+<tr>
+<td>전투 Dedicated</td>
+<td>실제 Server와 Client 2개, 지연 50ms·손실 2%, 관찰자 생존과 개별 재스폰 성공</td>
+<td><code>Packaged-Combat-Dedicated.log</code>, <code>Saved/Tests/CombatSmoke/Dedicated-20261028-183532/</code></td>
+</tr>
+</tbody>
+</table>
+<p>각 프로세스 로그의 실행 파일이 <code>CCLClient.exe</code>·<code>CCLServer.exe</code>이고 NetMode가 Client·Dedicated Server인 것을 확인했다. 치명적 오류·어설션·ensure는 없다. Client 쿠킹에는 두 환경 맵의 FString 기반 FText 저장 경고 26건이 남았다.</p>
+<p>렌더링한 시작 화면과 메뉴의 주소 입력 접속, Client 실행 파일의 Standalone 동작은 검사하지 않았다. 한 PC의 검증이며 다른 PC·외부 인터넷·NAT는 검증하지 않았다.</p>
+</main></body></html>

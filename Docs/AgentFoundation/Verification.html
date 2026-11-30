@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 검증</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="agent-검증">Agent 검증</h1>
+<p>마을에서 직접 확인하거나 Agent 검사 결과와 제한을 볼 때 읽는다. 실행 순서와 증거 기록은 <code>ccl8-verify</code> 스킬을 따른다.</p>
+<h2 id="직접-확인">직접 확인</h2>
+<p>생활 시뮬레이션, 총기 투사체, 미니맵·전체맵, 마을 진입·승리 연출을 같은 Campaign에서 확인한다. 아래 조작은 2026-10-08 통합 당시 기준이다.</p>
+<ol>
+<li><code>CCL.uproject</code>의 <code>/Game/Maps/Campaign</code>을 실행한다. 마을 진입 연출이 끝나면 카메라와 HUD가 돌아온다. <code>Esc</code>로 연출을 건너뛸 수 있다.</li>
+<li>주민 가까이에서 <code>T</code>로 대화한다. 생활 NPC는 현재 활동·목표·진행과 자신의 잔액을 대사로 알린다. 퀘스트 담당자는 기존 퀘스트·상점 기능을 유지하며 생활 행동도 수행한다.</li>
+<li>오른쪽 위 미니맵을 확인하고 <code>M</code>으로 전체맵을 연다. 파란색은 나, 노란색은 NPC, 빨간색은 보이는 적이다. <code>Esc</code>로 닫는다.</li>
+<li>마을 시작 지점 주변의 Pistol·Rifle·탄약을 <code>E</code>로 수집한다. <code>I</code>에서 무기를 장착한다.</li>
+<li><code>R</code>로 장전한다. Rifle은 왼쪽 클릭으로 발사하고 오른쪽 클릭을 유지하면 조준한다. 한손 장비는 장착한 손의 입력을 사용한다. 탄환은 서버에서 이동·충돌한다.</li>
+<li>살아 있고 행동 중이 아닐 때 <code>Esc</code> 메뉴에서 저장한다. 재개 후 주민의 목표·재산·부채·기억·관계와 탄창 상태를 확인한다. 호스트 개인 체크포인트 정책은 <a href="../SessionFoundation/Checkpoint.html#저장-범위">SessionFoundation</a>을 따른다.</li>
+</ol>
+<p>주민의 작업은 이동 후 일정 시간 수행하므로 시작 직후에는 실행 중인 모습이 먼저 보인다. 보관 시설의 개선은 실제 비용을 지불할 수 있고 개선 행동을 선택했을 때만 일어난다. 30일 시험은 별도의 간략 실행 검증이며 실제 마을을 즉시 30일 돌리는 단축키는 없다. 30일 결과 파일은 날짜별 자원과 관계를 기록하고, <code>execution=</code> 줄의 점수 기여를 보면 선택과 결과를 이어서 확인할 수 있다.</p>
+<p>같은 상인 Definition을 사용하는 초기 조건은 <code>/Game/Progression/DA_MerchantLifeScenario</code>에 있다. 최종 마을 아트, 총기 애니메이션·총성, 동물별 행동, 탐험 안개와 손님의 개인 저장은 이 확인 범위에 없다. 세부 제한은 <a href="#현재-제한">현재 제한</a>을 따른다.</p>
+<h2 id="검증">검증</h2>
+<p>2026-10-08 기록이다. 검증 설치본은 UE 5.9.0 소스 엔진이었다.</p>
+<table>
+<thead>
+<tr>
+<th>검사</th>
+<th>확인한 계약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 자동화</td>
+<td>12개 통과: Feature 수명·Migration, 관측, 거래 원자성·중복 요청, 원인별 선택 차이, 실행 실패, 선택적 기능, 예약, 실제 Mass 이전과 기존 UI·장비 검사</td>
+</tr>
+<tr>
+<td>30일 상인 시험</td>
+<td><code>CCL.Agent.ThirtyDays</code>. 자원 보존·계정별 원장 대사, 같은 입력·Seed의 새 실행 재현, 15일 저장 후 30일 결과 재현</td>
+</tr>
+<tr>
+<td>투사체</td>
+<td>발사자 제거 후 적중, 단일 적중·제거, 탄약·저장</td>
+</tr>
+<tr>
+<td>실제 마을</td>
+<td>이동·실행·피격 기억·부상 복원, 적 기록과 주민 생성의 분리, 언로드 후 시간 진행</td>
+</tr>
+<tr>
+<td>전투 네트워크</td>
+<td>Dedicated 지연·손실 환경에서 공통 Action 입력, 공격·가드·패링·회피·개별 재스폰</td>
+</tr>
+<tr>
+<td>NPC 거래·보상</td>
+<td>Listen 지연·손실 환경에서 포션 재고·잔액·가방 한계, 퀘스트·중복 보상 거부·개별 재스폰</td>
+</tr>
+<tr>
+<td>체크포인트</td>
+<td>별도 프로세스 저장·재개, 장비·금화·퀘스트·처치 상태</td>
+</tr>
+<tr>
+<td>세션 네트워크</td>
+<td>공개 주민 복제·서버 전용 생활 상태, 계정 소유자 전용 복제, 손님의 호스트 저장 거부</td>
+</tr>
+<tr>
+<td>지도·연출</td>
+<td>실제 1280×720·1920×1080, 지형·표식·좌표, 완료·취소·오래된 핸들의 복구</td>
+</tr>
+</tbody>
+</table>
+<p>30일 보고서는 매일 계정·재고·부채·목표·관계와 사건을 기록한다. 각 실행 영수증은 선택 당시 점수 기여도와 실행 결과를 연결한다. 성향 차이에 임의의 자산 보너스를 주지 않고 실제 생산·소비·이전으로 잔액과 물량을 설명한다. 이 시험의 실행 시간은 자동화 보고서에 기록되며 대규모 군중 성능 보장은 아니다.</p>
+<h2 id="현재-제한">현재 제한</h2>
+<p>마을·시설·탄환·연출은 작동 확인용 표현이다. 총구 소켓에 맞춘 발사 애니메이션·총성·궤적 효과와 최종 아트는 별도 콘텐츠 작업이다. 지도에는 탐험 안개 저장이나 지형 텍스처 베이크가 없다. 기억·믿음에는 크기 제한이 있고, 장기 운영용 사건 압축·원장 보관 정책은 확정하지 않았다.</p>
+<p>플레이어와 NPC는 거래 계약을 공유하지만 아이템 인벤토리의 표현은 각각 어댑터와 자원 재고다. 모든 종류의 NPC 장비·아이템 거래 UI가 있는 것은 아니다. 손님의 재접속 신원과 세계 저장의 플레이어 프로필은 <a href="../SessionFoundation.html">SessionFoundation</a>이 소유한다(<a href="../decisions/0021-server-issued-player-identity.html">결정 21</a>).</p>
+</main></body></html>

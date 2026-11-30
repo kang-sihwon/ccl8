@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36곳 정착망의 근거와 의존 관계</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="36곳-정착망의-근거와-의존-관계">36곳 정착망의 근거와 의존 관계</h1>
+<blockquote>
+<p>채택 안내: <a href="../../../../decisions/0059-ignis-background-relations-adoption.html">결정 59</a>로 IB01-IB06과 공통 경계만 정본에 반영했다. 아래 정착망·좌표·생활 상세 전체는 비교 자료로 보존한다. 현재 확정 범위와 미채택 IA·보류 IH는 <a href="options.html">선택표 안내</a>에서 구분한다.</p>
+</blockquote>
+<p><strong>대도시 8곳·도시 12곳·마을 16곳 모두 기존 이름·위치·성립 조건과 교환 관계를 추적했다.</strong> 아래 표는 기존 후보의 비교 색인이다. 좌표를 채택하거나 모든 정착지의 생존 가능성을 입증한 표가 아니다. 전체 범위와 상태는 <a href="../2026-11-15-ignis-background.html">배경 묶음</a>을 따른다.</p>
+<h2 id="원본과-표-읽기">원본과 표 읽기</h2>
+<ul>
+<li><a href="../../../../ArtDirection/EtherWorldMap/2026-11-07-continent-coordinate-map.html#36곳-좌표-목록">좌표 문서</a>·<a href="../../../../ArtDirection/EtherWorldMap/Data/ignis-continent-georeference-v1.json">좌표 JSON</a>의 <code>settlements</code>가 모든 행의 ID·이름·위치를 소유한다. X·Y는 세계수 중심 방위정거도법의 km이며 표는 소수 첫째 자리까지 표시한다. 중앙 9곳의 상대 좌표 보존과 전역 원점·외곽 27곳의 후보 상태를 구분한다.</li>
+<li><strong>지리</strong>는 <a href="../2026-11-06-opening-and-continent/geography.html">지형과 정착</a>, <strong>도시</strong>는 <a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html">일반 도시 원문</a>, <strong>마을</strong>은 <a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html">마을 원문</a>이다. 행의 근거는 해당 이름·ID를 찾는 연결이다. 지형·기능·교역 상대는 이 원문에 있는 후보를 요약한다.</li>
+<li>모든 행의 식수량·인구·생산량·비축 기간·운송량·기후·홍수 안전은 미검증이다. 마지막 열은 그중 관계를 성립시키기 위해 먼저 확인할 항목이다. 상대가 명시되지 않은 공급은 새 상대를 만들어 채우지 않는다.</li>
+<li>교역 상대는 행정 상급자나 직접 연결된 단일 노선과 같지 않다. 여러 회랑을 거치는 연결은 아래 조건과 <a href="pressures.html">생활권 표</a>를 함께 읽는다.</li>
+</ul>
+<h2 id="대도시">대도시</h2>
+<table>
+<thead>
+<tr>
+<th>ID·현행 이름</th>
+<th>X, Y km</th>
+<th>지형과 입지 제약</th>
+<th>생계·내보내는 것</th>
+<th>받는 것·상대·연결</th>
+<th>원문 근거·우선 미확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01 세계수 관리도시</td>
+<td>18.0, -12.0</td>
+<td>중앙 분지 수관 밖 단, 본류 서안. 밑동 순환 근무와 주거 분리</td>
+<td>뿌리 점검·기록·숙련</td>
+<td>미레바·오르센의 식량·생활품, R2 환적장 접속</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. 필수 공급·도시 생활권과 설비 접근권 구분</td>
+</tr>
+<tr>
+<td>M02 로덴</td>
+<td>110.0, 95.0</td>
+<td>테른 강변 단, 벨레스 하류</td>
+<td>부품·설비 수리</td>
+<td>타르넬 목재·강운송, 세르나 반입품, 식량의 개별 생산지 일부 미기록</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>·<a href="../2026-11-06-opening-and-continent/present-world.html#대도시마다-지금-벌어지는-일">현재 상황</a>. 납기·예비 공급과 현장 부하</td>
+</tr>
+<tr>
+<td>M03 세르나</td>
+<td>417.5, -1063.9</td>
+<td>테른 하구. 하역점·높은 창고·외항 접속 분리</td>
+<td>환적·비축·수입품 배분</td>
+<td>내륙 R1, 평야 R6, 동서 연안 R8·R9의 물산·선복</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. 하구 수심·조석·대기·허가와 실물 재고</td>
+</tr>
+<tr>
+<td>M04 하르덴</td>
+<td>-1435.3, 454.3</td>
+<td>서부 분수계 동향 계곡. 취수와 아래 공방 단 분리</td>
+<td>절약 설비·설계·정비</td>
+<td>누마·바람재 물산, 켈바 수로 협의, 드라벤·서안항 신용·물류</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. 윗샘의 물을 직접 받는다는 문장은 수계와 충돌, <a href="options.html#충돌과-누락의-영향">IC02</a></td>
+</tr>
+<tr>
+<td>M05 서안항</td>
+<td>-2689.0, 1019.6</td>
+<td>서향 H03 하구 안쪽 만, 배후 저장 단</td>
+<td>연안 선박·소금·신용</td>
+<td>드라벤의 고원 물산, R5·R8. 같은 강으로 하르덴과 연결하지 않음</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. P01 환적·항만 수심·고개 폐쇄 시 대체량</td>
+</tr>
+<tr>
+<td>M06 동안항</td>
+<td>2672.7, 1034.1</td>
+<td>H05 동해 유역. 조선소와 상류 취수 분리</td>
+<td>조선·해운·수리</td>
+<td>긴솔 B12→에스칼 B15→R7 동안항 쪽 구간의 목재, 평야 식량 R7·P02, 연안 R9·B14</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. P02 통행·목재 건조·왕실 주문의 현지 부담</td>
+</tr>
+<tr>
+<td>M07 북부 관문도시</td>
+<td>-231.0, 1069.0</td>
+<td>산맥 남쪽 계곡 분기, 고개 정상 아님</td>
+<td>보급·구조·고개 접근 조정</td>
+<td>네르바 비축·새불 수리·케르딘 안내, R3·북부 지선</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. 계절 통행·관할과 실제 안내 거부권</td>
+</tr>
+<tr>
+<td>M08 남동 평야도시</td>
+<td>2016.8, -786.1</td>
+<td>H06 지선·육로 교차 단, 농지보다 높은 저장·주거</td>
+<td>곡물 집산·비축·행정</td>
+<td>메르사·씨앗골 종자·곡물, 물나래 관개·생산. R6·R7</td>
+<td><a href="../2026-11-06-opening-and-continent/geography.html#대도시-8곳">지리</a>. 파종분·식용분·수출분 및 P02 물류</td>
+</tr>
+</tbody>
+</table>
+<h2 id="일반-도시">일반 도시</h2>
+<table>
+<thead>
+<tr>
+<th>ID·현행 이름</th>
+<th>X, Y km</th>
+<th>지형과 입지 제약</th>
+<th>생계·내보내는 것</th>
+<th>받는 것·상대·연결</th>
+<th>원문 근거·우선 미확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01 타르넬</td>
+<td>137.0, 125.0</td>
+<td>벨레스·로덴 사이 강변 집하와 높은 주거 단</td>
+<td>제재·목재 검사·계류장 보수</td>
+<td>숲곁 목재·들보리 식량·오르센 비축곡·벨레스 수리, 로덴 거래</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t01-타르넬-목재집산도시">도시 T01</a>. 여울·상행 견인·분산 납기</td>
+</tr>
+<tr>
+<td>T02 미레바</td>
+<td>37.0, 10.0</td>
+<td>본류 집하·관리도시 동쪽 시장, 환적장과 별개</td>
+<td>생활품·식사·가정 수리</td>
+<td>근교 농촌, 타르넬·오르센 곡물·소금·금속, 관리도시 전문 부품</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t02-미레바-분지시장도시">도시 T02</a>. 취수·배수와 민간 수리분</td>
+</tr>
+<tr>
+<td>T03 오르센</td>
+<td>45.0, -35.0</td>
+<td>본류 하역장 위 마른 단</td>
+<td>저장·제분·포장·중앙과 세르나 배분</td>
+<td>주변 경작·테른 수운, 중앙 정비. 대륙 최대 산지라는 뜻 아님</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t03-오르센-하류곡창도시">도시 T03</a>. 습기 관리·수운 중단·종자 보호</td>
+</tr>
+<tr>
+<td>T04 켈바</td>
+<td>-890.3, 200.3</td>
+<td>H02·H09 합류의 고원 진입부, 수문과 주거 단 분리</td>
+<td>수문 부품·설치·물길 협의</td>
+<td>윗샘 보수·하류 경작 식량·로덴 정밀 부품·하르덴 설계, R4</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t04-켈바-계곡수문도시">도시 T04</a>. 합류 이후의 취수 순서·갈수기 부하</td>
+</tr>
+<tr>
+<td>T05 드라벤</td>
+<td>-2042.6, 550.0</td>
+<td>P01 서쪽 유역의 환적 계곡</td>
+<td>짐·수레 교체·축력·보관</td>
+<td>하르덴 물산, 누마 가죽·직물, 서안항 곡물·소금·금속, R5</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t05-드라벤-고원환적도시">도시 T05</a>. 누마와 직접 근교가 아님, 사료·보수·대기 비용</td>
+</tr>
+<tr>
+<td>T06 살레크</td>
+<td>-3276.7, -452.1</td>
+<td>남서 반도 외곽 포구, 담수·피항 조건</td>
+<td>어획 가공·선박 보급·수리</td>
+<td>갈매 어획 B13, 서안항·세르나 곡물·소금·도구 R8</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t06-살레크-남서어시장도시">도시 T06</a>. 폭풍기 저장·연안 선박 운항</td>
+</tr>
+<tr>
+<td>T07 메르사</td>
+<td>1234.2, -752.8</td>
+<td>H07·R6 평야 집산, 만 동쪽 육지</td>
+<td>종자·곡물 집하·농기구 수리</td>
+<td>씨앗골·주변 농촌, 평야도시·세르나 시장</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t07-메르사-평야집산도시">도시 T07</a>. 세곡과 주민 식량·종자, 지선 도하</td>
+</tr>
+<tr>
+<td>T08 에스칼</td>
+<td>2228.8, 475.9</td>
+<td>동해 유역 산림 계곡, B15로 R7 접속</td>
+<td>목재 건조·제재·목공</td>
+<td>긴솔 목재 B12, 평야 곡물·동안항 조선 주문</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t08-에스칼-동부목재도시">도시 T08</a>. 전 구간 뗏목 수송 미보장·건조와 휴림</td>
+</tr>
+<tr>
+<td>T09 루세아</td>
+<td>2996.6, -1724.0</td>
+<td>남동 반도 바깥 만 입구, 별도 담수 지선</td>
+<td>피항·소형선 수리·항해 식량</td>
+<td>평야 곡물·항구 부품, 청그물 어획·그물, R9·B14</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t09-루세아-남동기항도시">도시 T09</a>. 청그물 연결은 장거리 연안 거래, 피항 수역 미검증</td>
+</tr>
+<tr>
+<td>T10 네르바</td>
+<td>-206.0, 909.0</td>
+<td>관문 남쪽 H04 저계곡, R3</td>
+<td>저장·배분·계절 비축</td>
+<td>돌곡 식량·새불 수리·중앙 반입품</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t10-네르바-북부비축도시">도시 T10</a>. 지역 경작만으로 수출 잉여 미보장</td>
+</tr>
+<tr>
+<td>T11 케르딘</td>
+<td>-266.0, 1219.0</td>
+<td>높은 고개 아래 거주 계곡, 유적 밖</td>
+<td>길잡이·구조·계절 시장</td>
+<td>길목 구조 협업·네르바 비축, 관문→B03→B04</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t11-케르딘-고개시장도시">도시 T11</a>. 현장 통행 지식과 중앙 정지 기록은 별개</td>
+</tr>
+<tr>
+<td>T12 울렌</td>
+<td>-551.0, 1139.0</td>
+<td>관문 서쪽 지선·겨울 거처와 계절 목초권</td>
+<td>직물·가죽·저장 식품</td>
+<td>여름뜰 목축 B06, 곡물·도구의 북부 교환망 B05</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-towns.html#t12-울렌-서북목축도시">도시 T12</a>. 샘·겨울 사료·계절 통과 협약</td>
+</tr>
+</tbody>
+</table>
+<h2 id="마을">마을</h2>
+<table>
+<thead>
+<tr>
+<th>ID·현행 이름</th>
+<th>X, Y km</th>
+<th>지형과 입지 제약</th>
+<th>생계·내보내는 것</th>
+<th>받는 것·상대·연결</th>
+<th>원문 근거·우선 미확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01 벨레스</td>
+<td>150.0, 145.0</td>
+<td>강변 높은 단·낮은 나루, 북쪽 식수 샘은 본류와 별개</td>
+<td>강배·생활 설비 수리, 근교 밭·어로</td>
+<td>솔숨 에테르·들보리 곡물·숲곁 판재·타르넬 부품</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v01-벨레스">마을 V01</a>. 현재 비상 공급·운반 부담·NC03·NC04 조건</td>
+</tr>
+<tr>
+<td>V02 솔숨</td>
+<td>154.0, 151.0</td>
+<td>벨레스 북동쪽 별도 거목·산림 생활로</td>
+<td>거목 돌봄·정상 에테르 소량·작은 밭</td>
+<td>벨레스·타르넬 생활품·수리</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v02-솔숨-거목돌봄마을">마을 V02</a>. 휴식 중 공급량·운반 시간, 수원 거목과 분리</td>
+</tr>
+<tr>
+<td>V03 들보리</td>
+<td>140.0, 137.0</td>
+<td>벨레스 남서쪽 경작 단, 취수와 퇴비 배수 분리</td>
+<td>종자·식량을 남긴 잉여 곡물·채소</td>
+<td>벨레스·타르넬의 수리·소금</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v03-들보리-보리마을">마을 V03</a>. 흉년 출하·종자와 선급금 분리</td>
+</tr>
+<tr>
+<td>V04 숲곁</td>
+<td>143.0, 143.0</td>
+<td>벨레스 서쪽 산림·겨울집, 취수 주변 작업 제외</td>
+<td>타르넬 원목·벨레스 판재·근교 경작</td>
+<td>곡물·금속 도구·강배 수리</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v04-숲곁-목재마을">마을 V04</a>. 휴림·재사용·벌채와 실제 운송 동선</td>
+</tr>
+<tr>
+<td>V05 윗샘</td>
+<td>-920.3, 235.3</td>
+<td>켈바 북서 H09 지선, 하르덴 수원 아님</td>
+<td>물길 보수·경작·목축</td>
+<td>켈바 곡물·도구 B07</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v05-윗샘-윗물마을">마을 V05</a>. 식수·밭물 몫과 하류 공방 협의</td>
+</tr>
+<tr>
+<td>V06 누마</td>
+<td>-1460.3, 489.3</td>
+<td>하르덴 북서 배후 고원, 샘·겨울 우리</td>
+<td>유제품·가죽·직물·운송용 짐승 임대 후보</td>
+<td>드라벤 곡물·도구·사료 거래, B08→하르덴→R5</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v06-누마-고원목장마을">마을 V06</a>. 장거리 저장·환적, 난방으로 사료 부족 대체 불가</td>
+</tr>
+<tr>
+<td>V07 바람재</td>
+<td>-1405.3, 469.3</td>
+<td>하르덴 북동 바람길 아래 단</td>
+<td>풍차 날개·목제품·정비</td>
+<td>계곡 농촌 식량, 하르덴 공방 B09</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v07-바람재-바람공방마을">마을 V07</a>. 식수·풍황·고소 작업 안전</td>
+</tr>
+<tr>
+<td>V08 갈매</td>
+<td>-3263.0, -414.5</td>
+<td>살레크 주변 포구·언덕, 대형 상선항 아님</td>
+<td>어로·건조·훈연·텃밭</td>
+<td>살레크 곡물·소금·철물 B13</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v08-갈매-서해어촌">마을 V08</a>. 담수·폭풍 뒤 생활분·수리비</td>
+</tr>
+<tr>
+<td>V09 씨앗골</td>
+<td>1269.2, -727.8</td>
+<td>메르사 북동 경작지·저장 단</td>
+<td>종자 선별·식용 곡물·공동 도구</td>
+<td>메르사 시장·농기구 교환 B10</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v09-씨앗골-종자마을">마을 V09</a>. 종자 적합성·습기·흉작 상환</td>
+</tr>
+<tr>
+<td>V10 물나래</td>
+<td>2041.8, -811.1</td>
+<td>평야도시 남동 H06 관개수로, 주거는 범람면 위</td>
+<td>곡물·채소·수로 보수</td>
+<td>평야도시 도구·소금·수리 B11</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v10-물나래-관개마을">마을 V10</a>. 생활 취수와 농업 배수·취수 순서</td>
+</tr>
+<tr>
+<td>V11 긴솔</td>
+<td>2193.8, 505.9</td>
+<td>에스칼 위 H05 조선림·작은 열린 단</td>
+<td>조선목·목제품·작은 밭</td>
+<td>에스칼·동안항 거래의 곡물·소금·금속 B12</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v11-긴솔-조선림마을">마을 V11</a>. 숲 성장·돌봄 노동·출하 상태</td>
+</tr>
+<tr>
+<td>V12 청그물</td>
+<td>3708.4, -106.4</td>
+<td>동안항·루세아 사이 별도 연안 만</td>
+<td>어획·그물·소형선 수리</td>
+<td>평야 곡물·항만 도구, B14 연안 교역</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v12-청그물-동해어촌">마을 V12</a>. 장거리 교환의 배편·보존·현지 담수</td>
+</tr>
+<tr>
+<td>V13 돌곡</td>
+<td>-181.0, 924.0</td>
+<td>네르바 가까운 낮은 계곡·저장 단</td>
+<td>제한 경작·저장·운송 노동</td>
+<td>네르바 비축망의 부족 곡물·부품 B01</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v13-돌곡-계곡저장마을">마을 V13</a>. 겨울 샘·개인과 공동 재고</td>
+</tr>
+<tr>
+<td>V14 길목</td>
+<td>-256.0, 1189.0</td>
+<td>케르딘 아래 마지막 거주 단·계절 작업소 분리</td>
+<td>안내·구조·목축</td>
+<td>케르딘 시장 곡물, 새불 장비 수리, B03·B04</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v14-길목-길잡이마을">마을 V14</a>. 현장 관측·대기비·구조 물자</td>
+</tr>
+<tr>
+<td>V15 여름뜰</td>
+<td>-591.0, 1194.0</td>
+<td>울렌 상류 여름 집결지, 연중 정주 아님</td>
+<td>목축·유가공·직물</td>
+<td>울렌 곡물·수리품 B06, 계절 샘·겨울 거처</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v15-여름뜰-여름목초마을">마을 V15</a>. 이동권·수확 후 통과·사료</td>
+</tr>
+<tr>
+<td>V16 새불</td>
+<td>-221.0, 994.0</td>
+<td>관문·네르바 사이 낮은 단</td>
+<td>난방기·썰매·운송 도구 수리</td>
+<td>지역 식량·중앙 부품·정상 에테르, B02와 R3 생활권</td>
+<td><a href="../2026-11-01-ignis-settlement-network/2026-11-01-villages.html#v16-새불-북부수리마을">마을 V16</a>. 필수 난방 재고·수리 임금·운송 연결 세부</td>
+</tr>
+</tbody>
+</table>
+<h2 id="거리와-물길에서-남는-조건">거리와 물길에서 남는 조건</h2>
+<p>좌표 JSON의 <code>coordinate_system.radius_km</code>와 각 <code>lon_lat_deg</code>로 구면 최단거리를 다시 계산했다. 반지름은 원본의 6,366.197723675814km이고, 위경도를 라디안으로 바꾼 haversine 식을 사용했다. 아래는 경로 길이·소요 일수·왕복 주기가 아니다. 2026-11-15 작업 기준 <code>a9f30ed4</code>의 좌표를 변경하지 않고 읽었다.</p>
+<table>
+<thead>
+<tr>
+<th>두 지점</th>
+<th style="text-align:right">구면 최단거리 km</th>
+<th>대조의 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>솔숨·벨레스</td>
+<td style="text-align:right">7.2</td>
+<td>근교 조달 관계라도 실제 산림 통행·재고·운반 인력 확인이 남는다.</td>
+</tr>
+<tr>
+<td>갈매·살레크</td>
+<td style="text-align:right">38.6</td>
+<td>배후 교환은 기존 B13이 연결한다. 같은 날 왕복이나 대형선 피항을 보장하지 않는다.</td>
+</tr>
+<tr>
+<td>누마·드라벤</td>
+<td style="text-align:right">585.2</td>
+<td>누마는 하르덴 배후다. 드라벤 거래를 가까운 이웃의 일상 왕복으로 쓰면 안 된다.</td>
+</tr>
+<tr>
+<td>하르덴·켈바</td>
+<td style="text-align:right">601.1</td>
+<td>수로 협의가 같은 장소의 즉시 조정이나 한 공방 수문 조작이 되지 않는다.</td>
+</tr>
+<tr>
+<td>청그물·루세아</td>
+<td style="text-align:right">1,682.1</td>
+<td>청그물 어획 연결은 장거리 연안 교역이다. 신선 어획의 즉시 공급·당일 구조 상호지원은 미기록이다.</td>
+</tr>
+<tr>
+<td>청그물·동안항</td>
+<td style="text-align:right">1,495.9</td>
+<td>같은 B14여도 근교 항만처럼 대체 선박·부품이 바로 오지 않는다.</td>
+</tr>
+<tr>
+<td>관리도시·세르나</td>
+<td style="text-align:right">1,125.2</td>
+<td>반출·수령·회신은 시간과 운송을 거친다. 장면 전환으로 즉시 공급을 만들지 않는다.</td>
+</tr>
+<tr>
+<td>관문·케르딘</td>
+<td style="text-align:right">154.0</td>
+<td>계곡 연결과 고개 접근을 구분한다. 길잡이의 지식이 모든 구간의 즉시 안전 보장은 아니다.</td>
+</tr>
+</tbody>
+</table>
+<p>H02는 하르덴의 설계 하상 1,350m에서 켈바 합류점 850m로 내려간다. H09는 윗샘 1,000m에서 같은 850m 합류점에 닿는다. 이는 JSON의 설계 절점값이며 실측 고도가 아니다. <strong>현재 수계는 윗샘 물이 하르덴으로 자연히 올라가는 관계를 지원하지 않는다.</strong> 보완 후보는 하르덴 취수를 H02의 현지 상류 조건으로 두고, 윗샘을 켈바의 지선 공급·협의 당사자로 구분하는 것이다. 취수 시설의 정확한 위치·유량은 미기록으로 남긴다.</p>
+<p>청그물·누마의 거래를 유지하려면 실제 경로의 저장·운송 조건을 후속 검토해야 한다. 이를 이유로 좌표를 이동하거나 새 항구·중간 마을을 만들지 않았다. 미설정 취락이 존재할 여지는 기존 원문에 있지만, 특정 중간 기착지나 그 기능이 확인됐다는 뜻은 아니다.</p>
+<p><a href="../2026-11-06-opening-and-continent/present-world.html#대도시마다-지금-벌어지는-일">첫날 상황의 하르덴 행</a>에 있는 윗샘 경작지의 갈수도 같은 구분이 필요하다. 하르덴의 취수 확대가 켈바 하류에 미치는 영향과, 윗샘이 추가 공급·보수를 요구받는 부담은 다르다. 현재 수계만으로 하르덴이 윗샘의 물을 직접 줄인다고 설명할 수 없다. 윗샘 자체의 갈수 원인과 실제 유량 영향은 미기록으로 둔다.</p>
+</main></body></html>

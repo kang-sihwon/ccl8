@@ -1,6 +1,6 @@
 # 최소 전투
 
-서버가 행동 허용, 적중, 방어 결과, 능력치와 사망을 확정한다. Standalone, Dedicated, Listen에서 같은 규칙을 쓴다. 소유 문서는 `Docs/CombatFoundation.md`, 초기 수치의 근거는 결정 11이다.
+서버가 행동 허용, 적중, 방어 결과, 능력치와 사망을 확정한다. Standalone, Dedicated, Listen에서 같은 규칙을 쓴다. 소유 문서는 `Docs/CombatFoundation.html`, 초기 수치의 근거는 결정 11이다.
 
 ## 하위 기능
 
@@ -29,4 +29,4 @@
 
 - 전투 스모크는 ASC에 Ability 입력 태그를 직접 보낸다. 마우스 버튼과 키가 올바른 태그로 매핑되는지는 확인하지 않는다.
 - 소유 문서가 미검증으로 남긴 범위(방어 구간의 정확한 경계, 동시 피격, 서버 예측 거절, 재접속)는 스모크 PASS로 덮이지 않는다.
-- 기본 CombatPlayground에 가드 시험용 장비가 빠졌던 이력이 있다(`Docs/QA/FullGameplayMCPQA-2026-10-12.md`의 F-03). 가드 경로를 MCP로 볼 때는 방패 픽업이 있는지 먼저 확인한다.
+- 기본 CombatPlayground에 가드 시험용 장비가 빠졌던 이력이 있다(`Docs/QA/FullGameplayMCPQA-2026-10-12.html`의 F-03). 가드 경로를 MCP로 볼 때는 방패 픽업이 있는지 먼저 확인한다.

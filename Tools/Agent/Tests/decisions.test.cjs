@@ -40,10 +40,10 @@ test('relations render on both decisions and the index matches the generator', t
   });
   const { decisions, findings } = loadDecisions(root);
   assert.deepEqual(findings, []);
-  const table = render(decisions);
+  const table = render(decisions, 'Docs/Decisions.md');
   assert.match(table, /\[결정 1\]\(decisions\/0001-first\.md\).*결정 2에서 보완 \| \[Coding\]\(Coding\.md\)/);
   assert.match(table, /\[결정 2\]\(decisions\/0002-second\.md\).*결정 1 보완/);
-  fs.writeFileSync(path.join(root, 'Docs/Decisions.md'), table);
+  fs.writeFileSync(path.join(root, 'Docs/Decisions.html'), render(decisions));
   fs.writeFileSync(path.join(root, 'Docs/Coding.md'), '근거는 [결정 2](decisions/0002-second.md)다.\n');
   assert.equal(check(root).code, 0);
 });
@@ -61,7 +61,7 @@ test('HTML decisions and legacy Markdown share one index and heading check', t =
   assert.deepEqual(findings, []);
   const table = render(decisions);
   assert.match(table, /0002-second\.html/);
-  fs.writeFileSync(path.join(root, 'Docs/Decisions.md'), table);
+  fs.writeFileSync(path.join(root, 'Docs/Decisions.html'), table);
   assert.equal(check(root).code, 0);
   fs.writeFileSync(path.join(root, file), html.replace('<h1>', '<p>'));
   assert.match(check(root).output, /heading .* is missing/);
@@ -88,7 +88,7 @@ test('links to the retired log or to the wrong decision file are reported', t =>
     'Docs/Plan.md': '[결정 1](decisions/0002-second.md), [결정 2](DesignLog.md), [결정 3](decisions/0003-none.md)\n',
   });
   const { decisions } = loadDecisions(root);
-  fs.writeFileSync(path.join(root, 'Docs/Decisions.md'), render(decisions));
+  fs.writeFileSync(path.join(root, 'Docs/Decisions.html'), render(decisions));
   const { output } = check(root);
   assert.match(output, /"결정 1" links to decision 2/);
   assert.match(output, /retired Docs\/DesignLog\.md/);
@@ -113,7 +113,7 @@ test('decision links inside HTML documents are checked, script text is not', t =
     'Docs/Page.html': '<p><a href="decisions/0001-first.md">결정 2</a></p>\n<script>"<a href=\\"decisions/0001-first.md\\">결정 9</a>"</script>\n<a href="DesignLog.md">옛</a>\n',
   });
   const { decisions } = loadDecisions(root);
-  fs.writeFileSync(path.join(root, 'Docs/Decisions.md'), render(decisions));
+  fs.writeFileSync(path.join(root, 'Docs/Decisions.html'), render(decisions));
   const { code, output } = check(root);
   assert.equal(code, 1);
   assert.match(output, /Docs\/Page\.html:1: "결정 2" links to decision 1/);

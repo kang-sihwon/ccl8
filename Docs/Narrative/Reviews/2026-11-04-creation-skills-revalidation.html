@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHANGES_REQUESTED: 세계관·정착지·모험 플롯·지도 재검증</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="changes_requested-세계관정착지모험-플롯지도-재검증">CHANGES_REQUESTED: 세계관·정착지·모험 플롯·지도 재검증</h1>
+<p>세계관과 여섯 지역 플롯의 골격은 이어지지만, 전투 강화 요청이 현행 플롯에 반영되지 않았고 아트 안내 일부가 보류 좌표를 현재 배치로 가리킨다. 두 항목을 우선 수정해야 한다. 대표 정착지 36곳의 설정과 지도 표기는 존재하며, 세계지도 면적과 주요 지역 거리의 재계산은 기존 결과와 일치했다. 후보 수정과 정본 반영은 수행하지 않았다.</p>
+<h2 id="검토-범위와-판정-기준">검토 범위와 판정 기준</h2>
+<p>2026-11-04 사용자가 승인한 스킬 조합으로 현재 소유 문서, 연결된 후보와 이미지 원본을 대조했다. Codex가 정착지·세력·지도·수치·아트와 문서 간 연결을 검토하고 보고서를 작성했다. 세션 모델의 읽기 전용 독립 검토 에이전트 한 명은 기본 후보·첫 장·모험 플롯 지도·주인공·지역별 상세·벨레스→로덴 현행안 전체를 검토했다. 독립 검토자는 파일을 수정하지 않았다. 지도·수치·아트 부분은 작성자의 재검증이며 별도 독립 검토라고 보고하지 않는다.</p>
+<table>
+<thead>
+<tr>
+<th>사용 스킬</th>
+<th>적용한 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creative Fiction Writer</td>
+<td>사건의 원인·선택·대가·성장·다음 지역 진입, 복선과 결말</td>
+</tr>
+<tr>
+<td>Game Designer Assistant</td>
+<td>일반 조우·보스의 역할, 전투 방식의 변화, 모든 무기 선택과 직접 전투</td>
+</tr>
+<tr>
+<td>Character Creator</td>
+<td>주인공의 욕망·약점, 동료의 개인 목적·권한·관계 변화</td>
+</tr>
+<tr>
+<td>Worldbuilding Studio</td>
+<td>생활 공급·통치·세력·정착지의 상호의존, 변경이 다른 문서에 미친 영향</td>
+</tr>
+<tr>
+<td>Mythology Creator</td>
+<td>세계수·에테르의 규칙, 몬스터 기원과 전승·기록의 연결</td>
+</tr>
+<tr>
+<td>Map Maker</td>
+<td>축척별 기준 분리, 정착지 수·방향·거리, 세계지도 면적과 시각 표기</td>
+</tr>
+<tr>
+<td>Concept Art Creator</td>
+<td>기존 이미지와 설정의 일치, 상태 변화·색·재질·실루엣, 제작 목록과 실제 산출물의 구분</td>
+</tr>
+<tr>
+<td>ccl8-narrative·ccl8-docs·ccl8-writing</td>
+<td>검토와 승인 구분, 증거·미검증 범위·문서 등록과 표현</td>
+</tr>
+</tbody>
+</table>
+<p>스킬의 적용 범위와 연결은 <a href="../../AgentContextTools/SkillUsage.html">스킬 사용 안내</a>를 따른다. 외부 자료 조사나 신규 이미지 생성은 하지 않았다. 문서 관계 그래프 조회는 오래된 그래프 경고와 일치 항목 없음으로 끝났으므로 원문 링크와 내용을 직접 확인했다.</p>
+<p>심각도는 <strong>BLOCKER</strong>(다음 작업을 진행할 수 없는 오류), <strong>WARNING</strong>(수정하지 않으면 재작업이 예상되는 문제), <strong>OBS</strong>(해석·재현성 개선을 위한 관찰)로 구분한다. BLOCKER는 없다. 현재 확인된 문제는 WARNING 2건과 OBS 2건이다. 이미 문서가 인정한 지도 오차와 미완성 후보는 별도 절에 둔다. 판정은 후보의 품질 검토 결과이며 사용자 승인이나 정본 승격이 아니다.</p>
+<p>기준은 <a href="../../decisions/0037-unrestricted-protagonist-weapons.html">무기 선택 결정 37</a>, <a href="../../decisions/0036-narrative-plot-drafts-and-retention.html">플롯 작업·이전안 보존 결정 36</a>, <a href="../../decisions/0035-nadir-map-presentation.html">수직 지도 표현 결정 35</a>다. 장기 여정의 규모를 첫 게임의 제작 범위 위반으로 판정하지 않았다.</p>
+<h2 id="수정이-필요한-항목">수정이 필요한 항목</h2>
+<h3 id="r1--warning--전투-강화-요청의-반영과-작업-추적이-빠졌다">R1 · WARNING · 전투 강화 요청의 반영과 작업 추적이 빠졌다</h3>
+<p>사용자는 벨레스→로덴 상세 작성 뒤 “좋은데 전투의 비중을 많이 높여줘”라고 요청했지만, 현행안에는 그 요청에 따른 개정이 없고 재검증 시작 시 작업 지도도 바로 세르나 구체화를 다음 일로 지정하고 있었다.</p>
+<ul>
+<li>근거: <a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot/2026-11-03-veles-roden.md">벨레스→로덴</a> 58-64행의 군체전, 86-103행의 철근지기전, 161행 이후의 다음 검토. 검토 기준 커밋 <code>e1c71c3</code>의 <a href="../CurrentWork.html">서사 현황</a> 10행은 다음 작업을 세르나 해수전·화물 반출·배 수리로 두었다.</li>
+<li>영향: 전투는 사건 해결에 필요하지만, 강화 요청을 처리했다는 근거가 없다. 장면별 시간이나 전투 반복 수가 없어 전투 비율을 숫자로 계산하거나 기존 비중을 단정할 수는 없다.</li>
+<li>수정 제안: 기존안을 보존하고 벨레스→로덴 전투 강화 개정을 먼저 작성한다. 진입전, 구조 중 조우, 보스전이 각각 다른 판단과 후속 사건을 만들도록 연결한다. 사람 간 갈등을 전부 전투로 바꾸거나 특정 무기를 강제할 필요는 없다.</li>
+<li>확신도: 높음. 이번 기록에서는 남은 작업 순서만 바로잡았으며 플롯 본문은 수정하지 않았다.</li>
+</ul>
+<h3 id="r2--warning--현행-아트-안내가-보류-배치안을-현재-좌표로-연결한다">R2 · WARNING · 현행 아트 안내가 보류 배치안을 현재 좌표로 연결한다</h3>
+<p>벨레스 지리·아트 안내 세 곳이 보류된 옛 공간 배치를 현재 참조처럼 가리켜 최신 지역 설계와 혼용될 수 있다.</p>
+<ul>
+<li>위치: <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-geography.html">벨레스 지리</a> 9행의 “현재 지역 좌표·평면도·동선”, <a href="../../ArtDirection/EtherFirstChapter/VelesReferences.html">벨레스 공간 참조</a> 34행의 “현재 평면 배치 후보”, <a href="../../ArtDirection/EtherFirstChapter.html">첫 장 시안 안내</a> 16행의 “세계지도 v3에 연결한” 안내.</li>
+<li>상충 근거: 세 링크의 대상인 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md">옛 공간 배치</a> 3행은 보류 자료임을 명시하고, 25행은 공동 급수대를 원점 <code>(58.5°N, 4.8°E)</code>으로 둔다. 최신 <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-region-layout.html">벨레스 지역 배치</a>는 나루를 원점으로 쓰며 세계지도 위경도에 아직 고정하지 않았다.</li>
+<li>영향: 이후 아트 작업에서 오래된 원점·방위·세계지도 연결을 재사용할 수 있다. 파일 링크가 열리므로 일반 링크 검사만으로는 발견되지 않는다.</li>
+<li>수정 제안: 현행 참조를 최신 지역 배치로 연결하고, 옛 문서는 비교 자료라는 설명과 함께 유지한다. 세계지도와 정합됐다는 표현도 현재 검증 범위에 맞춘다. 옛 파일을 지우는 방식은 쓰지 않는다.</li>
+<li>확신도: 높음. 이번 검토에서는 대상 문서를 수정하지 않았다.</li>
+</ul>
+<h3 id="r3--obs--세르나가-참조하는-선행-전투-경험의-장소가-모호하다">R3 · OBS · 세르나가 참조하는 선행 전투 경험의 장소가 모호하다</h3>
+<p><a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot/2026-11-03-regional-arcs.html">지역별 상세</a> 65행의 “강의 전투 경험”은 주인공이 이미 강 위에서 싸운 것으로 읽힐 수 있지만, 현행 로덴 상세에서 주인공은 시설 발판에서 싸우고 린이 수상 구조를 판단한다.</p>
+<ul>
+<li>대조 위치: <a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot/2026-11-03-veles-roden.md">벨레스→로덴</a> 80-82행, 94-101행.</li>
+<li>영향: 세르나에서 무엇이 처음 겪는 전투 조건인지 흐려진다. 강변 시설전까지 넓게 부르는 표현이라면 설정 모순으로 단정할 사안은 아니다.</li>
+<li>수정 제안: “강변 시설과 육지에서 쌓은 전투 경험”으로 좁히거나, R1 개정에서 실제 수상 조우를 채택했다면 해당 경험에 연결한다.</li>
+<li>확신도: 중간 이상. 독립 검토자가 연속성 문제로 제시했고 작성자는 표현의 모호성으로 분류했다.</li>
+</ul>
+<h3 id="r4--obs--지도-검증-해시의-정규화-설명이-저장값과-다르다">R4 · OBS · 지도 검증 해시의 정규화 설명이 저장값과 다르다</h3>
+<p><a href="../../ArtDirection/EtherWorldMap/Data/ether-world-map-land35-precise-v3-validation.json">세계지도 검증 JSON</a> 99행은 텍스트를 LF로 정규화한 SHA-256이라고 설명하지만, 101-102행의 JSON·SVG 해시는 현재 CRLF 원본 바이트의 해시와 일치한다.</p>
+<ul>
+<li>재확인: CRLF 원본 JSON·SVG 및 PNG 세 파일의 해시는 모두 저장값과 일치했다. JSON·SVG의 CRLF를 LF로 바꾸면 저장값과 일치하지 않았다.</li>
+<li>영향: 다른 기기에서 문서대로 LF 정규화를 적용하면 내용이 같아도 검증 실패로 보인다. 현재 지도 파일의 손상이나 면적 계산 오류를 뜻하지 않는다.</li>
+<li>수정 제안: 기존 검증 기록을 보존하고 후속 검증 기록에서 LF 정규화 해시를 새로 계산해 설명과 맞춘다. 원본 바이트 해시를 유지할 경우 줄바꿈까지 포함한 해시라고 명시한다.</li>
+<li>확신도: 높음. 이번에 해시 값을 덮어쓰지 않았다.</li>
+</ul>
+<h2 id="이미-알려진-오차와-미완성-후보">이미 알려진 오차와 미완성 후보</h2>
+<p>아래 항목은 새로 발견한 설정 모순이 아니다. 기존 문서가 제한이나 미정 상태를 명시하고 있으며 이번 검토에서도 해결됐다는 증거는 없었다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>확인한 상태·근거</th>
+<th>다음에 구체화할 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>36개 정착지 지도</td>
+<td><a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/ArtDirection/EtherWorldMap/2026-11-01-ignis-all-settlements-nadir.md">수직 평면 지도</a>의 확대도가 동서로 늘어나고 숲곁·들보리가 벨레스 동쪽에 표시된다. 바람재 주변의 이름 없는 점과 기호 차이도 남아 있다</td>
+<td>실제 지역 좌표에서 표식·인출선을 배치한다. 그림의 거리나 수관 크기를 측정 기준으로 쓰지 않는다</td>
+</tr>
+<tr>
+<td>세계지도와 지역도 연결</td>
+<td><a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-worldtree-scale.html">세계수 규모</a>와 <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-region-layout.html">지역 배치</a>는 아직 전역 위경도·수계에 고정되지 않았다</td>
+<td>지역 원점과 회전을 세계지도에 맞춘 뒤 산맥·강·해안을 대조한다</td>
+</tr>
+<tr>
+<td>세르나의 두 번째 실수</td>
+<td>지역별 상세 67·75행과 로덴 상세 82-84행. 로덴에서 린의 판단을 존중하기 시작한 뒤 세르나에서 다시 판단을 침해하는 구체적 행동이 미정이다</td>
+<td>린의 경고, 주인공이 이해한 정보, 개입 이유, 실제 손해를 연결해 성장의 단순 반복을 피한다</td>
+</tr>
+<tr>
+<td>북부의 선택 비용</td>
+<td>지역별 상세 111·119행. 구조 때문에 정상 진입로를 놓치지만 구조한 조사대원이 우회로 해독을 돕는다</td>
+<td>협력으로 상쇄되지 않고 남는 손실을 정한다. 구조를 택하지 않았다면 가능했던 일도 보여 준다</td>
+</tr>
+<tr>
+<td>후반 보스전 차별화</td>
+<td>지역별 상세 47·119·145행에서 주인공 저지와 동료의 설비 분리가 반복된다</td>
+<td>겨울지기는 이동·퇴로 유지 등 다른 판단을 중심으로 비교하고, 최종전에서 배운 것을 종합한다</td>
+</tr>
+<tr>
+<td>중앙 경비대장의 동기</td>
+<td>지역별 상세 139행은 대체 공급을 확인하고도 명령을 버리지 못하는 이유의 구체화가 필요하다고 적었다</td>
+<td>그가 책임지는 사람, 대안의 남은 한계, 명령을 바꿀 때의 손실 중 핵심 근거를 장면으로 제시한다</td>
+</tr>
+<tr>
+<td>심근룡 복선</td>
+<td>지역별 상세 143-153행에 생태와 로덴 흔적·하르덴 전승·북부 기록을 제안했지만, 로덴 상세의 정보·복선 표에는 아직 없다</td>
+<td>심근룡을 채택하면 흔적을 보는 사람·초기 오해·재해석을 각 지역 장면에 배치한다. 채택 전 미배치를 확정 설정 누락으로 세지 않는다</td>
+</tr>
+<tr>
+<td>동료 개인 플롯</td>
+<td><a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot/2026-11-03-protagonist.html">주인공</a>과 지역별 상세에 린·마렌·이르의 목적은 있으나 합류·이탈 일정과 개인 사건은 미정이다</td>
+<td>주인공을 돕는 일과 자기 목적이 충돌하는 선택을 각각 구체화한다</td>
+</tr>
+<tr>
+<td>생활·물류의 수치</td>
+<td><a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-settlement-network/2026-11-01-towns.html">일반 도시</a>·<a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-settlement-network/2026-11-01-villages.html">마을</a>의 생존 조건은 있으나 인구·생산량·비축 일수·운송량은 없다</td>
+<td>플롯에서 공급 기한이나 굶주림을 확정할 때 필요한 범위부터 계산한다. 플롯 작업을 위해 대륙 전체 경제 시뮬레이션을 먼저 만들 필요는 없다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="확인된-구성과-강점">확인된 구성과 강점</h2>
+<h3 id="정착지와-세력">정착지와 세력</h3>
+<p><a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-major-cities.html">대도시 목록</a>, <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-city-origins.html">도시 성장</a>, <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-political-relations.html">정치 관계</a>, <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-governance-layout.html">통치·생산·교역</a>, <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-settlement-network.html">정착망</a>과 도시·마을 상세를 대조했다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>확인 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대도시 8곳</td>
+<td>세계수 관리도시·로덴·세르나·하르덴·서안항·동안항·북부 관문도시·남동 평야도시. 성장 배경, 먹거리·동력·교역 의존, 지역 권력·갈등이 있다</td>
+</tr>
+<tr>
+<td>일반 도시 12곳</td>
+<td>T01-T12 상세 절이 순서대로 12개 있으며 중복·누락이 없다. 집산·수로·환적·비축·피항 등 역할이 대도시와 연결된다</td>
+</tr>
+<tr>
+<td>마을 16곳</td>
+<td>V01-V16 상세 절이 순서대로 16개 있으며 중복·누락이 없다. 여름뜰은 계절 거처로 구분된다</td>
+</tr>
+<tr>
+<td>정치권과 연맹</td>
+<td>정치권 4곳의 통치와 에테르 연맹의 계약·검사·금융 권한이 분리된다. 교역 관계를 영유권으로 취급하지 않는다</td>
+</tr>
+<tr>
+<td>공급과 갈등</td>
+<td>세르나 재고를 전량 해외 수입으로 가정하지 않고, 하르덴을 무한 대체 동력의 낙원으로 만들지 않는다. 주민 식량·종자·거목 휴식과 채권·납기 사이의 비용이 남는다</td>
+</tr>
+</tbody>
+</table>
+<p>36곳은 대표 정착지 목록이다. 대륙의 모든 정착지나 필수 방문 지역을 뜻하지 않는다. 현행 수직 지도는 <strong>36곳을 한 대륙도와 중앙 확대도에 표시한 한 장의 시안</strong>이며, 36개 도시 각각의 내부 평면도를 완성한 상태는 아니다.</p>
+<h3 id="플롯전투인물신화">플롯·전투·인물·신화</h3>
+<p><a href="../Drafts/2026-10-31-ether-taiga-dawn.html">기본 후보</a>, <a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter.md">첫 장</a>, <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot.html">모험 플롯 지도</a>, 주인공·지역별 상세·로덴 상세의 독립 검토와 작성자의 아트 지침 대조에서 다음을 확인했다.</p>
+<ul>
+<li>벨레스의 성공을 취소해 여행을 강요하지 않는다. 기록 전달에서 시작한 여정이 로덴의 증거, 세르나의 임시 물량, 하르덴의 대안, 북부의 정지 기록을 거쳐 중앙의 선택으로 이어진다.</li>
+<li>모든 무기를 사용할 수 있다는 목표와 무기별 숙련을 구분한다. 장면·아트 지침도 선택한 무기를 참조하며 도끼나 근접전으로 다시 고정하지 않는다. 실제 무기별 전투 성립은 별도 검증이다.</li>
+<li>주인공은 역할을 나누면서도 직접 공격하고 위험을 감수한다. 로덴 보스는 동료의 작업이 끝날 때까지 기다리는 것만으로 승리하지 않는다.</li>
+<li>린은 운송 계약·항행 판단·개인 여행 목적이 있고, 마렌은 과거의 책임과 현장 인계 의무가 있다. 주인공의 성장을 설명하는 대사만 맡는 동료가 아니다.</li>
+<li>몬스터를 검은 결정 하나로 설명하지 않는다. 바르툴의 해방, 군체의 생물 활동, 구조체 정지, 비룡 토벌, 거수 유도가 구분된다. 인간의 공급·정비 선택이 생물 위협을 키우지만 협상만으로 난동 중인 구조체가 멈추지는 않는다.</li>
+<li>세계수의 초자연적 기원을 무한 에너지나 즉시 회복으로 확장하지 않는다. 심근룡은 검은 결정의 원흉으로 확정되지 않았으며 인간의 과도한 채취 책임을 대체하지 않는다.</li>
+</ul>
+<h3 id="지도-수치-재계산">지도 수치 재계산</h3>
+<p><a href="../../ArtDirection/EtherWorldMap/Data/ether-world-map-land35-precise-v3.json">v3 해안 JSON</a>과 <a href="../../ArtDirection/EtherWorldMap/Images/ether-world-map-land35-precise-v3.svg">SVG</a>를 각각 읽고, 위경도 선분의 <code>sin(위도)</code> 적분을 심프슨 구적법으로 다시 계산했다. 기존 생성 코드나 저장된 면적 결과를 계산 입력으로 쓰지 않았다. 행성 둘레 40,000km와 선분 해석은 <a href="../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-map-production-basis.html">제작 기준표</a>, <a href="../../ArtDirection/EtherWorldMap/2026-11-01-precision-validation.html">기존 검증 기록</a>을 따른다.</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th style="text-align:right">이번 재계산 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON 전체 육지 비중</td>
+<td style="text-align:right">34.99999999999996%</td>
+</tr>
+<tr>
+<td>SVG 전체 육지 비중</td>
+<td style="text-align:right">34.99999999999628%</td>
+</tr>
+<tr>
+<td>이그니스 육지 면적</td>
+<td style="text-align:right">JSON 20,000,000.000000km², SVG 19,999,999.999995km²</td>
+</tr>
+<tr>
+<td>아르베나·오르다스·니베르</td>
+<td style="text-align:right">각각 40,000,000·35,000,000·10,000,000km²와 계산 정밀도 안에서 일치</td>
+</tr>
+<tr>
+<td>세라디온</td>
+<td style="text-align:right">약 73,253,536.262923km²</td>
+</tr>
+<tr>
+<td>SVG 대륙별 목표 차이</td>
+<td style="text-align:right">모두 0.001km² 미만</td>
+</tr>
+</tbody>
+</table>
+<p>지역 수치는 <a href="../../ArtDirection/EtherWorldMap/Data/worldtree-settlement-basis-v1.json">세계수·정착지 입력 JSON</a>의 좌표·높이·선분에서 다시 계산하고 저장된 <code>computed</code> 값과 비교했다. 방위정거도법 원점으로부터의 반경, 구면 점 사이 거리, 지역 도면의 평면 선분 길이를 구분했다.</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th style="text-align:right">이번 재계산 결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>세계수와 관리도시 중심</td>
+<td style="text-align:right">21.6333km</td>
+</tr>
+<tr>
+<td>세계수와 로덴</td>
+<td style="text-align:right">145.3444km</td>
+</tr>
+<tr>
+<td>세계수와 벨레스</td>
+<td style="text-align:right">208.6265km</td>
+</tr>
+<tr>
+<td>벨레스→로덴 구면 최단 거리 / 설계 강선</td>
+<td style="text-align:right">64.0311km / 73.3882km</td>
+</tr>
+<tr>
+<td>공방→수원 공동 보행선</td>
+<td style="text-align:right">1,464.3523m</td>
+</tr>
+<tr>
+<td>출항→공개 지점 강선</td>
+<td style="text-align:right">1,772.9904m</td>
+</tr>
+<tr>
+<td>나루에서 세계수 최상부 / 수관 하단 고도각</td>
+<td style="text-align:right">1.19744° / -0.17339°</td>
+</tr>
+<tr>
+<td>설계 강 중심선과 가림 능선 중심 최소 거리</td>
+<td style="text-align:right">295.3528m</td>
+</tr>
+<tr>
+<td>능선 반경·도면 강 반폭을 제외한 여유</td>
+<td style="text-align:right">41.4242m</td>
+</tr>
+</tbody>
+</table>
+<p>모든 표 항목은 기존 계산값의 표시 정밀도와 일치했다. 높이 8km·수관 너비 18km·상주 제한 반경 12km는 여전히 설계 후보이며, 거리 재계산으로 수목의 생물학적 성립이나 안전을 증명한 것은 아니다. 능선의 다섯 시선 표본 전체, 대륙 중첩·해협·교역선 교차·격자·래스터 면적은 이번에 전수 재실행하지 않았다. 해당 항목의 기존 PASS와 이번 재계산 범위를 구분한다.</p>
+<h3 id="지도와-아트의-화면-대조">지도와 아트의 화면 대조</h3>
+<p>이번에 PNG 원본 10장을 직접 열었다. <a href="../../ArtDirection/EtherWorldMap/Images/ether-world-map-land35-precise-v3.png">세계지도 v3</a>, <a href="../../ArtDirection/EtherWorldMap/Images/ignis-all-settlements-nadir-v1.png">36곳 수직 지도</a>, <a href="../../ArtDirection/EtherWorldMap/Images/veles-wider-region-nadir-v2.png">벨레스 수직 지도</a>, <a href="../../ArtDirection/EtherWorldMap/Images/worldtree-scale-and-influence-v1.png">세계수 치수도</a>, <a href="../../ArtDirection/EtherWorldMap/Images/ignis-central-settlement-layout-v1.png">중앙 정착망</a>, <a href="../../ArtDirection/EtherWorldMap/Images/veles-first-chapter-layout-v2.png">첫 장 지역도</a>, <a href="../../ArtDirection/EtherWorldMap/Images/ignis-major-cities-v1.png">도시 개념도</a>, <a href="../../ArtDirection/EtherWorldMap/Images/ignis-governance-production-trade-v2.png">정치·교역 개념도</a>, <a href="../../ArtDirection/EtherFirstChapter/Images/veles-workshop-water-quay.png">공방·나루 참조</a>, <a href="../../ArtDirection/EtherFirstChapter/Images/veles-village-center.png">마을 중심 참조</a>다.</p>
+<ul>
+<li>수직 지도에서 등고선, 수관·지붕의 윗면과 UI 없는 표현을 확인했다. 대륙도 27곳과 중앙 확대도 9곳의 이름을 문서 목록과 대조했다. 거리·방향·기호의 알려진 오차는 남아 있다.</li>
+<li>옛 도시·정치 이미지는 사선 지형과 과장 기호를 쓰지만 현행 안내가 개념도로 구분한다. 이 이미지를 보존한 사실 자체를 최신 수직 지도 규칙 위반으로 세지 않았다.</li>
+<li>벨레스 두 참조에는 붉은 지붕·청록 덧문·겨자 천막·목재와 돌·물가 작업 공간이 보인다. <a href="../../ArtDirection/EtherFirstChapter/VelesReferences.html">기존 참조 평가</a>의 식수 유입·배수 불명확, 접안 수역과 빠른 흐름의 분리 부족은 해소되지 않았다. 두 장을 동일한 완성 배치로 취급할 근거도 없다.</li>
+<li><a href="../../ArtDirection/EtherFirstChapter/Designs.html">디자인 목록</a> 40항목과 <a href="../../ArtDirection/EtherFirstChapter/Scenes.html">장면 목록</a> 38항목은 프롬프트와 검수 기준이다. 해당 첫 장 이미지 폴더의 실제 보관본은 벨레스 참조 두 장이다. 목록 78항목을 완성 이미지 78장으로 세지 않는다.</li>
+<li>프롬프트에서는 채취부·보온부·송수부의 기능, 바르툴의 앞다리·가슴 결박 단계, 정상 에테르와 검은 결정, 선택 무기 참조가 구분된다. 인물·보스의 실제 외형 연속성은 생성된 상태별 이미지가 없어 확인하지 못했다.</li>
+</ul>
+<h2 id="검증하지-않은-범위와-다음-작업">검증하지 않은 범위와 다음 작업</h2>
+<p><a href="../World.html">World</a>와 <a href="../Scenario.html">Scenario</a>의 확정 영역은 비어 있다. 이번 검토는 기존 후보 전체의 채택, 최종 보스 결정, 전투 강화 개정, 시안 수정·재생성, UE 실행, 무기별 판정·밸런스, 실제 수문·기후·생태·항행·경제 시뮬레이션을 수행하지 않았다. 과거 폐기·보류 이미지와 모든 생성 프롬프트의 전수 대조, 외부 작품과의 유사성 조사도 범위 밖이다.</p>
+<p>후속 작업의 추천 순서는 다음과 같다. 이번에는 검토 보고서와 작업 현황만 기록했다.</p>
+<ol>
+<li>벨레스→로덴의 전투 강화 개정을 먼저 작성한다. 기존안은 결정 36에 따라 보존하고 전투 경험의 연결도 함께 정리한다.</li>
+<li>보류 좌표를 현재 참조로 소개하는 안내를 수정한다. 지도 해시 설명은 후속 검증 기록에서 바로잡는다.</li>
+<li>세르나의 판단 실패·배 수리·반출, 북부의 선택 비용, 후반 전투 차이와 동료 개인 사건을 구체화한다.</li>
+<li>지도 작업을 재개할 때 최신 좌표로 표식과 확대도를 보정한다. 심근룡은 채택 여부를 정한 뒤 지역별 복선을 배치한다.</li>
+</ol>
+<p>작업 상태는 <a href="../CurrentWork.html">서사 작업 현황</a>이 소유한다. 기존 PASS 보고서와 후보 원문은 보존하며, 이 재검증 결과가 앞선 검토의 제한된 통과 사실을 소급해서 지우지는 않는다.</p>
+<h2 id="기록-검증">기록 검증</h2>
+<p>보고서와 작업 지도 등록 후 <code>node Tools/Agent/docs.cjs check</code>는 문서 337개에서 오류 0건이었다. <code>preserve.cjs</code>로 기존 현황·작업 지도를 새 현황·지도·보고서와 대조한 결과 결정·숫자·경로·링크 누락은 0건이었다. <code>git diff --check</code>도 통과했다. 독립 검토자가 자신의 서사 지적과 검토 범위가 보고서에 반영됐는지 확인했으며, 아트 검토 주체를 구분하라는 관찰 한 건을 반영했다.</p>
+</main></body></html>

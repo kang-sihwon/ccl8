@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ccl8의 콘셉트 이미지 → Tripo → UE 적용안</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="ccl8의-콘셉트-이미지--tripo--ue-적용안">ccl8의 콘셉트 이미지 → Tripo → UE 적용안</h1>
+<p>콘셉트 이미지로부터 3D 초안을 만드는 경로는 문서상 가능하다. 첫 시험은 같은 입력으로 H3.1과 P2를 비교하고, 채택한 형상에만 후처리를 붙이는 방안을 제안한다. 이 문서는 제작 제안이며 캐릭터 화풍이나 에셋 예산을 확정하는 결정은 아니다. <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-model/standard">이미지 생성 API</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-model/p">P 이미지 생성</a>, <a href="../Tripo-2026-11-18.html">조사 지도</a></p>
+<h2 id="화풍-탐색과-모델-입력-분리">화풍 탐색과 모델 입력 분리</h2>
+<p>화풍 비교는 실루엣, 비례, 면의 처리, 재질 묘사, 색·명암의 단순화 정도가 달라야 한다. 같은 그림체에서 복장과 색만 바꾸면 디자인 후보는 늘지만 표현 방식의 비교는 되지 않는다. 주인공·NPC·몬스터 각각에서 이 축을 비교하는 방안을 제안한다.</p>
+<p>3D 생성에 넘길 때는 선택한 표현을 하나로 고정한다. 아트 감상용 배경·역동적인 포즈·극적인 조명을 그대로 넘기면 대상의 구조와 그림에 포함된 연출을 분리하기 어렵다. 모델링용 이미지는 별도로 정리한다.</p>
+<table>
+<thead>
+<tr>
+<th>입력 기준 제안</th>
+<th>확인할 내용</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대상 한 개</td>
+<td>화면 전체의 주인공이 분명하고 잘리지 않음</td>
+<td>배경·소품을 본체로 해석할 여지 감소</td>
+</tr>
+<tr>
+<td>전신·분리된 팔다리</td>
+<td>손발과 몸통의 경계가 보임</td>
+<td>붙은 부위와 숨은 관절을 확인하기 쉬움</td>
+</tr>
+<tr>
+<td>일정한 조명</td>
+<td>재질색과 강한 명암을 구분할 수 있음</td>
+<td>delight 처리 전후 비교 가능</td>
+</tr>
+<tr>
+<td>시점 일관성</td>
+<td>정면·측면·후면의 비율과 장식이 일치</td>
+<td>멀티뷰 입력끼리의 모순 감소</td>
+</tr>
+<tr>
+<td>구조가 보이는 털·장식</td>
+<td>큰 털 덩어리, 뿔 뿌리, 갑옷 겹침이 읽힘</td>
+<td>표면 무늬와 실제 형상을 구분</td>
+</tr>
+<tr>
+<td>고정된 디자인</td>
+<td>얼굴·의상·부위 개수 확정</td>
+<td>3D 단계의 우발적인 변형을 판정 가능</td>
+</tr>
+</tbody>
+</table>
+<p>외부 이미지 도구의 사용 여부는 이 기준을 충족하는지로 판단한다. Tripo 자체도 t_pose, character_completion, asset_extraction, 3d_enhance 같은 이미지 템플릿과 멀티뷰 생성 기능을 제공한다. 결과가 원안을 유지하는지는 확인해야 한다. <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-image">이미지 편집</a></p>
+<h2 id="h와-p의-비교-시험">H와 P의 비교 시험</h2>
+<p>Codex에서 선택한 이미지 한 장을 첨부하고 다음처럼 지시할 수 있다. 첫 문장은 형상 시험, 두 번째 문장은 시안을 채택한 뒤의 별도 작업 예시다. <a href="https://developers.tripo3d.ai/ko/docs/codex-plugin">Codex 사용법</a></p>
+<blockquote>
+<p>@Tripo 3D 첨부한 동물 보스 전신 이미지를 H3.1로 모델링해 줘. 이번에는 형상만 만들고 텍스처와 PBR은 꺼 줘. 뿔과 발을 검토할 수 있게 모델 파일과 가능한 미리보기, 작업 ID를 저장해 줘.</p>
+</blockquote>
+<blockquote>
+<p>방금 고른 모델의 작업 ID를 사용해서 원화 기준으로 텍스처와 PBR을 만들어 줘. 사족 리깅 가능 여부도 검사하고 결과를 보여 줘.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>후보</th>
+<th>제안 설정</th>
+<th>비교할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H3.1 형상</td>
+<td>model=v3.1-20260211, texture=false, pbr=false</td>
+<td>실루엣·얼굴·뿔·갑옷 구조의 해석</td>
+</tr>
+<tr>
+<td>P2 형상</td>
+<td>model=P2-20260801, texture=false, pbr=false, face_limit 명시</td>
+<td>같은 실루엣의 유지와 토폴로지</td>
+</tr>
+<tr>
+<td>선택 후보의 재질</td>
+<td>v3.5 텍스처, delight와 PBR 명시</td>
+<td>원화 색상, 구워진 조명, UV 이음새</td>
+</tr>
+<tr>
+<td>선택 후보의 리그</td>
+<td>rig-check 후 체형별 버전</td>
+<td>실제 굽힘·접지·관통</td>
+</tr>
+</tbody>
+</table>
+<p>면 수는 시험 대상에 맞춰 정하며 문서 예제의 5,000면을 ccl8의 확정 예산으로 가져오지 않는다. P2 쿼드 후보는 FBX로 나와 미리보기와 후처리 입력 형식도 달라진다. H의 디테일이 더 좋거나 P의 변형이 더 좋다는 결론은 결과를 보기 전까지 미확인이다.</p>
+<p>대안은 H 한 종류로 형상을 확정한 다음 리토폴로지를 하는 방식이다. 생성 후보 수는 줄지만 리토폴로지로 실루엣과 관절이 손상될 수 있다. P 직접 생성은 단계가 짧지만 원하는 미세 형상과 표면을 잃을 수 있어 같은 대상 비교가 필요하다.</p>
+<h2 id="주인공npc동물-보스">주인공·NPC·동물 보스</h2>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>모델 입력에서 강조</th>
+<th>후처리·검증 제안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주인공</td>
+<td>얼굴 식별성, 의상 레이어, 손, 장비 부착부</td>
+<td>얼굴·손 변형, 장비 소켓, 게임 카메라에서 실루엣</td>
+</tr>
+<tr>
+<td>일반 NPC</td>
+<td>종족·직업 차이를 만드는 비례와 의상</td>
+<td>공유 리그 가능성, 재질·장비 변형의 비용</td>
+</tr>
+<tr>
+<td>일반 몬스터</td>
+<td>공격 부위와 보행 구조</td>
+<td>접지·입·꼬리, 실제 충돌과 공격 도달 범위</td>
+</tr>
+<tr>
+<td>동물 보스</td>
+<td>동물 골격의 설득력, 무게, 과장된 뿔·근육</td>
+<td>사족 리그, 목·어깨 가동, 털 실루엣, 보스 공격 전용 동작</td>
+</tr>
+</tbody>
+</table>
+<p>사실적인 털 보스의 원화에서 보이는 가는 털, 열린 입·치아, 얇은 뿔과 장식은 각각 별도 검토 대상이다. 3D 생성 결과에 털이 보인다고 Groom 데이터, 헤어 카드, 물리 반응이 만들어졌다고 판단하지 않는다. 공식 개발자 문서에서 이 결과물 보장을 찾지 못했다.</p>
+<p>비휴머노이드 자동 리깅과 걷기 프리셋은 보행 확인용 후보로 사용한다. 몸을 비틀거나 돌진·도약하는 보스 동작, 뿔과 입의 독립 제어, 공격 판정 타이밍은 게임 제작 단계에서 추가로 해결할 범위다. <a href="Animation.html">리깅·프리셋 제약</a></p>
+<h2 id="권장-작업-기록">권장 작업 기록</h2>
+<p>생성마다 입력 이미지 원본, 요청 JSON 또는 CLI 계획, 실제 모델 버전, seed, task_id, 상위 task_id, credits_consumed를 함께 보존하는 방안을 제안한다. 미리보기와 3D 파일을 모두 저장하고 최종 채택 이유를 남긴다. 임시 다운로드 URL만 남기면 파일 회수가 불안정하다.</p>
+<table>
+<thead>
+<tr>
+<th>보존 항목</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원본 콘셉트·모델링용 뷰</td>
+<td>원안과 입력 변환의 차이 추적</td>
+</tr>
+<tr>
+<td>model/texture_version/delight/seed</td>
+<td>기본값 변화와 생성 조건 추적</td>
+</tr>
+<tr>
+<td>입력·출력 task_id 관계</td>
+<td>형상·재질·리그 단계 재개</td>
+</tr>
+<tr>
+<td>단계별 credits_consumed</td>
+<td>생성 한 번과 전체 체인 비용 구분</td>
+</tr>
+<tr>
+<td>모델 파일·텍스처·프리뷰</td>
+<td>만료 URL과 독립적으로 보관</td>
+</tr>
+<tr>
+<td>UE 검사 결과</td>
+<td>생성 성공과 게임 채택을 구분</td>
+</tr>
+</tbody>
+</table>
+<p>파일을 바로 게임 Content에 자동 반입하는 대신 검토용 출력 폴더에서 확인하는 방안을 제안한다. 이 조사에서 새 에셋이나 게임 코드는 만들지 않았다.</p>
+<h2 id="비용-예시">비용 예시</h2>
+<p>다음은 공개 단가를 더한 시험 예산이다. 한 번씩 성공하고 표준 옵션을 사용하며 할인·재생성·외부 이미지 비용이 없다고 가정한다. 실제 청구액은 credits_consumed로 확인한다. <a href="Operations.html#크레딧과-요금">요금 근거</a></p>
+<table>
+<thead>
+<tr>
+<th>시험 구성</th>
+<th style="text-align:right">계산, 크레딧</th>
+<th style="text-align:right">환산</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>같은 이미지의 H 형상과 P2 형상 비교</td>
+<td style="text-align:right">20 + 100 = 120</td>
+<td style="text-align:right">$1.20</td>
+</tr>
+<tr>
+<td>H 이미지 표준 재질 → v3 삼각 리토폴로지+smart_uv → 기본 변환</td>
+<td style="text-align:right">30 + 35 + 5 = 70</td>
+<td style="text-align:right">$0.70</td>
+</tr>
+<tr>
+<td>P2 이미지 표준 재질 → rig-check → rig → 애니메이션 하나 → 기본 변환</td>
+<td style="text-align:right">110 + 0 + 25 + 10 + 5 = 150</td>
+<td style="text-align:right">$1.50</td>
+</tr>
+<tr>
+<td>멀티뷰 생성 → H 멀티뷰 표준 재질</td>
+<td style="text-align:right">10 + 30 = 40</td>
+<td style="text-align:right">$0.40</td>
+</tr>
+<tr>
+<td>위 H 멀티뷰에서 시점 두 개 편집 후 생성</td>
+<td style="text-align:right">10 + 2×5 + 30 = 50</td>
+<td style="text-align:right">$0.50</td>
+</tr>
+</tbody>
+</table>
+<p>두 번째 예시의 smart_uv는 리토폴로지 작업에 포함된 옵션이다. 별도 Smart UV가 필요하면 20크레딧을 추가한다. 변환에서 texture_size나 scale_factor 등을 바꾸면 기본 5 대신 고급 10이 될 수 있다. retarget의 animations 배열 5개는 10크레딧 한 번이 아니라 애니메이션별 비용을 고려한다.</p>
+<p>성공했지만 디자인이 마음에 들지 않는 작업은 실패 환불과 다르다. 재생성 횟수와 채택률을 별도로 기록해야 에셋 한 개의 실제 제작비를 계산할 수 있다.</p>
+<h2 id="ue-반입-검증안">UE 반입 검증안</h2>
+<p>아래 항목은 시험 계획이다. 현재 UE 5.8.3에서 이 결과를 실행한 것은 아니다. 공식 UE 플러그인의 호환 표는 5.6.0이므로, CLI로 파일을 생성하는 경로와 UE 플러그인 빌드 호환성을 구분한다. <a href="https://developers.tripo3d.ai/ko/docs/plugins">UE 플러그인 안내</a></p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>확인할 결과</th>
+<th>실패 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>파일 재열기</td>
+<td>메시·텍스처·리그를 독립 도구에서 표시</td>
+<td>파일은 있으나 손상되거나 종속 텍스처 누락</td>
+</tr>
+<tr>
+<td>Static/Skeletal Mesh 반입</td>
+<td>의도한 종류와 구조</td>
+<td>부품 병합, 스켈레톤 누락</td>
+</tr>
+<tr>
+<td>크기·축·피벗</td>
+<td>게임 기준 치수와 방향</td>
+<td>정규화·단위 변환 중복, 발 위치 어긋남</td>
+</tr>
+<tr>
+<td>재질</td>
+<td>Base Color·Normal·Roughness·Metallic의 실제 연결</td>
+<td>맵 누락, 조명 이중 적용, UV 이음새</td>
+</tr>
+<tr>
+<td>리그·애니메이션</td>
+<td>스켈레톤 대응, 관절 변형·접지·이동</td>
+<td>어깨 찌그러짐, 발 미끄러짐, 루트 모션 오류</td>
+</tr>
+<tr>
+<td>충돌·소켓</td>
+<td>이동·피격·장비 부착</td>
+<td>보이는 형태와 판정 불일치</td>
+</tr>
+<tr>
+<td>성능</td>
+<td>면 수·재질 슬롯·텍스처 메모리·LOD</td>
+<td>저폴리여도 재질·텍스처 비용 과다</td>
+</tr>
+<tr>
+<td>PIE 관찰</td>
+<td>게임 카메라와 조명에서 식별성·동작</td>
+<td>뷰어에서는 괜찮지만 전투 화면에서 읽히지 않음</td>
+</tr>
+</tbody>
+</table>
+<p>검증을 통과한 자산만 채택한다는 기준을 제안한다. 실제 채택과 스타일 확정은 <a href="../../ArtDirection.html">ArtDirection</a> 및 관련 결정에 기록하고, 도구 간 이미지 비교는 <a href="../../ConceptImageToolTest.html">ConceptImageToolTest</a>에서 이어간다.</p>
+<h2 id="fab-건축-후보의-로컬-파일">Fab 건축 후보의 로컬 파일</h2>
+<p>벨레스 건축 후보 중 아래 패키지는 2026-11-18에 Epic Launcher의 VaultCache에서 실제 UE 에셋 파일을 확인했다. 수량은 각 캐시의 <code>data/Content</code> 아래에 있는 <code>.uasset</code> 파일 개수다. 패키지마다 표본 파일의 UE 패키지 헤더도 확인했다. <a href="../../ArtDirection/VelesBuildingKits-2026-11-18.html">아트디렉션 후보 비교표</a></p>
+<table>
+<thead>
+<tr>
+<th>아트 후보</th>
+<th>로컬 패키지 폴더</th>
+<th style="text-align:right">캐시의 .uasset</th>
+<th>ccl8에서 같은 폴더명 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K01 Modular Medieval Town with Interior</td>
+<td>Modular_MedievalTown_WI</td>
+<td style="text-align:right">809</td>
+<td>확인되지 않음</td>
+</tr>
+<tr>
+<td>K02 Modular Fantasy House</td>
+<td>ModularFantasyHouse</td>
+<td style="text-align:right">201</td>
+<td>확인되지 않음</td>
+</tr>
+<tr>
+<td>K05 Stylized Village Fatpack 후보와 폴더명이 대응</td>
+<td>Stylized_Village</td>
+<td style="text-align:right">1,052</td>
+<td>확인되지 않음. 상품 ID 일치는 미확인</td>
+</tr>
+<tr>
+<td>K07 Nordic Fishing Hut</td>
+<td>Fishermans_Cabin</td>
+<td style="text-align:right">2,407</td>
+<td>Content/Fab에 1,246개, Content/TestResources에 45개</td>
+</tr>
+</tbody>
+</table>
+<p>이 네 폴더는 별도 리소스 프로젝트의 <code>&lt;ResourceProject&gt;/Content</code>에도 있다. 기기별 설치 경로는 자리표시자로 표기했다. K01·K02를 시험할 때는 로컬 원본을 사용할 수 있다. 나머지 건축 상품과 Quixel 개별 상품의 전체 다운로드 여부, 모든 의존성의 무결성, ccl8 에디터에서의 로드는 이 파일 확인만으로 확정할 수 없다.</p>
+</main></body></html>

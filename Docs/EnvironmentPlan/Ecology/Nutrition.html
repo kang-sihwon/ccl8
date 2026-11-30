@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>집계 생물의 에너지·먹이·기아</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="집계-생물의-에너지먹이기아">집계 생물의 에너지·먹이·기아</h1>
+<p>집계 생물도 세계 시간이 흐르면 에너지를 소비하고, 같은 서식지의 먹이를 먹거나 기아로 죽는다. 계산은 <code>Source/KSIEnvironment/Private/KSIEcologyNutrition.cpp</code>가 맡는다. <a href="../Ecology.html">생태계·생애</a>의 하위 사양이며 범위는 <a href="../../decisions/0019-natural-environment-and-labs.html">결정 19</a>의 단계 8을 따른다. 에너지와 먹이 계수는 게임 실험용 값이다.</p>
+<h2 id="진행-순서">진행 순서</h2>
+<p>집계는 같은 출생 시각의 생물을 연령군 하나로 묶어 개체 수를 기록한다. 예를 들어 20마리 가운데 3마리를 Actor로 표현하면 집계에 17마리, 예약에 3마리가 남는다. 집계 17마리도 예약 개체처럼 에너지와 먹이를 계산한다.</p>
+<p><code>KSIEcologyBehavior.cpp::AdvanceBehavior</code>는 먹이를 재생한 뒤 명시적인 개체 행동을 계산하기 전에 <code>AdvanceAggregate</code>로 집계를 먼저 계산한다. 후보가 실패하면 호출자 <code>AdvanceTo</code>가 원본을 유지한다.</p>
+<p>종의 <code>AggregateDietMask</code>가 0이면 기존 동작을 유지한다. 활성 종이 있으면 <code>KSIEcologyAdvance.cpp::AdvanceCandidate</code>가 정수 세계초마다 경계를 만든다. Actor가 없고 등록된 먹이가 없어도 대사와 기아가 진행한다. 이는 프레임마다 모든 생물을 생성하는 방식보다 상태가 적지만, 각 생물의 식사 이력과 경쟁 순서를 표현하지 못한다.</p>
+<h2 id="에너지-계산과-음식-원장">에너지 계산과 음식 원장</h2>
+<p><code>FKSIEcologyNutrition</code>은 개체당 평균 에너지 <code>Energy</code>, 에너지가 없었던 시간 <code>StarvedSeconds</code>, 마지막 계산 시각 <code>LastStepSeconds</code>를 가진다. 에너지는 0에서 1 사이다. <code>Charge</code>는 마지막 계산 이후 소비량을 먼저 빼고, 실제로 에너지가 0이었던 시간만 기아에 더한다.</p>
+<p>시험 입력의 에너지 1과 초당 대사 0.25를 대입하면 2초 후 에너지는 <code>1 - 0.25 × 2 = 0.5</code>다. 4초가 되면 0이 된다. 기아 제한이 2초라면 먹이가 없는 6초 경계에서 죽는다. 이 순서는 <code>ReservationStarvationAndRestart</code>가 검사한다.</p>
+<p><code>AdvanceAggregate</code>는 같은 서식지이면서 먹이 마스크가 맞는 공급원에서 가용량과 필요량 중 작은 값을 꺼낸다. 공급원의 <code>AvailableUnits</code>를 줄이고 <code>ConsumedUnits</code>를 늘린다. 개체군의 <code>AggregateConsumedUnits</code>에도 같은 소비를 기록한다. 이 누계는 개체가 죽거나 집계로 돌아가도 남는다. <code>ValidateBehavior</code>는 집계 소비와 명시적인 개체 행동 소비의 합을 전체 공급원의 소비와 대조한다.</p>
+<p>소비 순서는 정렬한 개체군·연령군·먹이 GUID로 고정한다. 집계와 행동 없는 예약이 먼저 먹고 명시적인 행동이 뒤에서 먹는다. 저장 재개의 순서를 고정하기 쉽지만 앞 순서가 부족한 먹이를 선점할 수 있다. 공정한 경쟁이나 포식 관계가 필요한 경우에는 별도의 배분 정책이 필요하다. 섭식 후 에너지가 양수가 되면 기아 시간을 해제한다. 소량의 반복 섭식에 따른 장기 영양실조·체중 손실은 이 정책에 없다.</p>
+<h2 id="예약과-반환-시-상태-이전">예약과 반환 시 상태 이전</h2>
+<p><code>Materialize</code>는 집계에서 한 마리를 차감하면서 그 연령군의 에너지와 기아를 개체에 복사한다. <code>AddBehavior</code>도 이 상태를 이어받으므로 행동을 새로 붙여 에너지를 1로 초기화하지 않는다. 행동이 없는 예약은 Actor·Mass·숨김 여부와 관계없이 집계 정책으로 진행한다.</p>
+<p>일반 예약 개체를 반환할 때는 수량만 더하지 않는다. 반환 시각까지 양쪽 대사를 정산하고, 개체 수로 가중한 평균 에너지를 저장한다. <code>Policy.AggregateDietMask</code>가 활성이면 수량을 늘리기 전에 <code>Cohort.Nutrition.Merge</code>를 실행한다.</p>
+<p>집계 9마리의 평균이 0.2이고 반환할 한 마리의 에너지가 0.8이라면 새 평균은 <code>(9 × 0.2 + 1 × 0.8) / 10 = 0.26</code>이다. 총 에너지는 같지만 0.8이었던 한 마리의 차이는 사라진다. 기아 시간은 둘 중 긴 값을 보존하며 이후 에너지가 양수인 계산에서 해제한다. 중요한 개체는 기존 정책대로 예약 ID를 유지하므로 일반 집계로 합치지 않는다.</p>
+<p>집계 정책이 활성인 종의 개별 행동도 <code>Charge</code>를 사용해 실제로 에너지가 없었던 시간만 기아에 더한다. 기존 비활성 종은 이전의 단계 전체를 세는 규칙을 유지한다. 집계 이주와 출생·유입도 같은 <code>Merge</code>를 사용한다. 출생·유입의 초기 에너지는 1이다. 기아 사망은 세계·개체군·연령군·개체·사건 시각에서 결정한 ID로 기존 사망 원장을 사용한다. 행동 없는 예약이 죽으면 실행권도 회수한다. Agent의 생애 상태로 소유권을 이전하는 기능은 아직 연결하지 않았다.</p>
+<h2 id="저장-형식과-이전-파일">저장 형식과 이전 파일</h2>
+<p>생태 본문은 형식 6이다. 종의 집계 식사 정책, 연령군과 예약의 영양 상태, 개체군의 집계 소비 누계를 저장한다. 바깥 세계 봉투는 기존 형식 7을 유지한다. 형식 번호가 가리키는 소유자가 서로 다르므로 함께 증가시킬 필요는 없다.</p>
+<p>생태 형식 1-5에는 이 필드가 없다. 읽을 때 <code>AggregateDietMask = 0</code>으로 두어 과거 저장에 없던 대사나 기아를 임의로 활성화하지 않는다. 새 실험장 초기 상태는 정책을 활성화한다. 이전 저장에 새 정책을 적용해 실험하려면 전체 초기화로 새 기준 상태를 만든다.</p>
+<p>구형 회귀 검사는 최신 파일의 버전 숫자만 바꾸면 안 된다. <code>CCLEcologyLegacyTest.h</code>는 형식 6에서 추가된 필드를 실제로 제거해 형식 5의 바이트 배치를 만든다. 기존 형식 3·4 검사도 이 결과에서 각 형식의 필드를 제거한다. 별도의 수작업 형식 5 입력으로 정책 비활성 변환을 검사한다.</p>
+<h2 id="구역-06에서-확인하는-값">구역 06에서 확인하는 값</h2>
+<p>두 환경 맵의 <strong>F7 → 06 생태계</strong>에서 먹이 추가, Actor·Mass·숨김 전환을 실행한다. 각 서식지 바닥의 표시는 개체군 수·먹이·개체 에너지·집계 에너지를 보여 준다. 메뉴는 개체와 집계의 에너지·섭취 누계를 나란히 표시한다. 서버 공개 행에는 집계 에너지와 소비 누계도 포함되며 클라이언트가 이를 복제받는다. 공간 이동과 섭식은 기존 지형·수중·공중 질의를 사용한다.</p>
+<p>초기 먹이는 서식지마다 100단위다. 초기 에너지 0.35인 20마리를 1까지 채우려면 <code>20 × 0.65 / 0.2 = 65</code>단위가 필요하다. 정상 섭식을 관찰하는 실험장과 먹이 부족을 확인하는 자동 검사에 다른 입력을 사용한다. 수치 정의는 <code>CCLEcologyExperiment.cpp::MakeInitial</code>에 있다.</p>
+<h2 id="실행-근거와-재현">실행 근거와 재현</h2>
+<p>2026-10-11 UE 5.8.3에서 프로젝트 파일 생성과 Editor 빌드가 성공했고 전체 CCL 자동화는 158/158, 경고·실패·미실행 0이었다.</p>
+<p><code>CCL.Environment.Ecology.Nutrition.ReservationStarvationAndRestart</code>는 기아 사망·예약 반환·실행권 회수·분할 재개·실패 원본 보존·구형 변환을 검사한다. <code>MigrationAndBehaviorTransfer</code>는 소수 시각에서 에너지 이전, 중복 이주의 한 번 반영, 집계와 개체의 같은 기아 종료 시각을 검사한다. <code>ScaleAndRepeatedRestore</code>는 100개 개체군의 합계 100만 마리, 세계 3600초, 60회 저장·복원을 검사한다.</p>
+<p>구역 06의 화면·조작·복원은 Scenario Standalone, 집계 관측·표현·복원 복제는 Listen Scenario와 Editor Dedicated Playground에서 통과했다. 실제 공간의 새 프로세스 이어 진행은 Scenario Standalone, 지연·손실은 Listen Scenario와 Dedicated Playground에서 통과했다. 네트워크 실행은 80ms·2%, 첫·늦은 접속 조건이다.</p>
+<p>집계 규모 검사는 100개 연령군으로 100만 마리를 표현한다. 위 자동화 실행에서 진행·직렬화·반복 복원은 0.688277초, 최대 스냅샷은 42,272바이트였다. 이는 값 모델을 한 번 실행해 측정한 결과이며 100만 Actor·Mass Entity나 전체 월드의 성능 수치가 아니다. 실제 시간 1시간의 장기 실행도 이 검사에 포함하지 않는다.</p>
+<p>공간 이동의 위 세 실행은 개별 행동의 기아 시간 정밀화 전 결과다.</p>
+<h3 id="windows-gameserver-패키지의-생태-실행">Windows Game·Server 패키지의 생태 실행</h3>
+<p>같은 최종 영양 상태 구현을 Windows Development Game·Server로 각각 빌드·쿠킹했고 두 UAT 모두 종료 코드 0이다. Dedicated 검사의 서버는 실제 <code>CCLServer.exe</code>, 클라이언트는 실제 <code>CCL.exe</code>다.</p>
+<p>Playground 구역 06의 화면·조작·저장 복원이 통과했고 캡처에서 집계 에너지·섭취 표시를 확인했다. Scenario 공간 이동·새 프로세스 재개가 통과했다. Scenario 구역 06 복제·표현·복원과 Playground 공간 이동·섭식·복원은 Dedicated, 80ms·2%, 첫·늦은 접속에서 통과했다.</p>
+<p>이 네 결과는 구역 09의 관찰 시간 수정 전 패키지다. 후속 통합 패키지의 검사와 전체 월드 계측은 <a href="../../EnvironmentPlan.html">환경 계획</a>, 생성·실행 파일 경로는 <a href="../../Packaging.html">패키징</a>이 소유한다.</p>
+<p>식생·피식자와 실제 먹이 공급원의 연결, Agent 생애 소유권 이전, 개체 간 회피와 거리 기반 자동 표현 전환은 남아 있다. 공개 행은 실험장 관측이며 원거리 대규모 개체군의 관심 영역별 복제 정책은 제공하지 않는다.</p>
+</main></body></html>

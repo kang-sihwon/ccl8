@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+number: 72
+date: 2026-11-19
+title: "`auto` 사용 범위"
+topic: "코드 관례"
+status: "유효"
+summary: "`auto`는 람다, 반복자, 긴 템플릿 타입, 타입이 드러나는 Cast·FindFragment 결과에만 쓴다. 바꾸는 줄에만 적용한다"
+owners: "[Coding](../Coding.html)"
+---
+-->
+<title>2026-11-19 — 결정 72: auto 사용 범위</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="2026-11-19--결정-72-auto-사용-범위">2026-11-19 — 결정 72: <code>auto</code> 사용 범위</h1>
+<h3 id="배경">배경</h3>
+<p><code>CCLLoadoutComponent.cpp</code> 한 파일에 <code>auto</code>가 52곳 있다. Epic C++ Coding Standard는 람다, 반복자, 긴 템플릿 타입 외에는 타입을 적도록 권하지만 프로젝트 규칙은 이를 정하지 않았다. 사용자는 Epic 기준을 따르는 안을 골랐다.</p>
+<h3 id="결정">결정</h3>
+<p><code>auto</code>는 다음에만 쓴다.</p>
+<ul>
+<li>람다를 담는 변수</li>
+<li>반복자</li>
+<li>이름이 긴 템플릿 타입</li>
+<li><code>Cast&lt;T&gt;</code>, <code>FindFragment&lt;T&gt;</code>처럼 오른쪽에 타입이 드러나는 결과</li>
+</ul>
+<p>그 밖의 지역 변수는 타입을 적는다. 바꾸는 줄에만 적용하고, 기존 코드를 이 규칙만으로 일괄 수정하지 않는다. 세부 규칙은 <a href="../Coding.html#코드-관례">Coding</a>이 소유한다.</p>
+<h3 id="트레이드오프">트레이드오프</h3>
+<p>리뷰에서 값과 참조, 포인터의 구분이 줄만 보고 보인다. 대신 타입 이름이 긴 줄이 늘고, 한동안 기존 코드와 새 코드의 표기가 섞인다. 검사기는 이 규칙을 보지 않으므로 리뷰가 지킨다.</p>
+</main></body></html>

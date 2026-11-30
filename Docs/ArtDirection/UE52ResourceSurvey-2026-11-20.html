@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE5_2 리소스 조사</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="ue5_2-리소스-조사">UE5_2 리소스 조사</h1>
+<p><a href="UE52ResourceSurvey-2026-11-20/index.html">전체 리소스 색인</a>에서 <strong>용도</strong>를 고르면 여러 팩의 집, 나무, 부재를 한 목록에서 비교할 수 있다. 검색어와 원본 폴더, UE 클래스, 조사 근거를 함께 지정할 수 있다. 색인은 로컬 브라우저에서 열린다.</p>
+<p>2026-11-20에 <code>UE5_2/Content</code> 아래 파일 10,387개를 조사했다. UE 5.2 커맨드릿으로 <code>/Game</code>의 디스크 에셋을 다시 검색해 원본 상대 경로와 대조했다. <strong>10,340개 <code>.uasset</code>과 46개 <code>.umap</code>이 레지스트리의 서로 다른 10,386개 패키지와 일치했다.</strong> 나머지 한 파일은 GothicTemple 제작자 안내문이다. 에디터에서 열린 ElfArden 레벨과 콘텐츠 브라우저 검색 결과를 대표 화면으로 기록했다.</p>
+<h2 id="집과-나무-찾기">집과 나무 찾기</h2>
+<table>
+<thead>
+<tr>
+<th>찾는 대상</th>
+<th>색인에서 고를 용도</th>
+<th>확인한 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집 한 채</td>
+<td>건물/집</td>
+<td>주택 BP 3개와 Asian_town의 <code>SM_house_01</code>은 에디터 썸네일에서 집 형태를 확인했다. ModularFantasyHouse의 <code>SM_Hovel</code>은 이름으로 분류한 후보다.</td>
+</tr>
+<tr>
+<td>공방과 집을 조립할 부재</td>
+<td>건축 부재/주택 몸체 모듈, 지붕·처마, 벽·칸막이, 기둥·보, 창·덧문</td>
+<td>PolyPixel의 <code>House_A_VarB_Mid_mdl</code>은 중간층 부재 후보다. <code>SM_House_Grass_Roof</code>는 검색 화면에서 풀 지붕 한 조각으로 보인다.</td>
+</tr>
+<tr>
+<td>숲에 배치할 나무</td>
+<td>자연/나무</td>
+<td>29개 후보가 있다. 별도 분류한 수목 빌보드 13개는 원경 표현을 검토할 때 찾는다. 식생 배치 설정은 ‘자연 지원’에서 찾는다.</td>
+</tr>
+<tr>
+<td>집에 붙일 식생</td>
+<td>자연/담쟁이·덩굴</td>
+<td><code>SM_Ivy_House_01</code>과 <code>_02</code>는 서로 다른 덩굴 형태다.</td>
+</tr>
+<tr>
+<td>나루·수변</td>
+<td>수변/부두·잔교·다리, 선박·어구</td>
+<td>Fishermans_Cabin과 PolyPixel의 잔교를 함께 비교할 수 있다. 자전거·배전함·위성 접시 등은 ‘소품/현대 생활용품’에서 따로 찾는다.</td>
+</tr>
+<tr>
+<td>주민 복식</td>
+<td>캐릭터/망토, 로브, 어깨 방어구, 장갑, 완갑</td>
+<td>같은 이름에 여러 캐릭터 규격과 정적·스켈레탈 메시가 있다. 원본 경로의 Manny·Quinn·CC 등과 UE 클래스를 함께 확인한다.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="에디터에서-확인한-화면">에디터에서 확인한 화면</h3>
+<p><img src="UE52ResourceSurvey-2026-11-20/houses.jpg" alt="집과 부재 검색 결과"></p>
+<p>집 관련 이름으로 검색한 10개 카드다. 왼쪽의 주택 BP 3개와 단층 주택 메시, 가운데의 벽난로 부분 3개와 지붕, 오른쪽의 담쟁이 2개를 구분할 수 있다.</p>
+<p><img src="UE52ResourceSurvey-2026-11-20/trees.jpg" alt="나무와 빌보드 검색 결과"></p>
+<p>나무 이름 세 가지로 좁힌 정적 메시 33개의 썸네일이다. 전나무, 줄기가 드러난 나무, 잎이 무성한 나무, 같은 소나무의 빌보드 변형이 함께 보인다. 이 검색의 33개와 색인의 ‘자연/나무’ 29개는 검색 조건이 다르다.</p>
+<p><img src="UE52ResourceSurvey-2026-11-20/elfarden.jpg" alt="ElfArden 데모 레벨과 빈 ExternalPackage"></p>
+<p>열려 있던 ElfArden 레벨에서 캐릭터의 자세와 분리된 부위가 보인다. 콘텐츠 브라우저의 <code>ExternalPackage</code>는 당시 0개 항목이었다.</p>
+<h2 id="원본별-수량">원본별 수량</h2>
+<p>파일 수에는 맵과 제작자 안내문이 포함된다. 맵 열은 해당 파일 수의 부분집합이다.</p>
+<table>
+<thead>
+<tr>
+<th>Content 아래 원본 폴더</th>
+<th style="text-align:right">파일 수</th>
+<th style="text-align:right">맵 수</th>
+<th>구성 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROG_Modular_Assets</code></td>
+<td style="text-align:right">3,391</td>
+<td style="text-align:right">1</td>
+<td>망토·로브·어깨·장갑·완갑, 캐릭터 규격별 변형</td>
+</tr>
+<tr>
+<td><code>Fishermans_Cabin</code></td>
+<td style="text-align:right">1,259</td>
+<td style="text-align:right">7</td>
+<td>부두·어구·전나무·담쟁이, 부엌과 현대 생활 소품</td>
+</tr>
+<tr>
+<td><code>__ExternalActors__</code></td>
+<td style="text-align:right">1,155</td>
+<td style="text-align:right">0</td>
+<td>오두막과 부두 레벨 프리팹의 외부 액터</td>
+</tr>
+<tr>
+<td><code>Modular_MedievalTown_WI</code></td>
+<td style="text-align:right">812</td>
+<td style="text-align:right">3</td>
+<td>완성 주택 BP 3채, 선술집, 창문과 등불</td>
+</tr>
+<tr>
+<td><code>PolyPixel</code></td>
+<td style="text-align:right">774</td>
+<td style="text-align:right">4</td>
+<td>잔교, 집 몸체와 층·지붕 모듈, 작업대, 공용 재질</td>
+</tr>
+<tr>
+<td><code>Medieval_Environment</code></td>
+<td style="text-align:right">738</td>
+<td style="text-align:right">19</td>
+<td>성벽·흉벽·탑 모듈, 참나무, 바닥, 조립 예시 레벨</td>
+</tr>
+<tr>
+<td><code>OldVillage</code></td>
+<td style="text-align:right">596</td>
+<td style="text-align:right">4</td>
+<td>치수별 벽, 덧문, 지붕, 원경 마을과 소나무 빌보드</td>
+</tr>
+<tr>
+<td><code>GothicTemple</code></td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">2</td>
+<td>사원 벽과 아치, 소나무, 광선 효과, 제작자 안내문</td>
+</tr>
+<tr>
+<td><code>MedievalDungeon</code></td>
+<td style="text-align:right">409</td>
+<td style="text-align:right">1</td>
+<td>지하실·묘실 구조, 해골, 창살과 횃불</td>
+</tr>
+<tr>
+<td><code>Asian_town</code></td>
+<td style="text-align:right">394</td>
+<td style="text-align:right">2</td>
+<td>단층 주택 메시, 박공·지붕과 보, 다리, 정원 수목</td>
+</tr>
+<tr>
+<td><code>ModularFantasyHouse</code></td>
+<td style="text-align:right">203</td>
+<td style="text-align:right">2</td>
+<td>집과 벽난로 부재, 들보, 울타리, 식기</td>
+</tr>
+<tr>
+<td><code>ElfArden</code></td>
+<td style="text-align:right">136</td>
+<td style="text-align:right">1</td>
+<td>엘프 캐릭터, 분리된 신체 메시, 스켈레톤과 애니메이션</td>
+</tr>
+</tbody>
+</table>
+<p><code>Fishermans_Cabin_Packed</code>에 속하는 외부 액터 파일은 770개, <code>Fishermans_Cabin_Dock_Packed</code>에는 385개가 있다. 두 프리팹은 <code>World</code> 클래스다. 이 1,155개는 프리팹의 배치 기록으로 집계했다. 빈 루트 폴더인 <code>ExternalPackage</code>와 파일이 없는 <code>Collections</code>, <code>Developers</code>도 확인했다.</p>
+<h2 id="용도별-수량과-근거">용도별 수량과 근거</h2>
+<p>아래 수량은 파일별 대표 용도를 하나씩 부여한 결과다. 예를 들어 주택의 지붕 메시, 그 지붕에 쓰이는 재질, 텍스처는 각각 건축 부재, 렌더링 재질, 렌더링 텍스처로 집계했다. 원본 클래스별로는 <code>StaticMesh</code> 3,233개, <code>SkeletalMesh</code> 1,593개, <code>Blueprint</code> 123개가 있다. 전체 클래스는 색인의 UE 클래스 필터에서 고를 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>용도</th>
+<th style="text-align:right">파일 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>렌더링</td>
+<td style="text-align:right">3,789</td>
+</tr>
+<tr>
+<td>캐릭터</td>
+<td style="text-align:right">2,626</td>
+</tr>
+<tr>
+<td>맵 구성</td>
+<td style="text-align:right">1,236</td>
+</tr>
+<tr>
+<td>건축 부재</td>
+<td style="text-align:right">1,131</td>
+</tr>
+<tr>
+<td>소품</td>
+<td style="text-align:right">733</td>
+</tr>
+<tr>
+<td>자연</td>
+<td style="text-align:right">266</td>
+</tr>
+<tr>
+<td>캐릭터 지원</td>
+<td style="text-align:right">133</td>
+</tr>
+<tr>
+<td>제작 지원</td>
+<td style="text-align:right">128</td>
+</tr>
+<tr>
+<td>자연 지원</td>
+<td style="text-align:right">102</td>
+</tr>
+<tr>
+<td>수변</td>
+<td style="text-align:right">82</td>
+</tr>
+<tr>
+<td>연출</td>
+<td style="text-align:right">69</td>
+</tr>
+<tr>
+<td>건물</td>
+<td style="text-align:right">43</td>
+</tr>
+<tr>
+<td>검토</td>
+<td style="text-align:right">42</td>
+</tr>
+<tr>
+<td>관리</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>문서</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>파일당 색인 한 행에 원본 폴더와 상대 경로, 레지스트리 이름과 클래스, 바이트 수, 용도와 판정 근거가 있다. <code>Text</code>는 안내문에 붙인 색인 표기다. <strong>UE 클래스와 파일 경로는 확인값이고, 사용 용도는 분류 제안이다.</strong> 집·나무 검색 화면에 나온 43개는 썸네일 대조, ElfArden 맵 1개는 뷰포트 확인으로 표시했다. 나머지 패키지는 클래스와 경로 또는 이름을 근거로 분류했다. ‘세부 용도 확인’ 55개는 두 분류에 걸쳐 있으므로 검색창에 이 문구를 입력하면 함께 볼 수 있다.</p>
+<h2 id="externalpackage로-정리할-때">ExternalPackage로 정리할 때</h2>
+<ul>
+<li>집은 <code>Buildings/Houses</code>, 나무는 <code>Nature/Trees</code>, 지붕은 <code>BuildingParts/Roofs</code>처럼 찾는 대상별로 모을 수 있다. ‘건물/탑·망루’에는 탑의 내부·외부 모듈도 있으므로 완성 건물이 필요한 경우 원본 이름과 메시를 확인한다.</li>
+<li>정적 메시, 스켈레탈 메시, BP만 놓고 보면 같은 세부 용도 안에서 대소문자 차이를 무시한 동명이 <strong>387그룹, 2,588파일</strong>이다. 이름을 유지한 채 같은 폴더에 합치기 전에 원본 경로를 대조한다. 특히 의상은 같은 이름이어도 대상 체형과 스켈레톤이 다를 수 있다.</li>
+<li>파일 크기는 디스크의 패키지 크기다. 텍스처의 런타임 메모리나 씬 성능을 뜻하지 않는다. 개별 의존성, 충돌, 스냅, 재질 슬롯, UE 5.8.3에서의 동작과 벨레스 채택 여부는 이번 조사에서 검증하지 않았다. 실제 에셋 이동과 이주는 별도 작업이다.</li>
+</ul>
+<p>벨레스 공방·주택에 적용할 때의 미술 기준은 <a href="VelesBuildingKits-2026-11-18.html">벨레스 B안 건축 키트 비교</a>에서 확인한다.</p>
+<h2 id="정리-후-경로">정리 후 경로</h2>
+<p>UE5_2에서는 완성 주택을 <code>/Game/ExternalPackage/Buildings/Houses</code>, 지붕을 <code>BuildingParts/Roofs</code>, 나무를 <code>Nature/Trees</code>에서 찾는다. 나무 폴더에는 29개 패키지가 있다. 재질과 텍스처는 각각 <code>Materials</code>, <code>Textures</code> 아래에서 원본 팩 이름으로 찾을 수 있다. <a href="UE52ResourceSurvey-2026-11-20/ExternalPackage-paths.tsv">정리 전후 전체 경로표</a>는 UE 클래스, 이동 전 경로, 현재 경로를 한 행에 기록한다.</p>
+<p>UE 5.2 에셋 레지스트리로 확인한 결과, 원래 에셋 9,225개와 프리팹 외부 액터 1,155개가 새 경로에 있다. 외부 액터는 엔진이 관리하는 <code>/Game/__ExternalActors__/ExternalPackage</code>에 있다. 이동 전 리디렉터 6개를 정리했고, 이동 때문에 새로 끊긴 프로젝트 패키지 참조는 0개였다. 작업 사본에서 맵 46개를 로드했고, 적용한 프로젝트에서 주택·나무·캐릭터·프리팹 등 대표 에셋 10개의 로드 결과를 다시 대조했다.</p>
+<p>이동 전 <code>Content</code>의 파일 10,387개를 SHA-256으로 대조한 뒤 <code>UE5_2/Saved/BeforeExternalPackage-20261120/Content</code>에 보관했다. UE 5.8.3 이주는 별도 작업이다.</p>
+</main></body></html>

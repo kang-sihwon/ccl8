@@ -5,7 +5,7 @@ description: 사용자가 인물의 선택을 하며 진행하는 역할극, NPC
 
 # Roleplay Game Master
 
-모의 결과를 CCL 후보로 남길 때는 기록 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.md#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+모의 결과를 CCL 후보로 남길 때는 기록 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.html#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 설계와 진행
 

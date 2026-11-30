@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripo 이미지·3D 생성 분석</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="tripo-이미지3d-생성-분석">Tripo 이미지·3D 생성 분석</h1>
+<p>콘셉트의 외형을 유지하려면 이미지 입력을 먼저 검토한다. 텍스트 입력은 탐색 속도가 빠르지만, 이미 확정한 얼굴·의상·장식의 배치를 전달할 정보가 줄어든다. 이는 제작 판단이며, 아래 표는 2026-11-18 공식 문서의 API 계약이다. <a href="../Tripo-2026-11-18.html">조사 지도</a></p>
+<h2 id="지오메트리-모델-선택">지오메트리 모델 선택</h2>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>문서상 용도</th>
+<th>면 수·지원 범위</th>
+<th>선택 비용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v3.1-20260211</code></td>
+<td>H3.1 고정밀 형상</td>
+<td><code>geometry_quality</code>, <code>smart_low_poly</code>, <code>generate_parts</code>, <code>quad</code></td>
+<td>디테일 후보. 후처리와 실제 면 수 검사 필요</td>
+</tr>
+<tr>
+<td><code>v3.0-20250812</code></td>
+<td>H3.0 이전 세대</td>
+<td>고급 옵션 지원</td>
+<td>기존 결과와의 호환 비교용</td>
+</tr>
+<tr>
+<td><code>v2.5-20250123</code></td>
+<td>H2.5 레거시</td>
+<td>H3 전용 옵션을 같은 방식으로 기대할 수 없음</td>
+<td>새 작업의 기본 후보로 삼지 않음</td>
+</tr>
+<tr>
+<td><code>P1-20260311</code></td>
+<td>로우폴리</td>
+<td>50에서 20,000면, 쿼드 불가</td>
+<td>P2보다 저렴한 후보</td>
+</tr>
+<tr>
+<td><code>P2-20260801</code></td>
+<td>면 수 제어·네이티브 쿼드</td>
+<td>삼각형 48에서 50,000면, 쿼드 48에서 25,000면</td>
+<td>높은 기본 생성비와 편집 가능한 토폴로지를 비교</td>
+</tr>
+</tbody>
+</table>
+<p>P 시리즈에는 <code>smart_low_poly</code>, <code>generate_parts</code>, <code>geometry_quality</code>를 보내지 않는다. P2의 <code>quad=true</code>는 FBX 출력을 강제하며, 면 수를 생략하면 10,000쿼드로 안내한다. 일반 적응형 기본값과 구분해야 한다. H의 <code>face_limit</code>는 최대 면 수로 설명되지만 동일한 숫자 범위가 명시되어 있지 않다. <a href="https://developers.tripo3d.ai/ko/docs/models-and-versions">모델 목록</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-text-to-model/p">P 텍스트</a></p>
+<p>P 시리즈의 약 2초 메시 생성, H의 최고 품질이라는 표현은 업체 설명이다. 대기열·텍스처·다운로드를 포함한 총시간이나 ccl8에 맞는 변형 품질을 측정한 결과가 아니다.</p>
+<h2 id="생성-엔드포인트와-입력">생성 엔드포인트와 입력</h2>
+<p>모든 경로는 <code>POST /v3/generation/</code> 아래에 있고 비동기 <code>task_id</code>를 반환한다. 다음 세 기능은 H/P가 같은 엔드포인트를 사용하며 <code>model</code>로 구분한다.</p>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>필수 입력</th>
+<th>이 기능에서 확인할 옵션</th>
+<th>원문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text-to-model</code></td>
+<td><code>prompt</code>, <code>model</code></td>
+<td>프롬프트 최대 1,024자, <code>negative_prompt</code> 255자, <code>image_seed</code>, <code>model_seed</code></td>
+<td><a href="https://developers.tripo3d.ai/ko/docs/generation-text-to-model/standard">H</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-text-to-model/p">P</a></td>
+</tr>
+<tr>
+<td><code>image-to-model</code></td>
+<td><code>input</code>, <code>model</code></td>
+<td><code>enable_image_autofix=false</code>, <code>texture_alignment=original_image</code>, <code>orientation=default</code></td>
+<td><a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-model/standard">H</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-model/p">P</a></td>
+</tr>
+<tr>
+<td><code>multiview-to-model</code></td>
+<td><code>inputs</code>, <code>model</code></td>
+<td>입력 구조 세 가지 중 하나. P 페이지는 정렬·방향·모델 시드도 기재</td>
+<td><a href="https://developers.tripo3d.ai/ko/docs/generation-multiview-to-model/standard">H</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-multiview-to-model/p">P</a></td>
+</tr>
+</tbody>
+</table>
+<p>단일 이미지의 <code>input</code>에는 업로드 토큰, 접근 가능한 URL 또는 적합한 선행 작업 ID를 넣는다. <code>C:\\...</code> 로컬 경로는 REST 서버에서 읽을 수 없으므로 업로드해야 한다. CLI의 로컬 파일 입력은 이 처리를 감싼 사용 방법이다.</p>
+<p><code>texture_alignment=original_image</code>는 참조 이미지 일치, <code>geometry</code>는 형상 일치를 우선한다. <code>orientation=align_image</code>는 입력 시점에 맞춘 정렬이다. 자동 이미지 보정은 외형 충실도에 영향을 줄 수 있으므로, 확정 콘셉트 비교에서는 기본 false를 유지하는 방안을 제안한다.</p>
+<h2 id="공통-옵션과-충돌">공통 옵션과 충돌</h2>
+<table>
+<thead>
+<tr>
+<th>옵션군</th>
+<th>문서의 값·기본값</th>
+<th>적용 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>재질</td>
+<td><code>texture=true</code>, <code>pbr=true</code></td>
+<td>PBR을 켜면 texture도 켜진다. 형상만 원하면 둘 다 false</td>
+</tr>
+<tr>
+<td>텍스처</td>
+<td><code>texture_seed</code> 무작위, <code>texture_quality=standard</code></td>
+<td><code>fast/standard/detailed/extreme</code>. fast는 v3.5 전용</td>
+</tr>
+<tr>
+<td>형상</td>
+<td><code>face_limit</code> 적응형, <code>geometry_quality=standard</code></td>
+<td>detailed는 H 고급 형상용</td>
+</tr>
+<tr>
+<td>실물 크기</td>
+<td><code>auto_size=false</code></td>
+<td>true는 미터 기준 크기 추정. 실제 크기 검증을 대체하지 않음</td>
+</tr>
+<tr>
+<td>편집</td>
+<td><code>quad=false</code>, <code>smart_low_poly=false</code>, <code>generate_parts=false</code></td>
+<td>H3 이상 고급 옵션. P는 P2 quad만 지원</td>
+</tr>
+<tr>
+<td>압축</td>
+<td><code>compress=geometry</code></td>
+<td>H3 이상 meshopt 출력 옵션</td>
+</tr>
+<tr>
+<td>UV</td>
+<td><code>export_uv=true</code></td>
+<td>P 페이지에 기재. false면 UV 생략</td>
+</tr>
+<tr>
+<td>방향</td>
+<td><code>export_orientation</code> 기본 +x</td>
+<td>허용 방향 +x/-x/+y/-y. 후처리 예정이면 생성 단계에서는 생략</td>
+</tr>
+</tbody>
+</table>
+<p>H의 <code>generate_parts</code>는 조합 제약이 크다. <code>texture</code>나 <code>pbr</code>가 true이면 1004 오류, <code>quad=true</code>이면 쿼드 무시, <code>smart_low_poly=true</code>이면 부품 생성이 무시된다. 부품 생성 목적이라면 두 재질 옵션을 false로 명시하고 quad와 smart_low_poly를 생략한다. <a href="https://developers.tripo3d.ai/ko/docs/generation-text-to-model/standard">H 생성 제약</a></p>
+<p>생성 단계의 <code>export_orientation</code>은 이후 텍스처·리깅·변환의 방향을 틀리게 만들 수 있다. 문서는 이 경우에도 <code>status=success</code>가 나올 수 있다고 경고한다. 마지막 형식 변환에서 방향을 지정하는 흐름을 따른다. <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-model/standard">이미지 생성의 방향 주의사항</a></p>
+<h2 id="텍스처-버전과-조명-제거">텍스처 버전과 조명 제거</h2>
+<p>지오메트리 모델과 텍스처 모델은 별도로 고정한다. 2026-11 공지에 따라 v2.5 지오메트리를 제외한 생성에서 텍스처 버전을 생략하면 v3.5와 <code>delight=false</code>가 적용된다. v3.5를 명시하면 delight의 기본값은 true다. 같은 버전처럼 보여도 생략 여부에 따라 참조 조명 처리 방식이 달라진다. <a href="https://developers.tripo3d.ai/ko/docs/changelog">변경 공지</a></p>
+<table>
+<thead>
+<tr>
+<th>요청</th>
+<th>문서상 텍스처 처리</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v2.5 형상, texture_version 생략</td>
+<td>텍스처 v2.5</td>
+<td>fast 사용 금지</td>
+</tr>
+<tr>
+<td>그 외 형상, texture_version 생략</td>
+<td>v3.5, delight=false</td>
+<td>비교 시험에서는 버전·delight 둘 다 기록</td>
+</tr>
+<tr>
+<td>texture_version=v3.5 명시</td>
+<td>v3.5, delight 기본 true</td>
+<td>조명 제거가 목적이면 true 명시</td>
+</tr>
+<tr>
+<td>texture_version=v3.0, delight 생략</td>
+<td>v3.5, delight=false</td>
+<td>이전 v3.0 재현으로 간주하지 않음</td>
+</tr>
+<tr>
+<td>texture_version=v3.0, delight 명시</td>
+<td>설명에 해석 여지 있음</td>
+<td><a href="Sources.html#문서-불일치와-대응">불일치 목록</a> 참조</td>
+</tr>
+</tbody>
+</table>
+<p>fast는 standard와 해상도·요금이 같고 세부 표현을 줄여 속도를 높이는 선택지다. 상세한 표면이 필요한 보스 최종 후보에 쓰기 전 비교가 필요하다.</p>
+<h2 id="멀티뷰의-세-입력-형식">멀티뷰의 세 입력 형식</h2>
+<p>권장하는 뷰 키 형식은 정면을 포함한 최소 두 시점이 필요하다. 각 객체에 front/left/back/right 중 하나만 넣으며 순서는 무관하다. 아래 토큰은 설명용 자리표시자다.</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;P2-20260801&quot;,
+  &quot;inputs&quot;: [
+    {&quot;front&quot;: &quot;file_front_token&quot;},
+    {&quot;back&quot;: &quot;file_back_token&quot;}
+  ],
+  &quot;face_limit&quot;: 12000,
+  &quot;texture&quot;: true,
+  &quot;pbr&quot;: true,
+  &quot;texture_version&quot;: &quot;v3.5-20260815&quot;,
+  &quot;delight&quot;: true
+}
+</code></pre>
+<p>레거시 배열은 <code>[front, left, back, right]</code>의 네 슬롯을 고정하고 빠진 시점을 빈 문자열로 둔다. 선행 멀티뷰 결과를 재사용할 때는 <code>[{&quot;task_id&quot;:&quot;&lt;successful_multiview_task_id&gt;&quot;}]</code> 하나만 보낸다. 원본은 성공한 <code>image_to_multiview</code> 또는 <code>edit_multiview</code>여야 한다. 세 형식을 섞을 수 없다. <a href="https://developers.tripo3d.ai/ko/docs/generation-multiview-to-model/standard">멀티뷰 입력 계약</a></p>
+<p>하나의 턴어라운드 보드에 여러 그림을 합친 이미지는 이 배열과 다르다. 각각 분리한 뷰를 전달하고, 뿔 개수·장식 위치·팔다리 비율이 모든 시점에서 같은지 검토하는 방안을 제안한다. 자동 생성한 뒤쪽 모습은 원래 디자인을 관측한 정보가 아니라 생성된 해석이다.</p>
+<h2 id="이미지-생성편집-네-기능">이미지 생성·편집 네 기능</h2>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>필수 입력</th>
+<th>결과와 제약</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text-to-image</code></td>
+<td><code>prompt</code> 최대 1,024자</td>
+<td>기본 seedream_v4. 이미지 작업 ID 반환</td>
+</tr>
+<tr>
+<td><code>image-to-image</code></td>
+<td><code>input</code>, template 없으면 <code>prompt</code></td>
+<td>기본 seedream_v5. <code>inputs</code>의 seedream은 최대 4장, banana는 최대 10장</td>
+</tr>
+<tr>
+<td><code>image-to-multiview</code></td>
+<td>URL 또는 file_token인 <code>input</code></td>
+<td>정면·왼쪽·뒤·오른쪽 이미지 생성</td>
+</tr>
+<tr>
+<td><code>edit-multiview</code></td>
+<td>성공한 image_to_multiview ID인 <code>input</code>, <code>prompts</code></td>
+<td>서로 다른 view 1개에서 4개, 각 prompt는 비어 있지 않고 최대 1,024자</td>
+</tr>
+</tbody>
+</table>
+<p>원문: <a href="https://developers.tripo3d.ai/ko/docs/generation-text-to-image">텍스트 이미지</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-image">이미지 편집</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-multiview">멀티뷰 생성</a>, <a href="https://developers.tripo3d.ai/ko/docs/generation-edit-multiview">멀티뷰 편집</a>.</p>
+<p>멀티뷰 출력은 <code>output.generate_multiview_image</code> 안의 <code>front_view_url</code>, <code>left_view_url</code>, <code>back_view_url</code>, <code>right_view_url</code>로 안내한다. 편집 입력은 URL이나 파일 토큰을 받지 않는다. 편집 결과를 다시 편집하는 재귀 연결은 이 페이지에서 보장하지 않으므로 임의로 확장하지 않는다.</p>
+<table>
+<thead>
+<tr>
+<th>이미지 옵션</th>
+<th>지원 범위</th>
+<th>사용 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model</td>
+<td>seedream_v4/v5, banana/banana_pro/banana2, chat_image 계열</td>
+<td>seedream_v4는 이미지 편집 미지원</td>
+</tr>
+<tr>
+<td>quality</td>
+<td>chat_image_2: low/medium/high. 2.5 flare/sunburst: xhigh/max 추가</td>
+<td>기본 low, auto 불가</td>
+</tr>
+<tr>
+<td>background</td>
+<td>2.5만 auto/opaque/transparent</td>
+<td>타 모델은 무시. transparent는 output_format=png 필요</td>
+</tr>
+<tr>
+<td>template</td>
+<td>asset_extraction, character_completion, t_pose, head_extraction, 3d_enhance, variants, print_clay, figure</td>
+<td>모델 입력 정리에 활용할 후보</td>
+</tr>
+<tr>
+<td>t_pose, sketch_to_render</td>
+<td>기본 false</td>
+<td>포즈 정리·스케치 렌더링</td>
+</tr>
+<tr>
+<td>inputs, prompt 참조</td>
+<td>seedream/banana 장수 제한. prompt에서 이미지 번호 참조</td>
+<td>단일 input과 inputs의 우선순위는 불명확</td>
+</tr>
+</tbody>
+</table>
+<p>chat_image_1은 2026-10-23 종료로, 1.5는 2026-12-01 종료 예정으로 안내한다. flare는 속도, sunburst는 편집하지 않은 부분 보존에 초점을 둔다는 업체 설명이다. 이미지 생성 문서의 예제에는 지원 표와 다른 <code>seedream-v4</code> 표기가 남아 있어 그대로 복사하지 않는다. <a href="https://developers.tripo3d.ai/ko/docs/models-and-versions">모델 현황</a></p>
+<p>사용자 지정 크기는 변경 공지에만 상세히 있다. chat_image_2/2.5의 각 변은 16의 배수이면서 최대 3,840, 긴 변은 짧은 변의 3배 이하, 총 픽셀은 655,360에서 8,294,400이다. <code>size</code>와 <code>output_format</code>은 엔드포인트 표가 불완전하므로 실제 사용 전 SDK/CLI 요청 명세를 확인한다. <a href="https://developers.tripo3d.ai/ko/docs/changelog">이미지 변경 공지</a></p>
+<h2 id="gaussian-splat">Gaussian Splat</h2>
+<p><code>POST /v3/generation/image-to-splat</code>은 PNG/JPEG/WebP 한 장을 받아 .splat을 출력한다. input은 토큰 또는 공개 URL이고 model_seed를 선택할 수 있다. 최대 20 MB, 권장 최소 256×256, 비용 30크레딧, 약 4분이라는 문서 안내다. <a href="https://developers.tripo3d.ai/ko/docs/generation-image-to-splat">Splat 원문</a></p>
+<p>이 출력은 편집 가능한 메시·PBR·리깅 파이프라인과 용도가 다르다. ccl8의 움직이는 몬스터나 충돌 소품 제작에는 image-to-model을 먼저 시험하는 방안을 제안한다.</p>
+</main></body></html>

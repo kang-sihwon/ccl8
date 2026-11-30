@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깊은 눈과 캐릭터 이동</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="깊은-눈과-캐릭터-이동">깊은 눈과 캐릭터 이동</h1>
+<p><a href="../EnvironmentPlan.html">EnvironmentPlan</a>의 단계 5를 구현하고 코드·설계 검토, 생성·빌드와 실행 검증을 통과했다. 눈의 물 환산 체적·외형 체적을 서버 표면 상태에 추가하고 캐릭터 이동 컴포넌트(CMC)와 발 IK, 접촉 흔적과 저장·복제를 연결했다. 검증 대상은 UE 5.8.3이다. 이 문서는 눈의 보존량, CMC 저항과 발 IK, 접촉 흔적, 저장·복제와 구역 03의 검증 기록을 소유한다. 단계별 진행 상태는 <a href="../EnvironmentPlan.html">EnvironmentPlan</a>이 소유한다.</p>
+<h2 id="목표와-책임">목표와 책임</h2>
+<p>적설·압축·주변 재분배·융해에서 물질을 보존한다. 실제 캐릭터가 0.6m 깊이의 눈을 통과하며 저항과 발 배치, 눈가루와 흔적이 같은 CPU 표면 상태를 읽는다. 지형·공통 시간의 기존 소유권은 유지한다.</p>
+<table>
+<thead>
+<tr>
+<th>소유자</th>
+<th>책임과 수명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FKSISurfaceSimulation</code></td>
+<td>세계의 눈 체적·강설·융해·접촉 영수증을 저장한다</td>
+</tr>
+<tr>
+<td><code>UCCLSnowMovementComponent</code></td>
+<td>Character 수명의 CMC 확장이다. 저장 이동, 저항과 서버 접촉을 처리한다</td>
+</tr>
+<tr>
+<td><code>UCCLSurfaceReplication</code></td>
+<td>PlayerController 수명의 사본 전송·서버 전송 이력·임시 접촉 표현을 관리한다</td>
+</tr>
+<tr>
+<td><code>UCCLSnowAnimInstance</code></td>
+<td>원래 포즈 뒤에 두 발의 IK를 적용한다. 게임 스레드에서 입력을 복사한다</td>
+</tr>
+<tr>
+<td><code>ACCLSurfacePresentation</code></td>
+<td>지지 지형과 연속 눈 표면을 표시한다. 눈가루는 이동 컴포넌트의 로컬 메시 인스턴스다</td>
+</tr>
+<tr>
+<td>실험장 구역 03</td>
+<td>실제 이동·강설·융해·저장·초기화와 판정을 연결한다</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">classDiagram
+    UCCLWorldSimulationSubsystem *-- FKSISurfaceSimulation : authoritative state
+    UCCLSnowMovementComponent --&gt; FKSISurfaceSimulation : server contacts
+    UCCLSnowMovementComponent --&gt; UCCLSurfaceReplication : serial and prediction
+    UCCLSurfaceReplication --&gt; FKSISurfaceSimulation : replica and history
+    UCCLSnowAnimInstance --&gt; FKSISurfaceSimulation : copied foot inputs
+    ACCLSurfacePresentation --&gt; FKSISurfaceSimulation : visible volume
+    ACCLExperimentDirector --&gt; UCCLWorldSimulationSubsystem : experiment controls
+</code></pre>
+<h2 id="질량깊이와-접촉-경계">질량·깊이와 접촉 경계</h2>
+<p><code>SnowCubicMeters</code>는 녹였을 때의 물 체적(m³), <code>SnowVolumeCubicMeters</code>는 눈의 외형 체적(m³)이다. 깊이는 외형 체적을 셀 면적으로 나눈 값이다. 물 대비 밀도 비율은 두 체적의 비율이며 현재 검증 범위는 0.05-0.65다. 새 눈은 0.1 비율로 쌓인다. 이 값들은 실험용 재료 모델이다.</p>
+<p>압축은 물 환산량을 유지한 채 외형 체적을 줄인다. 접촉 영역의 일부 눈을 인접 셀에 옮길 때 양쪽에서 같은 질량·체적을 차감·가산한다. 이웃의 공간이 부족하면 옮기지 못한 양을 원래 셀에 남긴다. 융해는 눈의 물 환산량을 액체에 더하는 내부 전환이다. 외부 강설만 장부의 입력에 더한다.</p>
+<p>서버 접촉은 <code>(SourceId, Sequence)</code>로 중복을 제거한다. 검사·후보 계산·보존 검증을 통과한 뒤 격자와 영수증을 함께 바꾼다. 거부한 접촉은 순번을 소비하지 않는다. 초기화는 영수증을 비우며 저장 복원은 영수증까지 복원한다. 비동기 지형 변경도 확정 직전의 최신 눈을 새 지표에 붙인다. 상한 아래 공간이 부족하면 지형 편집을 거부한다.</p>
+<p><code>SampleSnow</code>, <code>ApplySnowContact</code>, <code>LastSnowContact</code>의 서명은 <code>Source/KSIEnvironment/Public/KSISurfaceSimulation.h</code>가 소유한다. <code>ApplySnowContact</code>의 세계 실행 진입점은 <code>UCCLWorldSimulationSubsystem</code>이다. CMC는 실제 서버 이동 경로를 짧은 간격으로 나눠 접촉을 만든다. 큰 순간이동은 출발점부터 흔적을 긋지 않는다. 클라이언트는 영구 상태를 변경하지 않고, 응답 또는 2초 경과까지 임시 눌림만 표시한다.</p>
+<h2 id="cmc-예측과-발-배치">CMC 예측과 발 배치</h2>
+<p>캡슐은 실제 지지 지형 위를 걷는다. 부드러운 눈의 표면에는 충돌을 새로 만들지 않는다. 앞쪽 눈 깊이 <code>d</code>에 따른 지상 최고 속도는 기존 최고 속도에 <code>clamp(1 / (1 + 3d), 0.25, 1)</code>을 곱한다. 이미 밟아 압축된 자기 발밑만 읽으면 저항이 너무 빨리 사라지므로 이동 방향의 캡슐 앞을 질의한다.</p>
+<p><code>FSnowSavedMove::SetMoveFor</code>는 표면 게시 순번·접촉 순번·깊이를 보관한다. <code>PrepMoveFor</code>는 보정 후 재실행에 같은 값을 공급한다. 이동 패킷은 두 순번만 추가하며 클라이언트의 깊이 수치를 서버에 전달하지 않는다. 서버는 자기 전송 이력에서 해당 순번의 깊이를 읽는다. 현재보다 지나치게 얕은 이력, 만료된 이력과 이전 세계 Epoch는 현재 상태로 계산하고 보정한다.</p>
+<p>UE 5.8.3의 <code>ForceClientAdjustment()</code>는 <code>ServerLastClientAdjustmentTime</code>만 초기화한다. 실제 강제 위치 보정은 서버 예측 데이터의 <code>bForceClientUpdate</code>도 필요하므로 <code>CCLSnowMovementComponent.cpp</code>가 둘을 함께 호출한다.</p>
+<p>엔진 근거는 <code>&lt;Engine&gt;/Source/Runtime/Engine/Private/Components/CharacterMovementComponent.cpp:8116</code>의 <code>ForceClientAdjustment</code>, 같은 파일 <code>:10401</code>의 보정 분기와 <code>:8674</code>의 <code>PrepMoveFor</code> 호출이다. 이 방식은 CMC를 확장하며 별도의 전체 캐릭터 예측기를 만들지 않는다.</p>
+<p>발 IK는 기존 포즈를 연결 입력으로 받은 후 <code>AnimationCore::SolveTwoBoneIK</code>를 적용한다. 지지 발은 압축된 지표를 사용하고, 들어 올리는 발은 다음 보폭 앞의 눈 높이도 읽는다. 최대 추가 높이는 65cm로 제한한다. 게임 스레드의 <code>PreUpdate</code>에서 Actor·표면을 읽고, 평가 스레드는 복사한 목표와 포즈만 사용한다. 전체 몸의 균형·피로·경사 보행은 현재 구현에 없다.</p>
+<p>두 환경 맵에서 <code>ABP_SnowPostProcess</code>를 사용한다. 기존 캐릭터 포즈를 받는 최소 AnimBlueprint의 부모는 <code>UCCLSnowAnimInstance</code>다. <code>Tools/Validation/configure_snow_playgrounds.py</code>가 이 에셋·눈 재질·구역 03 정의를 에디터에서 생성·저장한다.</p>
+<h2 id="저장복제와-비용">저장·복제와 비용</h2>
+<p>눈의 두 체적, 강설 장부, 접촉 영수증은 표면 스냅샷 버전 2부터 저장한다. 현재 세계 스키마와 표면 스냅샷 버전은 모두 7이다. 버전 1의 물·얼음·토양 수분은 보존하며 눈·강설·영수증을 빈 값으로 읽는다. 손상·초과 입력은 원본을 바꾸기 전에 거부한다.</p>
+<p>구역 03은 8m × 8m, 64 × 64셀, 간격 0.125m다. 첫 1m 구간은 깊이 0.08m, 나머지는 0.6m다. 계획의 0.05m 세부 타일은 성능 비교 후보로 남긴다. 물 구역과 합친 표면은 총 5,504셀이다. 보행 후 접촉 출처가 하나인 저장물은 358,528바이트였다.</p>
+<p>현재 한도는 16개 지역·총 65,536셀·표면 저장 8MiB·접촉 출처 128개다. 서버는 접속자마다 최대 4개의 불변 표면 발행본 참조를 보관하며 15초 안의 같은 Epoch만 사용한다. 발행본의 표면 모델과 원본 바이트는 연결 간 공유하며, 수명 계약은 <a href="Water.html#표면-발행본의-수명">EnvironmentWater</a>가 소유한다. 임시 접촉은 최대 64개다. 전체 후보 복사와 전체 스냅샷 전송은 실패 처리와 재접속을 단순하게 만들지만, 접속자·지역 수에 따라 메모리와 대역폭 비용이 증가한다. 출처를 계속 추가하는 장시간 재스폰 정책과 대규모 비용은 단계 9에서 검증할 범위다.</p>
+<h2 id="직접-테스트하는-순서">직접 테스트하는 순서</h2>
+<ol>
+<li><code>Content/Maps/EnvironmentScenario.umap</code> 또는 <code>EnvironmentPlayground.umap</code>을 열고 PIE를 시작한다.</li>
+<li>F7 화면에서 <strong>03 깊은 눈·눈길</strong>을 선택하고 <strong>선택 구역으로 이동</strong>을 누른다.</li>
+<li><strong>자동 검사</strong>를 누르고 F7로 창을 닫는다. WASD로 중앙의 흰 눈 표면에 들어가 가로질러 걷는다. 이동 중에는 조작 창을 닫아야 한다.</li>
+<li>이동 저항, 발을 드는 동작, 눈가루와 이어지는 눌림을 확인한다. 3m 이상 이동하고 압축 조건을 만족하면 F7로 화면을 다시 열어 PASS를 확인한다.</li>
+<li>PASS 후 <strong>실험 저장 → 융해 → 저장 불러오기</strong>로 흔적 복원을 확인한다. <strong>새 적설 켜기 / 끄기</strong>는 눌린 곳에 눈이 다시 쌓이는 입력이다. Scenario의 <strong>60배</strong>에서 변화를 보기 쉽다.</li>
+<li>처음 상태로 돌아가려면 <strong>전체 초기화</strong>를 사용한다. 저장 복원·초기화 때 캐릭터를 안전 지점으로 옮기므로 필요하면 구역 03으로 다시 이동한다.</li>
+</ol>
+<p>메뉴를 닫아도 화면 왼쪽 아래에 F7 안내가 표시된다. PIE에서 마우스를 해제했다면 게임 화면을 클릭한 뒤 F7을 누른다. <a href="IntegratedLab/Menu.html#실험-메뉴-조작과-검증">실험 메뉴 조작과 검증</a>에 입력 경로와 검사 방법을 기록한다. 전용 레벨 <code>Snow</code>는 <a href="Laboratories.html">기능별 환경 실험장</a>의 절차를 따른다.</p>
+<p>수치 PASS는 이동 거리·압축 셀·수지 검사다. 보행 감각이나 최종 미술 품질에 대한 판정은 포함하지 않는다. 눈은 이웃 셀 모서리를 공유하는 연속 메시로 표시한다. 셀 중심 깊이는 물리 입력을 따르고 모서리·법선은 표현에서 보간한다. 임시 눌림도 표현에만 적용한다. 절차적 입자감을 추가했지만 부츠 모양의 정밀 변위·고해상도 흔적 텍스처·최종 VFX는 아직 없다. 공통 책임과 비용은 <a href="Water.html#표면-표현">표면 표현</a>을 따른다.</p>
+<h2 id="실행-근거와-검토-결과">실행 근거와 검토 결과</h2>
+<p>2026-10-10의 연속 표면·재질과 복제 송신량 보완 결과는 <a href="IntegratedLab/Observation.html#실험실-보완-검증">실험실 보완 검증</a>에 기록한다.</p>
+<p>2026-10-09 단계 완료 시점에 프로젝트 생성과 Editor 빌드가 성공했고 환경 자동 검사는 52/52, 경고·실패·미실행 0이었다. Dedicated Server와 첫·늦은 접속, Listen Server와 두 클라이언트는 눈 상태 바이트가 일치했다. 압축 흔적의 별도 프로세스 저장·복원과 서로 다른 두 맵의 네 번 왕복은 전체 세계 상태가 일치했다. 각 프로세스의 50ms 지연·2% 손실 설정에서 이력 만료와 CMC 보정이 통과했고, 실제 저장 이동 재실행과 서버·첫·늦은 접속의 표면 바이트가 일치했다. 조작부·보행·발 진단·흔적 화면을 직접 확인했고, 일반 캠페인의 경로 이동·전투·보스·승리·재스폰과 기존 Agent 실행도 통과했다.</p>
+<p>보정 시험은 이동 속도를 낮추고 서버의 표면 전송 틱을 일시 중단해 이력을 만료시킨다. 현재 상태로 계산한 강제 보정 경로 1,559회, 첫 클라이언트의 저장 이동 재실행 5,081회를 관측했다. 이 횟수는 시험 조건의 계측값이며 실제 패킷 수나 성능 목표가 아니다. 렌더링에서 발 높이는 지지 지표 기준 7.933-70.074cm였고 눈가루 인스턴스 생성도 확인했다.</p>
+<p>자동 검사는 강설 시간 구간의 분할, 반복 압축·재분배·융해 수지, 접촉 중복·실패 후 원본 유지, 지형 지지 변경·수용 공간 거부와 비어 있지 않은 버전 1 저장물의 변환을 포함한다. 저장·맵 왕복 검사는 초기 눈뿐 아니라 실제 접촉으로 변형한 눈과 영수증도 비교한다.</p>
+<h2 id="대안과-남은-범위">대안과 남은 범위</h2>
+<p>눈을 실제 충돌 지형으로 만들면 하중 지지와 높이 판정을 통일하기 쉽지만, 접촉마다 충돌 준비·게시와 이동 예측 비용이 생긴다. 현재 모델은 부드러운 눈을 통과하는 실험에 맞췄다. 얼어 단단해진 눈을 밟고 올라서는 역학은 별도 설계가 필요하다.</p>
+<p>국소 발 조정은 native TwoBoneIK로 처리했다. 전신 균형 조절이 필요하면 Control Rig를 비교할 수 있으며 포즈 전달과 리그 평가 비용을 측정해야 한다. 현재 눈가루는 단순 메시 입자이며 최종 VFX 품질과 원격 관찰자별 표현은 후속 범위다.</p>
+<p>자연 날씨, 장시간·대규모 성능, 실제 Server 타깃과 패키지의 재질·애니메이션 포함은 이 단계의 통과 범위가 아니다.</p>
+</main></body></html>

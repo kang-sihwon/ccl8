@@ -1,4 +1,4 @@
-# Mechanical C++ layout from Docs/Coding.md (decisions 6, 7, 13, 14).
+# Mechanical C++ layout from Docs/Coding.html (decisions 6, 7, 13, 14).
 # ColumnLimit 0 keeps the existing line breaks, so the check reports braces and blank lines, not reflow.
 # Region order and declaration grouping are checked by Tools/Agent/cpp-rules.cjs and in review.
 ---

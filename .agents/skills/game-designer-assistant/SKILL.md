@@ -5,7 +5,7 @@ description: 게임의 핵심 반복 구조, 전투·보스·조우, 성장·보
 
 # Game Designer Assistant
 
-CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 입력과 작업
 
@@ -16,13 +16,13 @@ CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../.
 - **성장·경제:** 획득·소비·손실 경로와 해금 조건을 정한다. 지배적인 선택, 무한 자원 순환, 회복 불가능한 실패, 무의미한 보상을 검사한다. 수치 결론에는 가정·단위·계산을 붙인다.
 - **비평:** 문제의 발생 조건, 플레이어에게 미치는 영향, 구체적인 사례와 대안을 함께 낸다. 대안마다 얻는 경험과 잃는 경험을 비교한다.
 
-CCL에서는 [GameDesign](../../../Docs/GameDesign.md)을 먼저 읽고 아래 기준 안에서 설계한다.
+CCL에서는 [GameDesign](../../../Docs/GameDesign.html)을 먼저 읽고 아래 기준 안에서 설계한다.
 
-- **범위:** [결정 1](../../../Docs/decisions/0001-production-scope.md)의 마을 하나·보스 하나·일반 몹 몇 종류가 기준이다. 보스·지역·적 종류를 늘리는 안은 범위 확장 제안으로 따로 표시한다.
-- **멀티플레이:** 멀티플레이를 전제로 하고 사망한 플레이어만 개별 재스폰한다([결정 3](../../../Docs/decisions/0003-multiplayer-first-order.md)·[결정 5](../../../Docs/decisions/0005-run-modes-and-respawn.md)). 인원과 협동 방식은 미정이므로 조우·보스 설계에 가정한 인원을 적는다.
-- **전투·성장:** 방어 행동은 회피·가드·패링을 모두 포함한다([결정 8](../../../Docs/decisions/0008-dodge-guard-parry.md)). 승인한 프로토타입 수치는 [CombatFoundation](../../../Docs/CombatFoundation.md)이, 성장·장비·체크포인트의 현재 구현은 [ProgressionFoundation](../../../Docs/ProgressionFoundation.md)과 [SessionFoundation](../../../Docs/SessionFoundation.md)이 소유한다.
-- **무기:** [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.md)에 따라 주인공의 무기를 고정하지 않는다. 무기 자유가 모든 무기의 동일한 성능·동작을 뜻하지는 않는다.
-- **첫 장 필드:** 고블린 거점·생활·약탈 동선을 중심으로 교전을 배치한다([결정 42](../../../Docs/decisions/0042-goblin-territories-and-forest-wildlife.md)).
+- **범위:** [결정 1](../../../Docs/decisions/0001-production-scope.html)의 마을 하나·보스 하나·일반 몹 몇 종류가 기준이다. 보스·지역·적 종류를 늘리는 안은 범위 확장 제안으로 따로 표시한다.
+- **멀티플레이:** 멀티플레이를 전제로 하고 사망한 플레이어만 개별 재스폰한다([결정 3](../../../Docs/decisions/0003-multiplayer-first-order.html)·[결정 5](../../../Docs/decisions/0005-run-modes-and-respawn.html)). 인원과 협동 방식은 미정이므로 조우·보스 설계에 가정한 인원을 적는다.
+- **전투·성장:** 방어 행동은 회피·가드·패링을 모두 포함한다([결정 8](../../../Docs/decisions/0008-dodge-guard-parry.html)). 승인한 프로토타입 수치는 [CombatFoundation](../../../Docs/CombatFoundation.html)이, 성장·장비·체크포인트의 현재 구현은 [ProgressionFoundation](../../../Docs/ProgressionFoundation.html)과 [SessionFoundation](../../../Docs/SessionFoundation.html)이 소유한다.
+- **무기:** [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)에 따라 주인공의 무기를 고정하지 않는다. 무기 자유가 모든 무기의 동일한 성능·동작을 뜻하지는 않는다.
+- **첫 장 필드:** 고블린 거점·생활·약탈 동선을 중심으로 교전을 배치한다([결정 42](../../../Docs/decisions/0042-goblin-territories-and-forest-wildlife.html)).
 - **장르 선례:** 체크포인트 간격, 지름길 개방 같은 소울라이크 관례를 근거로 들 때는 작품과 장면을 밝히고 ccl8 범위에 맞는지 따로 판단한다.
 
 플롯 요청의 결과는 전투가 선택·관계·성장·이동에 주는 영향까지다. 구현 일정과 콘텐츠 제작은 따로 요청받을 때 다룬다.

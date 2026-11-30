@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI 이전 기록</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="ui-이전-기록">UI 이전 기록</h1>
+<p>기존 화면을 공용 UI로 옮긴 순서와 검증을 보존한다. 상위 문서는 <a href="../UIFoundation.html">UIFoundation</a>이다.</p>
+<h2 id="이전과-검증">이전과 검증</h2>
+<p>아래는 2026-10-07-08의 기록이다. 경로는 저장소 기준이다. 장비 계약은 <a href="../ProgressionFoundation.html">ProgressionFoundation</a>이 소유한다.</p>
+<table>
+<thead>
+<tr>
+<th>구현 묶음</th>
+<th>커밋</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장비 태그</td>
+<td><code>6a9cecb</code></td>
+</tr>
+<tr>
+<td>공용 UI 기반</td>
+<td><code>b5d9495</code></td>
+</tr>
+<tr>
+<td>인벤토리·메뉴 이전</td>
+<td><code>494a0ac</code></td>
+</tr>
+<tr>
+<td>HUD·대화창</td>
+<td><code>bbe9b3b</code></td>
+</tr>
+<tr>
+<td>표시 제어</td>
+<td><code>37dd904</code></td>
+</tr>
+<tr>
+<td>통합</td>
+<td><code>b6cc535</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2026-10-07-공용-기반">2026-10-07 공용 기반</h3>
+<p><code>CCL.UI.RegistryContracts</code>는 성공했다. <code>run_ui_foundation.ps1</code>은 통과했고, 맵 이동 후 스택 순서 보존과 닫기 콜백 재진입 거부도 확인했다.</p>
+<h3 id="2026-10-08-인벤토리메뉴-이전">2026-10-08 인벤토리·메뉴 이전</h3>
+<p>인벤토리 화면을 서버 RPC는 그대로 둔 채 공용 화면으로 옮기고, 시작·일시정지 메뉴도 옮겼다.</p>
+<table>
+<thead>
+<tr>
+<th>인벤토리·메뉴 이전 검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>최종 생성 BAT·전체 Editor 빌드</td>
+<td>, 성공</td>
+</tr>
+<tr>
+<td>실제 포인터 이동·교환·장착·해제, 드래그 중 닫기, 풀 재사용, 메뉴 입력, 재스폰</td>
+<td>, 통과</td>
+</tr>
+<tr>
+<td>위 검사와 로컬 플레이어별 메뉴·인벤토리 분리</td>
+<td>, 통과</td>
+</tr>
+<tr>
+<td>Listen 원격 장착·복제·원정·개별 재스폰</td>
+<td>, 서버·클라이언트 통과</td>
+</tr>
+<tr>
+<td>기본 레지스트리 연결 후 공용 수명 계약 회귀</td>
+<td>, 통과</td>
+</tr>
+<tr>
+<td>시작 메뉴 키보드 입력·맵 이동·별도 프로세스 저장·복원</td>
+<td>, 통과</td>
+</tr>
+</tbody>
+</table>
+<p>두 UI 검사 폴더의 장착 슬롯과 캐릭터 미리보기를, 1080p의 메뉴 배치를 확인했다. 미리보기의 장비 외형은 검증용 임시 도형이다.</p>
+<p>코드 검토에서 첫 번째 로컬 플레이어에 고정된 메뉴 소유를 플레이어별 핸들로 바꾸고, 드래그 취소도 해당 소유자의 작업에만 적용했다.</p>
+<h3 id="2026-10-08-hud대화창">2026-10-08 HUD·대화창</h3>
+<p>HP·기력 표시와 NPC 대화를 독립 위젯으로 구성하고 기능별 변경 알림에 연결했다. 생성 BAT와 전체 빌드는 성공했다. <code>CCL.UI.RegistryContracts</code>와 <code>CCL.UI.ViewModelLifetime</code>은 2개 모두 통과했다.</p>
+<p>독립 대화창의 본문 변경, 거리 이탈, 늦은 응답 거부, 인벤토리 입력, 재스폰, 로컬 플레이어 분리를 통과했다. 당시 캡처에서 배치와 글자 크기를 확인했다. 인벤토리·메뉴가 열린 상태의 응답 거부도 실제 게임 검사에서 확인했다. 공용 수명 회귀와 Listen 원격 장비·퀘스트·재스폰 회귀는 통과했다.</p>
+<p>첫 실행 시도는 Windows 스마트 앱 컨트롤에 막혔고, 사용자가 설정을 바꾼 뒤 위 검사를 실제로 실행했다. 차단된 시도는 통과 횟수에 넣지 않는다.</p>
+<h3 id="2026-10-08-표시-제어">2026-10-08 표시 제어</h3>
+<p>최종 생성·빌드는 성공했다. 720p 검사 최종 보완 후 1080p 검사 중첩·페이드·갱신·입력·사망 검사가 통과했다. HUD가 숨겨지고 NPC 대화만 남는 화면을 확인했다. 맵 이동·플레이어 격리와 자동 검사 2개는 통과했다. 코드 검토에서 월드 정리 Tick 직전의 이전 월드 요청 제외를 보완했다. 공용 Core는 캐릭터·장비·GAS·퀘스트 클래스를 참조하지 않으며, 서버 RPC는 이 변경에서 바꾸지 않았다.</p>
+<h3 id="2026-10-08-통합-검사">2026-10-08 통합 검사</h3>
+<p>재스폰·맵 이동·저장·Listen 및 Dedicated 입력, 포커스 복원, 인벤토리 드래그, 720p·1080p 표시를 포함한다. RPG 장비 창과 별도로 RTS 동시 패널·대화 중심 화면을 등록 데이터로 구성한 검사도 통과했다. 이 결과는 해당 구성과 수명 계약의 재사용을 확인할 뿐 모든 장르의 콘텐츠 기능이 완성됐다는 뜻은 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>통합 검사</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>최종 생성 BAT·CCLEditor 전체 빌드</td>
+<td>성공</td>
+</tr>
+<tr>
+<td>RTS 자원·선택·미니맵, 대화 본문·선택지, 일시정지 페이드, 생성 중 닫힘</td>
+<td>통과</td>
+</tr>
+<tr>
+<td>Dedicated 원격 장비·양손·서버 검증·복제·재스폰</td>
+<td>서버·driver·witness·늦은 접속 통과</td>
+</tr>
+<tr>
+<td>Listen 호스트 장비·성장·개별 재스폰</td>
+<td>호스트·witness·늦은 접속 통과</td>
+</tr>
+<tr>
+<td>지연 50ms·손실 2%에서 NPC 거래·퀘스트·중복 보상 거부</td>
+<td>서버·driver·witness·늦은 접속 통과</td>
+</tr>
+<tr>
+<td>시작 메뉴 키 입력·별도 프로세스 저장 복원</td>
+<td>write·read 통과</td>
+</tr>
+<tr>
+<td>방 생성·원격 접속·게스트 저장 거부</td>
+<td>host·join 통과</td>
+</tr>
+<tr>
+<td>접속 실패와 메뉴 복구</td>
+<td>badjoin 통과</td>
+</tr>
+<tr>
+<td>장비 태그·저장 호환, UI 레지스트리·표시 모델</td>
+<td>프로젝트 검사 3개 통과; 함께 선택된 엔진 검사 1개도 통과</td>
+</tr>
+</tbody>
+</table>
+<p>통합 코드 검토에서 초기 표시 정책의 기능 콜백이 화면을 닫는 경우에도 <code>OpenView</code>가 유효한 핸들을 반환할 수 있는 결함을 고쳤다. <code>UCCLUICloseOnHideProbe</code>가 그 경로에서 열린 화면과 반환 핸들이 모두 남지 않는지 검사한다. 문맥 델리게이트 해제, 풀 재사용 초기화, 소유자 소멸, 맵 이동 후 스택 순서와 입력 소유도 검토했다.</p>
+<p>2026-10-08 당시 범위에는 다음 한계가 있었다.</p>
+<ul>
+<li>미니맵·전체맵·MP·버프·디버프·월드 상호작용 아이콘은 같은 기반에 기능별 문맥과 위젯으로 연결할 수 있지만, 해당 콘텐츠 화면과 게임 규칙은 만들지 않았다. 미니맵·전체맵은 같은 날 Agent 통합에서 추가됐다(<a href="../AgentFoundation/Verification.html#직접-확인">AgentFoundation</a>).</li>
+<li>퀘스트 진행은 안내 HUD에 표시했다. 퀘스트 목록 창·분기 대화 선택지·실제 컷신 타임라인은 별도 구현이 필요하다.</li>
+<li>장비 미리보기에는 검증용 임시 외형이 포함돼 있고 최종 아트·조작감·밸런스는 사용자 검토가 필요하다.</li>
+<li>여러 로컬 플레이어의 화면과 핸들은 분리했지만 데스크톱 마우스 하나의 독립 캡처는 보장하지 않는다.</li>
+<li>검증은 노트북의 UE 5.9 소스 엔진 실행 기준이고, 이 UI 결과로 새 Windows 배포 패키지를 만들지 않았다. 이전 IncludeOrderVersion 안내도 <code>PythonTestRunner</code> 오류처럼 UI 검사 결과와 구분한다.</li>
+</ul>
+<p>당시 실행 자료 목록은 <a href="https://github.com/kang-sihwon/ccl8/blob/5eee908ac059031b099aabf0f84b2c6d0329b656/Docs/UIFoundation.md">로그 경로 정리 전 UI 원문</a>에서 확인한다. 이 기록의 정리는 새로운 실행 검증이 아니다.</p>
+</main></body></html>

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Generates the decision index (Docs/Decisions.md, or .html after the 결정 79 conversion) from Markdown and HTML decision records under Docs/decisions/ and checks decision links.
+// Generates the decision index (Docs/Decisions.html; .md before the 결정 79 conversion) from Markdown and HTML decision records under Docs/decisions/ and checks decision links.
 // Usage: node Tools/Agent/decisions.cjs check | generate [--write] | next
 
 const fs = require('node:fs');
@@ -12,7 +12,7 @@ const { parseFrontmatter } = require('./skills.cjs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const DECISIONS_DIR = 'Docs/decisions';
 // 결정 79의 일괄 변환 커밋에서 'Docs/Decisions.html'로 바꾼다. 확장자가 색인 형식을 정한다.
-const INDEX_FILE = 'Docs/Decisions.md';
+const INDEX_FILE = 'Docs/Decisions.html';
 const FILE_NAME = /^(\d{4})-([a-z0-9]+(?:-[a-z0-9]+)*)\.(?:md|html)$/;
 const STATUSES = new Set(['유효', '유효(부분)', '번복', '완료', '미확인']);
 const REQUIRED = ['number', 'date', 'title', 'topic', 'status', 'summary', 'owners'];
@@ -73,8 +73,9 @@ function loadDecisions(root) {
     if (fields.status && !STATUSES.has(fields.status)) findings.push(`${file}: status "${fields.status}" is not one of ${[...STATUSES].join(', ')}`);
     const title = `${fields.date} — 결정 ${number}: ${fields.title}`;
     const heading = isHtml ? `<h1>${title}</h1>` : `# ${title}`;
-    // 변환한 결정의 <h1>에는 앵커 id가 붙는다. 속성은 허용하고 제목 글자만 맞춘다.
-    const htmlHeading = new RegExp(`<h1(?:\\s[^>]*)?>${escapeHtml(title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`);
+    // 변환한 결정의 <h1>에는 앵커 id가 붙고 제목의 `코드`는 <code>가 된다. 속성은 허용하고 두 표기 모두 맞춘다.
+    const quote = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const htmlHeading = new RegExp(`<h1(?:\\s[^>]*)?>(?:${quote(escapeHtml(title))}|${quote(inlineHtml(title))})</h1>`);
     if (!(isHtml ? htmlHeading.test(text) : text.split(/\r?\n/).includes(heading))) findings.push(`${file}: heading "${heading}" is missing`);
     const relations = Object.fromEntries(RELATIONS.map(([key]) => [key, numberList(fields[key])]));
     decisions.push({ ...fields, number, file: name, relations });

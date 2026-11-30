@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripo 메시·텍스처·파일 변환 분석</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="tripo-메시텍스처파일-변환-분석">Tripo 메시·텍스처·파일 변환 분석</h1>
+<p>후처리는 성공한 원본 작업을 입력으로 받아 새 작업을 만든다. 각 단계의 작업 ID와 파일을 보존하면 형상이 만족스럽지 않을 때 앞 단계에서 다시 시작할 수 있다. 아래는 2026-11-18 문서의 계약과 제작 시 판단이다. <a href="../Tripo-2026-11-18.html">조사 지도</a></p>
+<h2 id="모델-가져오기와-정규화">모델 가져오기와 정규화</h2>
+<p><code>POST /v3/models/import</code>는 외부 모델의 file_token 또는 URL을 받는다. 공식 입력 목록은 GLB/GLTF/FBX/OBJ/STL, 최대 150 MB다. 업로드는 파일 참조를 만들고 가져오기는 처리 가능한 모델 작업을 만든다는 점을 구분한다. <a href="https://developers.tripo3d.ai/ko/docs/models-import">가져오기</a></p>
+<p>성공 출력은 model_url, rendered_image_url과 정규화 값이다. 값이 제공되었을 때 원래 좌표를 복원하는 식은 다음과 같다.</p>
+<pre><code class="language-text">normalized = original * normalize_scale + normalize_translation
+original = (normalized - normalize_translation) / normalize_scale
+</code></pre>
+<p><code>normalize_scale=1</code>이어도 이동했을 수 있다. 파일/URL로 후처리를 요청하면 내부 가져오기에서 이 값들이 전달될 수 있지만, 일반적인 task_id 연결에서는 다시 가져오지 않으므로 없을 수 있다. 예전 작업에도 없으며 translation은 선택 필드다. SmartSegment는 항상 가져오는 예외로 공지되어 있다. <a href="https://developers.tripo3d.ai/ko/docs/changelog">정규화 공지</a></p>
+<p>제안: 원래 크기·피벗이 중요한 건축 키트는 가져오기 전 치수와 이 두 값을 함께 저장한다. 이후 단계에 값이 없다는 이유로 단위 변환을 다시 적용하지 않는다.</p>
+<h2 id="텍스처-재생성">텍스처 재생성</h2>
+<p><code>POST /v3/models/texture</code>는 기존 모델에 텍스처를 다시 만든다. input은 task_id/file_token/URL이며 model, texture_seed, texture_quality, pbr, delight를 문서가 명시한다. 기본 model은 v3.5-20260815, quality는 standard, pbr은 true다. fast/standard/detailed/extreme를 지원하며 fast는 v2.5에서 거부된다. <a href="https://developers.tripo3d.ai/ko/docs/models-texture">텍스처</a></p>
+<p>모델 생략 시 delight=false, v3.5 명시 시 기본 true라는 차이는 <a href="Generation.html#텍스처-버전과-조명-제거">생성 분석</a>과 같다. 빠른 시작은 <code>texture_prompt</code>를, ComfyUI는 text_prompt/image_prompt/style_image를 안내하지만 REST 표에 해당 구조가 빠져 있다. 스타일을 특정해야 하는 실제 요청에서는 클라이언트의 전송 구조를 추가 확인해야 한다.</p>
+<p>제안: 형상은 적합하고 표면만 어긋났다면 재생성보다 리텍스처를 먼저 비교한다. 털을 재질에 그려 넣는 결과와 실루엣에 털이 존재하는 결과는 따로 판정한다.</p>
+<h2 id="부품-분리의-세-경로">부품 분리의 세 경로</h2>
+<table>
+<thead>
+<tr>
+<th>경로</th>
+<th>입력과 버전</th>
+<th>제어</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>생성의 generate_parts</td>
+<td>H3 이상 생성 요청</td>
+<td>재질·쿼드·smart_low_poly 조합 제약</td>
+<td>처음부터 분할된 형상 생성</td>
+</tr>
+<tr>
+<td><code>POST /v3/mesh/segment</code></td>
+<td>기존 모델 task_id/token/URL</td>
+<td>기본 v1.0-20250506, v2.0-20260430 베타</td>
+<td>이미 채택한 모델 분리</td>
+</tr>
+<tr>
+<td><code>POST /v3/mesh/smartsegment</code></td>
+<td>이미지 또는 GLB</td>
+<td>seg_type, granularity, hint, transform</td>
+<td>모델링과 분할을 묶거나 의미 라벨 분리</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://developers.tripo3d.ai/ko/docs/mesh-segment">Segment</a>의 v1은 형상 기반이다. v2는 의미 라벨과 형상을 함께 사용한다. v2 전용 옵션은 <code>segmentation_granularity=simple/balanced/detailed</code>, <code>split_by_connectivity=true</code>, <code>ref_image</code>다. ref_image를 주면 앞의 두 옵션을 무시한다. v1에 ref_image를 보내면 오류다.</p>
+<p><a href="https://developers.tripo3d.ai/ko/docs/mesh-smartsegment">SmartSegment</a>는 <code>seg_type=image</code>에서 PNG/JPEG/WebP를 모델링하고 분할한다. <code>seg_type=model</code>은 GLB만 받으며 column-major 4×4 변환 행렬 16개 값이 필수다. 단위 행렬은 다음과 같다.</p>
+<pre><code class="language-json">[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]
+</code></pre>
+<p>granularity는 coarse/medium/fine, 기본 medium이며 hint는 부품 식별 보조 텍스트다. 같은 API 키로 성공한 작업 ID도 입력으로 받는다. 이미지 경로는 해당 작업의 출력 이미지, 모델 경로는 GLB 출력을 사용한다. 출력에는 prompt, mask_url, seg_model_url, seg_task_id, model_task_id가 있다. 모델 다운로드 필드를 model_url 하나로 고정하면 분할 결과를 놓칠 수 있다.</p>
+<p>제안: 캐릭터 몸과 무기·갑옷의 분리는 편집 출발점으로 사용한다. 분리 결과가 장착 피벗, 소켓, 교체 장비 경계를 충족하는지는 별도 검사한다.</p>
+<h2 id="분리한-부품의-보완">분리한 부품의 보완</h2>
+<p><code>POST /v3/mesh/complete</code>는 mesh/segment 작업 ID를 input으로 받는다. model은 v1.0-20250506, part_names는 결과 노드 이름 목록이며 생략하면 전체 부품을 처리한다. <code>tripo_part_0</code> 같은 실제 노드 이름을 사용한다. <a href="https://developers.tripo3d.ai/ko/docs/mesh-complete">메시 보완</a></p>
+<table>
+<thead>
+<tr>
+<th>completion_mode</th>
+<th>동작</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai_completion, 기본</td>
+<td>AI로 보이지 않던 형상 보완</td>
+<td>몸에서 떼어낸 부품의 숨은 면을 만들 후보</td>
+</tr>
+<tr>
+<td>quick_cap</td>
+<td>생성 없이 구멍 채우기</td>
+<td>단순한 절단면을 막는 후보</td>
+</tr>
+</tbody>
+</table>
+<p>두 모드 모두 새 작업을 만들며 결과를 다시 검토해야 한다. SmartSegment의 최상위 ID가 이 API의 입력 계약에 해당한다고 가정하지 않는다. 출력의 seg_task_id를 쓰려면 해당 하위 작업이 성공한 segment 결과인지 확인한다.</p>
+<h2 id="면-수-감소와-uv">면 수 감소와 UV</h2>
+<table>
+<thead>
+<tr>
+<th>기능</th>
+<th>모델·입력</th>
+<th>한도와 옵션</th>
+<th>출력 판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v3/mesh/decimate</code></td>
+<td>기본 v2.0. 표에는 task_id/file_token</td>
+<td>v2/v3 삼각형 500에서 20,000, 쿼드 500에서 10,000</td>
+<td>별도 LOD 후보 생성</td>
+</tr>
+<tr>
+<td>decimate v1.0</td>
+<td>face_limit 필수</td>
+<td>삼각형 최대 2,000,000, 쿼드 최대 150,000</td>
+<td>기본 감소용</td>
+</tr>
+<tr>
+<td>decimate v3.0</td>
+<td>명시 필요</td>
+<td>quad=false, bake=true, part_names 선택, smart_uv=false</td>
+<td>smart_uv=true는 추가 비용 없이 UV도 생성</td>
+</tr>
+<tr>
+<td><code>POST /v3/mesh/uv</code></td>
+<td>task_id/token/URL, model=default</td>
+<td>등가 삼각형 80,000 이하, bake=true</td>
+<td>model_url와 uv_render_url</td>
+</tr>
+</tbody>
+</table>
+<p>근거: <a href="https://developers.tripo3d.ai/ko/docs/mesh-decimate">리토폴로지</a>, <a href="https://developers.tripo3d.ai/ko/docs/mesh-uv">Smart UV</a>.</p>
+<p>smart_uv는 decimate v3에서만 지원하며 v1/v2에 보내면 400/1004다. 이 옵션은 UV 미리보기를 제공하지 않는다. 별도 Smart UV는 기존 텍스처·리깅·애니메이션을 새 레이아웃에 재매핑하고 미리보기도 제공한다. bake=false이면 UV가 있는 형상만 반환한다. export_orientation과 compress=geometry도 선택할 수 있다.</p>
+<p>80,000 등가 삼각형은 쿼드 한 개를 삼각형 두 개로 계산한다. 초과 입력은 접수 후 작업 실패가 될 수 있으므로 작업 생성 성공만 확인해서는 안 된다. 먼저 면 수를 줄이는 순서를 제안한다.</p>
+<h2 id="형식-변환의-전체-옵션군">형식 변환의 전체 옵션군</h2>
+<p><code>POST /v3/models/convert</code>의 필수 값은 input과 format이다. input 표는 task_id/file_token을 명시한다. format은 GLTF/USDZ/FBX/OBJ/STL/3MF이며 3MF는 단색으로 안내한다. GLB라는 별도 format 값을 임의로 넣지 않는다. <a href="https://developers.tripo3d.ai/ko/docs/models-convert">변환</a></p>
+<table>
+<thead>
+<tr>
+<th>옵션군</th>
+<th>필드와 기본값</th>
+<th>조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메시</td>
+<td>quad=false, force_symmetry=false, face_limit 생략</td>
+<td>force_symmetry는 quad일 때만. 면 수 생략 시 유지</td>
+</tr>
+<tr>
+<td>바닥</td>
+<td>flatten_bottom=false, flatten_bottom_threshold=0.01</td>
+<td>프린팅용 후보. 캐릭터 발 형태 변경 여부 확인</td>
+</tr>
+<tr>
+<td>텍스처</td>
+<td>texture_size=4096, texture_format=JPEG, bake=true, pack_uv=false</td>
+<td>지원 형식 BMP/DPX/HDR/JPEG/PNG/TARGA/TIFF/WEBP</td>
+</tr>
+<tr>
+<td>버텍스</td>
+<td>export_vertex_colors=false</td>
+<td>OBJ/GLTF에서만</td>
+</tr>
+<tr>
+<td>좌표</td>
+<td>pivot_to_center_bottom=false, scale_factor=1, export_orientation=+x</td>
+<td>방향 +x/-x/+y/-y</td>
+</tr>
+<tr>
+<td>애니메이션</td>
+<td>with_animation=true, animate_in_place=false</td>
+<td>뼈대·애니메이션 유지 여부 및 이동 처리</td>
+</tr>
+<tr>
+<td>부품</td>
+<td>part_names</td>
+<td>분할 결과에서 선택한 부품만 출력</td>
+</tr>
+<tr>
+<td>FBX 호환</td>
+<td>fbx_preset=blender</td>
+<td>blender/3dsmax/mixamo/bake_scale</td>
+</tr>
+<tr>
+<td>FBX 텍스처</td>
+<td>texture_packaging=embedded</td>
+<td>zip이면 .fbx와 .fbm 텍스처 폴더를 함께 반환</td>
+</tr>
+</tbody>
+</table>
+<p>texture_packaging=zip은 model_url이 ZIP을 가리키며 FBX 외 형식에서 보내면 400 오류다. 파일 확장자를 작업 유형만 보고 결정하지 않는다. 압축 해제 후 FBX와 .fbm 폴더를 함께 둔다.</p>
+<p>제안: UE 반입용 파일과 원본 파일을 각각 보존하고 최종 변환에서 크기·방향을 검증한다. <code>spec=unreal</code>은 리깅 옵션이고 <code>fbx_preset</code> 목록에는 unreal이 없으므로 서로 섞지 않는다. 변환이 면 수·피벗을 바꿀 수 있으므로 단순 확장자 변경으로만 취급하지 않는다.</p>
+</main></body></html>

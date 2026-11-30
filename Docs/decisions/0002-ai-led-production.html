@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+number: 2
+date: 2026-10-05
+title: "AI 주도 제작과 사용자 검토"
+topic: "협업"
+status: "유효"
+summary: "AI가 제작을 주도하고 사용자는 검토·수정·방향 지시를 맡는다"
+owners: "[Direction](../Direction.html), [Coding](../Coding.html)"
+---
+-->
+<title>2026-10-05 — 결정 2: AI 주도 제작과 사용자 검토</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="2026-10-05--결정-2-ai-주도-제작과-사용자-검토">2026-10-05 — 결정 2: AI 주도 제작과 사용자 검토</h1>
+<h3 id="배경">배경</h3>
+<p>초기 구성은 사용자가 게임 코드를 작성하고 AI가 설계·예시·리뷰를 제공하는 방식이었다. 사용자는 ccl8에서는 AI가 주도해서 작업하고 자신은 검토, 수정 사항과 방향 지시를 맡는다고 명시했다.</p>
+<h3 id="결정">결정</h3>
+<p>AI가 합의된 제작 범위의 기획, 아트 제안, 게임 코드·설정·에셋 제작, 통합, 검증과 문서화를 주도한다. 사용자는 결과를 검토하고 방향과 수정 사항을 지시한다. 이 역할 분담은 초기 Guide·Coding·설계 스킬의 사용자 직접 구현 기본값을 대체한다.</p>
+<p>AI는 합의된 범위 안의 통상적인 구현을 위해 매 파일마다 재승인을 요구하지 않는다. 검토 가능한 작업 단위로 결과, 검증과 미확인 사항을 제시한다. 방향과 범위 변경은 사용자 검토 대상으로 남긴다. 힌트 훈련은 요청할 때 적용한다.</p>
+<p>이번 작업은 제작 방향과 지침의 문서화이며 UE 프로젝트나 게임 구현을 완료했다는 뜻은 아니다.</p>
+<h3 id="트레이드오프">트레이드오프</h3>
+<p>사용자의 직접 구현 시간을 줄이고 AI가 작업을 이어갈 수 있다. 반면 사용자가 코드를 작성하며 얻는 학습과 세부 통제는 줄어들 수 있다. 작은 결과물 단위의 검토와 실제 실행 검증으로 진행 상황을 확인한다.</p>
+</main></body></html>

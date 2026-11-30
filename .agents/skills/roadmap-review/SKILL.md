@@ -4,7 +4,7 @@ description: StudyRoadmap 문서를 비판적으로 검토하고 지적 사항�
 disable-model-invocation: true
 ---
 
-사용자가 지정한 로드맵 파일을 검토한다. 경로를 지정하지 않았으면 `../../../Docs/StudyRoadmap.md`를 검토한다. 먼저 `../../../Docs/WritingGuide.md`를 읽고, 지적과 수정 방향도 그 기준에 맞는 자연스러운 문장으로 작성한다.
+사용자가 지정한 로드맵 파일을 검토한다. 경로를 지정하지 않았으면 `../../../Docs/StudyRoadmap.html`을 검토한다. 먼저 `../../../Docs/WritingGuide.html`을 읽고, 지적과 수정 방향도 그 기준에 맞는 자연스러운 문장으로 작성한다.
 
 대화 기록에 기대지 않고 문서에 적힌 내용만으로 판단한다. 작성자의 의도를 추측해 문제를 넘기지 않는다.
 

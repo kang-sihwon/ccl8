@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학습 문서의 UE 5.8 엔진 근거</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="학습-문서의-ue-58-엔진-근거">학습 문서의 UE 5.8 엔진 근거</h1>
+<p>학습 문서가 사용하는 엔진 계약을 실제 설치 소스에서 확인한 위치다. 프로젝트의 비교 커밋과 엔진 소스 버전은 별개다. 확인한 <code>Engine/Build/Build.version</code>은 UE 5.8.3, Changelist <code>58210709</code>, CompatibleChangelist <code>55116800</code>이다. 파일이 존재한다는 사실은 엔진 설치 완료·프로젝트 빌드 성공을 뜻하지 않는다.</p>
+<p>아래 <code>&lt;Engine&gt;</code>은 설치 엔진의 <code>Engine/</code> 디렉터리다. 줄 번호는 이 설치 소스 기준이다. 다른 버전에서는 심볼로 다시 찾는다. 엔진 Graft로 먼저 조회했고 충분한 본문이 나오지 않은 범위는 실제 소스로 보완했다.</p>
+<h2 id="asc의-owner와-avatar">ASC의 Owner와 Avatar</h2>
+<p>근거: <code>&lt;Engine&gt;/Plugins/Runtime/GameplayAbilities/Source/GameplayAbilities/Private/AbilitySystemComponent_Abilities.cpp:161</code>, <code>UAbilitySystemComponent::InitAbilityActorInfo</code>.</p>
+<p>함수 앞부분은 ActorInfo를 초기화하고 Owner·Avatar를 갱신한다. 아래는 실제 코드 일부이며 들여쓰기를 공백으로 바꿨다.</p>
+<pre><code class="language-cpp">void UAbilitySystemComponent::InitAbilityActorInfo(AActor* InOwnerActor, AActor* InAvatarActor)
+{
+    check(AbilityActorInfo.IsValid());
+    bool WasAbilityActorNull = (AbilityActorInfo-&gt;AvatarActor == nullptr);
+    bool AvatarChanged = (InAvatarActor != AbilityActorInfo-&gt;AvatarActor);
+
+    AbilityActorInfo-&gt;InitFromActor(InOwnerActor, InAvatarActor, this);
+
+    SetOwnerActor(InOwnerActor);
+</code></pre>
+<p>Owner와 Avatar를 따로 받기 때문에 PlayerState의 ASC를 새 Pawn에 연결할 수 있다. 이 코드가 프로젝트의 Ability 재부여·Attribute 복원·입력 바인딩을 자동 수행한다는 뜻은 아니다. <a href="GASCombat.html">GAS 전투</a>, <a href="Progression.html">성장</a>의 프로젝트 경로를 함께 읽는다. Owner·Avatar 구분은 UE4의 GAS에도 있던 개념이다.</p>
+<h2 id="fast-array의-변경-표시">Fast Array의 변경 표시</h2>
+<p>근거: <code>&lt;Engine&gt;/Source/Runtime/Net/Core/Classes/Net/Serialization/FastArraySerializer.h:441</code>, <code>FFastArraySerializer::MarkItemDirty</code>와 <code>:457</code>의 <code>MarkArrayDirty</code>.</p>
+<p>실제 함수는 새 항목의 ReplicationID를 부여하고 항목의 ReplicationKey를 증가시킨 뒤 배열도 Dirty 처리한다.</p>
+<pre><code class="language-cpp">void MarkItemDirty(FFastArraySerializerItem &amp; Item)
+{
+    if (Item.ReplicationID == INDEX_NONE)
+    {
+        Item.ReplicationID = ++IDCounter;
+        if (IDCounter == INDEX_NONE)
+        {
+            IDCounter++;
+        }
+    }
+
+    Item.ReplicationKey++;
+    MarkArrayDirty();
+}
+</code></pre>
+<p>MarkArrayDirty는 ItemMap을 비우고 배열 키·캐시를 갱신한다. 같은 헤더 <code>:213</code>은 ReplicationID가 양쪽에서 맞춰져도 배열 인덱스는 같지 않을 수 있음을 설명한다. <a href="ItemInventory.html">아이템·인벤토리</a>의 Item GUID는 이 엔진 복제 ID와 다른 게임 식별자다.</p>
+<p>이 계약은 Fast Array 직렬화의 근거다. 프로젝트가 Iris를 사용한다고 판정하거나 Fast Array를 UE5 전용 신기능으로 설명하는 근거로 사용하지 않는다.</p>
+<h2 id="finstancedstruct의-타입과-값">FInstancedStruct의 타입과 값</h2>
+<p>근거: <code>&lt;Engine&gt;/Source/Runtime/CoreUObject/Public/StructUtils/InstancedStruct.h:87</code>의 InitializeAs, <code>:169</code>의 GetScriptStruct, <code>:175</code>의 GetMemory, <code>:181</code>의 Reset, <code>:192</code>의 GetPtr.</p>
+<p>FInstancedStruct는 ScriptStruct와 구조체 메모리를 함께 다루는 값 컨테이너다. GetPtr은 맞는 타입의 포인터를 얻는 접근 경로이며 잘못된 타입을 무조건 같은 구조체로 해석하는 C++ 캐스팅과 구분한다.</p>
+<p><a href="Equipment.html">장비</a>와 <a href="AgentState.html">Agent 상태</a>는 이 컨테이너 위에 프로젝트의 타입·태그·버전 검증을 추가한다. 컨테이너가 있다는 이유로 Feature 의존성·마이그레이션·저장 무결성이 자동 보장되지 않는다. 여기서는 UE 5.8.3의 API를 기준으로 설명하며 UE4 전 버전에 동일한 API가 있다고 가정하지 않는다.</p>
+<h2 id="commonui의-화면-풀">CommonUI의 화면 풀</h2>
+<p>근거: <code>&lt;Engine&gt;/Plugins/Runtime/CommonUI/Source/CommonUI/Public/Widgets/CommonActivatableWidgetContainer.h:49</code>의 초기화 콜백을 받는 AddWidget, <code>&lt;Engine&gt;/Plugins/Runtime/CommonUI/Source/CommonUI/Private/Widgets/CommonActivatableWidgetContainer.cpp:191</code>의 AddWidgetInternal, <code>:236</code>의 ReleaseWidget.</p>
+<p>AddWidgetInternal은 <code>GeneratedWidgetsPool.GetOrCreateInstance</code>로 인스턴스를 얻고 초기화 콜백을 호출한다. ReleaseWidget은 대응하는 Widget을 풀에 반환한다. 매번 새로운 UObject를 생성한다고 가정하면 이전 Context·Delegate·포커스가 남는 문제를 놓칠 수 있다.</p>
+<p><a href="UIFramework.html">UI 기반</a>의 BindContext·ReleaseContext가 이 재사용 경계에서 프로젝트 상태를 정리한다. <a href="InventoryUI.html">인벤토리 UI</a>의 Slate 본문이 CommonUI 전환 후에도 남아 있다는 설명과 모순되지 않는다. 화면 관리와 내용 렌더링은 다른 층이다.</p>
+<h2 id="mvvm-값-변경-알림">MVVM 값 변경 알림</h2>
+<p>근거: <code>&lt;Engine&gt;/Plugins/Runtime/ModelViewViewModel/Source/ModelViewViewModel/Public/MVVMViewModelBase.h:20</code>의 <code>UE_MVVM_SET_PROPERTY_VALUE</code>, <code>:54</code>의 AddFieldValueChangedDelegate, <code>:55</code>의 RemoveFieldValueChangedDelegate.</p>
+<p>매크로는 SetPropertyValue에 멤버·새 값·FieldId를 전달한다. 값 변경 알림과 Delegate 해제 API가 존재한다. <a href="HUDDialogue.html">HUD·대화</a>의 ViewModel은 ASC 상태를 화면용 값으로 옮긴다. 화면을 숨기는 일, 게임 상태 복제, Delegate의 소유권은 값 알림 하나로 해결되지 않는다.</p>
+<p>이 문서의 MVVM 플러그인 API는 확인한 UE5 기준이다. UE4의 UMG 바인딩과 동일한 구현으로 설명하지 않는다.</p>
+<h2 id="localplayer-수명">LocalPlayer 수명</h2>
+<p>근거: <code>&lt;Engine&gt;/Source/Runtime/Engine/Public/Subsystems/LocalPlayerSubsystem.h:12</code>의 클래스 계약, <code>:23</code>의 GetLocalPlayer, <code>:35</code>의 PlayerControllerChanged.</p>
+<p>LocalPlayerSubsystem은 LocalPlayer와 수명을 공유하고 GetOuter에서 LocalPlayer를 얻는다. Controller 변경 콜백도 별도로 둔다. 따라서 <a href="UIFramework.html">UI 기반</a>, <a href="Map.html">지도</a>, <a href="Cinematics.html">로컬 연출</a>은 한 Pawn에 영구적으로 묶인 서비스로 읽으면 안 된다.</p>
+<p>이 선언만으로 모든 프로젝트의 World 전환 처리가 안전하다고 보장할 수 없다. 프로젝트의 Controller·World 변경 감지와 정리 코드를 확인해야 한다.</p>
+<h2 id="mass-entity의-생성과-반환">Mass Entity의 생성과 반환</h2>
+<p>근거: <code>&lt;Engine&gt;/Source/Runtime/MassEntity/Public/MassEntityManager.h:284</code>의 CreateEntity, <code>:354</code>의 DestroyEntity, <code>:768</code>의 GetFragmentDataChecked.</p>
+<p>Manager는 Archetype으로 Entity를 만들고 Fragment를 조회하며 Entity를 파괴한다. <a href="AgentExecution.html">Agent 실행</a>의 Lease 획득·Commit·Release는 이 API 밖의 프로젝트 계약이다. Entity 삭제가 Agent 기록의 저장과 쓰기 실행권 해제를 대신하지 않는다.</p>
+<p>현재 소스와 소규모 연결 검사의 존재는 대규모 성능 측정 결과가 아니다. 프로세서 구성·개체 수·프레임 예산의 검증은 별도로 남는다.</p>
+<h2 id="확인-범위">확인 범위</h2>
+<p>이번 확인은 설치 파일의 버전·심볼·본문과 프로젝트 코드 발췌의 대조다. 엔진 빌드, 에디터 실행, 패키지 실행은 하지 않았다. 각 Foundation에 기록된 이전 엔진 환경의 성공을 현재 UE 5.8.3에서 새로 재현한 결과로 사용하지 않는다.</p>
+</main></body></html>

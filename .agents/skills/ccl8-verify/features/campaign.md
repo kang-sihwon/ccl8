@@ -1,6 +1,6 @@
 # 원정 진행
 
-`Campaign` 맵은 서쪽 마을, 중앙의 일반 적 2명, 동쪽 보스 구역으로 이뤄진다. 일반 적을 모두 처치하면 보스가 생성되고 보스를 쓰러뜨리면 승리한다. 진행은 서버가 GameState로 복제한다. 소유 문서는 `Docs/CampaignFoundation.md`, 콘텐츠는 `Docs/ContentFoundation.md`, 성장은 `Docs/ProgressionFoundation.md`다.
+`Campaign` 맵은 서쪽 마을, 중앙의 일반 적 2명, 동쪽 보스 구역으로 이뤄진다. 일반 적을 모두 처치하면 보스가 생성되고 보스를 쓰러뜨리면 승리한다. 진행은 서버가 GameState로 복제한다. 소유 문서는 `Docs/CampaignFoundation.html`, 콘텐츠는 `Docs/ContentFoundation.html`, 성장은 `Docs/ProgressionFoundation.html`다.
 
 ## 하위 기능
 

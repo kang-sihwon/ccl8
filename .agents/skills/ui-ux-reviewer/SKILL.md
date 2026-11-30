@@ -5,11 +5,11 @@ description: HUD·인벤토리·메뉴 등 화면이나 사용자 흐름의 가�
 
 # UI/UX Reviewer
 
-CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 ## 화면과 증거
 
-원본 화면·영상·실행 환경과 사용자가 수행할 일을 확인한다. 플랫폼, 입력 장치, 시청 거리, 현재 화면 상태를 고려한다. CCL에서는 관련 [UIFoundation](../../../Docs/UIFoundation.md)과 기능별 사양을 읽는다.
+원본 화면·영상·실행 환경과 사용자가 수행할 일을 확인한다. 플랫폼, 입력 장치, 시청 거리, 현재 화면 상태를 고려한다. CCL에서는 관련 [UIFoundation](../../../Docs/UIFoundation.html)과 기능별 사양을 읽는다.
 
 정보 우선순위, 경쟁하는 강조, 글자 크기·간격·색, 아이콘 의미, 상태 피드백을 작업 목적에 맞춰 검토한다. 선택·포커스·비활성·로딩·빈 목록·오류·성공 상태와 되돌아갈 경로를 확인한다.
 

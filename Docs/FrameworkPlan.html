@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공용 Framework 분리 계획</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="공용-framework-분리-계획">공용 Framework 분리 계획</h1>
+<p>여러 개인 UE5 프로젝트가 선택해 쓰는 공용 게임 시스템 <code>KSI Framework</code>를 CCL 안의 C++ 모듈 11개로 분리했다. 2026-10-11-12에 단계 1-4의 추출, 독립 최소 프로젝트 실행, CCL 회귀, Game·Server 패키지 검증을 마쳤고, 다른 프로젝트와의 장기 배포 방식만 정하지 않았다. 플러그인은 현재 범위에서 제외한다. 이 문서는 이름 규칙, 독립 선택 기준, 모듈 계층, 분리 절차와 완료 기준, 단계별 구현·검증 기록을 소유한다. 현재 세계 계산·저장 경계는 <a href="decisions/0026-shared-world-computation-split.html">결정 26</a>을 따른다. 전투·능력·행동 경계는 <a href="decisions/0025-shared-combat-split.html">결정 25</a>, 계약·인벤토리 경계는 <a href="decisions/0024-shared-save-and-inventory.html">결정 24</a>를 따른다. 계획과 이름의 근거는 <a href="decisions/0020-framework-plan-on-hold.html">결정 20</a>·<a href="decisions/0022-ksi-module-split.html">결정 22</a>, 단계 1 착수와 검증 범위는 <a href="decisions/0023-framework-stage-1.html">결정 23</a>에 기록했다.</p>
+<h2 id="하위-문서">하위 문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>읽는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="FrameworkPlan/Modules.html">모듈의 경계와 계층</a></td>
+<td>모듈 목록, 독립 기준, 계층, 플러그인 제외, 엔진 의존을 확인할 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Naming.html">이름 규칙</a></td>
+<td>공용 모듈과 타입의 이름을 정할 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Process.html">분리 절차</a></td>
+<td>시스템을 더 옮기는 절차와 완료 기준이 필요할 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Stage1.html">단계 1</a></td>
+<td>공용 모듈 분리의 첫 범위와 검증 기준을 찾을 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Stage2.html">단계 2</a></td>
+<td>저장 참여 계약 분리의 설계와 검증을 찾을 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Stage3.html">단계 3</a></td>
+<td>단계 3 구현과 검증을 찾을 때</td>
+</tr>
+<tr>
+<td><a href="FrameworkPlan/Stage4.html">단계 4</a></td>
+<td>모듈별 현재 위치와 단계 4 구현·검증을 찾을 때</td>
+</tr>
+</tbody>
+</table>
+<h2 id="목표와-현재-상태">목표와 현재 상태</h2>
+<p>CCL은 공용 시스템을 사용하는 첫 프로젝트로 둔다. 공용 시스템은 상태 소유권, 수명, 실행, 저장·복제 계약을 제공한다. 각 게임은 필요한 시스템을 선택하고 게임 규칙과 콘텐츠를 연결한다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공용화 범위</td>
+<td>시스템 단위의 재사용 기반</td>
+</tr>
+<tr>
+<td>분리 단위</td>
+<td>프로젝트 안의 C++ 모듈. 플러그인은 현재 범위에서 제외</td>
+</tr>
+<tr>
+<td>이름 규칙</td>
+<td>공용 모듈 <code>KSI{System}</code>, 공용 타입 접두사 <code>KSI</code></td>
+</tr>
+<tr>
+<td>묶음 이름</td>
+<td><code>KSI Framework</code>. 문서에서 공용 시스템 전체를 부를 때만 사용</td>
+</tr>
+<tr>
+<td>독립 후보</td>
+<td>11개 KSI 모듈 추출 완료. 단계별 독립 실행과 조합 검증은 아래 기록을 따름</td>
+</tr>
+<tr>
+<td>실제 분리</td>
+<td>단계 1-4 구현·검증 완료. 코드·설정·검증 도구 제출 범위는 아래 기록을 따름</td>
+</tr>
+<tr>
+<td>착수 시점</td>
+<td>2026-10-11 사용자 지시</td>
+</tr>
+<tr>
+<td>환경 후속 작업</td>
+<td><a href="EnvironmentPlan.html">EnvironmentPlan</a>의 별도 범위. 이 계획으로 착수하지 않음</td>
+</tr>
+</tbody>
+</table>
+<p>장르 독립적인 계약과 콘텐츠 분리는 <a href="Coding/Design.html#장르에-독립적인-베이스-시스템-설계">Coding</a>을 따른다. UE의 기능 선택 기준도 유지한다. 이 계획은 엔진 소스를 수정하거나 UE의 UObject·GAS·Subsystem 등을 자체 구현으로 교체하는 계획이 아니다.</p>
+<p>보스, 맵, 퀘스트 내용, 아이템 정의, 화면 구성과 연출 자료는 각 게임이 소유한다. 이 콘텐츠들을 공용 모듈이나 플러그인으로 분리하는 작업은 공용화 범위에 포함하지 않는다.</p>
+<h2 id="재검토-시점">재검토 시점</h2>
+<p>작업량 증가 자체보다 실제 변경 비용과 재사용 수요를 확인한다. 다음 상황은 추가 분리나 배포 방식을 다시 검토할 계기이며 자동 착수 조건은 아니다.</p>
+<ul>
+<li>한 시스템을 바꿀 때 관련 없는 시스템의 코드·설정까지 반복해서 수정해야 한다.</li>
+<li>공용 책임과 게임 규칙이 섞여 같은 기능을 다른 맥락에 적용하기 어렵다.</li>
+<li>두 번째 개인 프로젝트에서 같은 시스템이 필요해 복사·수정이 시작될 상황이다.</li>
+<li>한 시스템의 공개 계약과 검증 사례가 안정되어 별도로 유지할 근거가 생긴다.</li>
+<li>시스템별 빌드·테스트·배포를 분리해야 할 구체적인 비용이 확인된다.</li>
+</ul>
+<p>파일 수, 코드 줄 수, 환경 단계 번호를 착수 기준으로 고정하지 않는다. 특히 환경 4단계 전에 물리적 모듈 분리를 반드시 완료해야 한다는 일정은 두지 않는다. 다만 여러 시스템의 후보 계산·확정·저장 일관성은 기존 모듈 안에서도 유지해야 한다.</p>
+<p>단계 1-4는 2026-10-11 사용자 지시로 착수해 한 단계의 결과를 사용자가 검토한 뒤 다음 단계로 넘어갔다. 시스템을 더 분리할 때도 같은 방식으로 당시 변경 상태와 의존을 확인하고 아래 절차를 따른다.</p>
+<h2 id="미정-사항과-비용">미정 사항과 비용</h2>
+<p>착수일은 2026-10-11이고 단계 1-4는 끝났다. 장기적인 공용 저장소 배포 방식과 실제 개인 프로젝트의 배포·동기화 지원은 정하지 않았다. 독립 검증은 모듈 소스를 최소 프로젝트에 복사한 범위다. CCL 안에 남은 폴더 사이의 include 방향을 검증 도구로 검사할지도 정하지 않았다.</p>
+<p>공용화는 다음 게임에서 구현·검증을 다시 하는 비용을 줄일 수 있다. 대신 공개 API, 저장·에셋 호환, 버전 관리와 별도 프로젝트 검증 비용이 추가된다. 현재는 기능을 실제로 사용하며 경계를 확인하고, 분리 비용을 감당할 근거가 생기면 필요한 시스템부터 진행한다.</p>
+<p>분리를 미루는 비용은 시간이 지나며 늘어난다. <code>/Script/CCL</code>을 참조하는 에셋이 늘면 옮길 때 넣을 리다이렉트와 로드로 확인할 에셋도 함께 늘어난다.</p>
+</main></body></html>

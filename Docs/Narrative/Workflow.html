@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서사 작업 절차</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="서사-작업-절차">서사 작업 절차</h1>
+<p>이 문서는 서사 항목을 조사에서 정본 반영까지 옮기는 절차를 소유한다. 정본(<a href="World.html">World</a>, <a href="Scenario.html">Scenario</a>)에는 사용자가 범위를 명확히 승인한 내용만 들어가고, 검토 통과는 승인이 아니다. 서사 문서 사이의 소유는 <a href="../NarrativeConcept.html">NarrativeConcept</a>가 정한다.</p>
+<h2 id="시작">시작</h2>
+<ol>
+<li>작성자는 <a href="../../AGENTS.md">AGENTS.md</a>, <a href="../WritingGuide.html">WritingGuide</a>, <a href="../Decisions.html">Decisions</a>, <a href="../NarrativeConcept.html">NarrativeConcept</a>, <a href="CurrentWork.html">CurrentWork</a>를 순서대로 읽는다. 결정의 배경이 필요하면 <code>Docs/decisions/</code>에서 해당 번호의 파일을 연다.</li>
+<li>작성자는 현재 요청의 질문·범위·완료 조건을 정하고 CurrentWork의 담당 칸에 자기를 적는다.</li>
+</ol>
+<p>이 절차는 Orbis에서 옮겨 ccl8에 맞춘 작업 방식의 하나다(<a href="https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Setup.md">Setup</a>). Orbis의 서사 설정과, Orbis 절차에 있던 조사 작품 수 할당량과 일회성 예외는 ccl8에 적용하지 않는다. 할당량과 예외의 원래 내용은 이 저장소에 기록이 없다.</p>
+<h2 id="역할">역할</h2>
+<table>
+<thead>
+<tr>
+<th>역할</th>
+<th>맡는 사람</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작성자</td>
+<td>에이전트 하나(Claude Code 또는 Codex)</td>
+<td>조사, 후보 작성, 기록, 정본 반영</td>
+</tr>
+<tr>
+<td>독립 검토자</td>
+<td>작성자가 아닌 검토자. 읽기 전용 검토 에이전트나 사용자</td>
+<td>출처, 논리, 다른 작품과의 유사성, 기존 정본과의 충돌 검토</td>
+</tr>
+<tr>
+<td>승인자</td>
+<td>사용자</td>
+<td>후보 선택과 정본 반영 승인</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>한 항목의 작성자는 에이전트 하나가 맡는다. 다른 작성자의 진행 중 산출물을 임의로 덮지 않는다.</li>
+<li>독립 검토는 <code>ccl8-narrative</code> 스킬에 적힌 읽기 전용 위임으로 할 수 있다. 검토 에이전트는 파일을 쓰지 않고 결과를 보고하며, 작성자가 그 결과를 Reviews에 옮긴다. 실제 독립 검토가 없으면 미검토라고 남긴다.</li>
+<li>그 밖의 에이전트 생성이나 다른 세션에 메시지를 보내는 일은 <a href="../../AGENTS.md">AGENTS.md</a>의 경계 절을 따른다. 이 절차 자체는 그 권한을 주지 않는다.</li>
+<li>사용자가 범위를 명확히 승인한 내용만 World·Scenario에 반영한다. 호감 표현과 질문은 승인으로 간주하지 않는다.</li>
+</ul>
+<h2 id="조사와-후보">조사와 후보</h2>
+<ul>
+<li>조사에서는 1차 출처를 우선하고 접근한 원문·확인 범위·추론을 구분한다.</li>
+<li>다른 작품의 고유 이름, 문장, 설정 조합을 그대로 가져오지 않는다. 작동 방식과 반례를 분석하고, 인용은 짧게 하며 출처를 붙인다.</li>
+<li>후보는 2-3개의 선택지, 제작 범위와 장단점으로 비교한다. 고유 설정과 장르 방향은 사용자와 정한다.</li>
+</ul>
+<h2 id="기록-위치">기록 위치</h2>
+<p>조사, 후보, 검토는 각 폴더에 기록한다. 새 파일 이름은 <code>YYYY-MM-DD-&lt;english-kebab&gt;.html</code>이고, 폴더는 첫 파일을 만들 때 만든다. 기존 <code>.md</code> 기록은 <a href="../decisions/0079-docs-rewrite-and-cleanup.html">결정 79</a>의 일괄 변환에서 같은 이름의 <code>.html</code>로 바뀐다.</p>
+<table>
+<thead>
+<tr>
+<th>폴더</th>
+<th>내용</th>
+<th>항목이 끝난 뒤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Docs/Narrative/Research/</code></td>
+<td>조사한 출처, 확인 범위, 분석</td>
+<td>남긴다</td>
+</tr>
+<tr>
+<td><code>Docs/Narrative/Drafts/</code></td>
+<td>비교할 후보</td>
+<td>채택한 문장은 정본으로, 비교와 기각 이유는 결정 파일로 옮긴다. 결정이 보존을 정한 대안·보류·이전 원문은 남긴다. 새 판이 대체한 초안만 사용자 확인을 받아 지우고 <a href="../RemovedFiles.html">지운 파일 색인</a>에 적는다</td>
+</tr>
+<tr>
+<td><code>Docs/Narrative/Reviews/</code></td>
+<td>독립 검토 결과와 판정</td>
+<td>결과를 결정 파일과 정본에 반영한 뒤, 검토 대상이 지워졌거나 결정이 보존을 정하지 않은 것만 사용자 확인을 받아 지우고 <a href="../RemovedFiles.html">지운 파일 색인</a>에 적는다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="단계와-판정">단계와 판정</h2>
+<p>기본 단계는 <code>SCOPED → RESEARCHING → DRAFTING → REVIEW → DISCUSSION → APPROVAL_PENDING → CANONIZING → CLOSED</code>다. 간단한 작업은 필요한 단계만 사용하되 승인·검토 사실을 만들어내지 않는다. 각 단계에서 항목이 갖는 상태의 뜻은 <a href="Glossary.html">Glossary</a>가 소유한다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>뜻</th>
+<th>항목 상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SCOPED</code></td>
+<td>질문과 범위를 정했고 조사는 시작하지 않았다</td>
+<td>탐색</td>
+</tr>
+<tr>
+<td><code>RESEARCHING</code></td>
+<td>출처를 조사하고 있다</td>
+<td>탐색</td>
+</tr>
+<tr>
+<td><code>DRAFTING</code></td>
+<td>후보를 쓰거나 고치고 있다</td>
+<td>후보</td>
+</tr>
+<tr>
+<td><code>REVIEW</code></td>
+<td>독립 검토를 받고 있다</td>
+<td>후보</td>
+</tr>
+<tr>
+<td><code>DISCUSSION</code></td>
+<td>사용자와 후보를 비교하고 있다</td>
+<td>후보</td>
+</tr>
+<tr>
+<td><code>APPROVAL_PENDING</code></td>
+<td>사용자의 승인을 기다린다</td>
+<td>승인 대기</td>
+</tr>
+<tr>
+<td><code>CANONIZING</code></td>
+<td>승인된 내용을 정본과 결정 파일에 반영하고 있다</td>
+<td>승인 대기</td>
+</tr>
+<tr>
+<td><code>CLOSED</code></td>
+<td>항목이 끝났다</td>
+<td>확정, 폐기 또는 대체됨</td>
+</tr>
+<tr>
+<td><code>PARKED</code></td>
+<td>재개 조건을 기다린다</td>
+<td>보류</td>
+</tr>
+<tr>
+<td><code>BLOCKED_SOURCE</code></td>
+<td>근거가 부족해 멈췄다</td>
+<td>보류</td>
+</tr>
+</tbody>
+</table>
+<p>검토 결과는 아래 네 판정으로 구분한다. 검토 통과와 사용자 승인은 서로 다른 상태다.</p>
+<table>
+<thead>
+<tr>
+<th>판정</th>
+<th>뜻</th>
+<th>다음 단계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PASS</code></td>
+<td>검토 기준을 통과했다. 사용자 승인이 아니다</td>
+<td><code>DISCUSSION</code></td>
+</tr>
+<tr>
+<td><code>CHANGES_REQUESTED</code></td>
+<td>후보를 고쳐야 한다</td>
+<td><code>DRAFTING</code>. 출처가 더 필요하면 <code>RESEARCHING</code></td>
+</tr>
+<tr>
+<td><code>BLOCKED_SOURCE</code></td>
+<td>판단할 근거가 부족하다</td>
+<td>단계도 <code>BLOCKED_SOURCE</code>가 된다. 근거를 찾으면 <code>RESEARCHING</code></td>
+</tr>
+<tr>
+<td><code>CANON_CONFLICT</code></td>
+<td>기존 정본과 충돌한다</td>
+<td><code>DISCUSSION</code>. 사용자가 후보를 고치기로 하면 <code>DRAFTING</code>, 정본을 바꾸기로 하면 그 변경을 승인 범위에 넣는다</td>
+</tr>
+</tbody>
+</table>
+<p>사용자가 후보를 채택하지 않으면 작성자는 항목을 <code>CLOSED</code>로 끝내고 항목 상태를 폐기로 적는다.</p>
+<h2 id="승인과-정본-반영">승인과 정본 반영</h2>
+<ol>
+<li>사용자가 승인하면 작성자는 <a href="../WritingGuide/DecisionRecords.html#결정을-기록하는-방법">WritingGuide의 결정 기록 절차</a>로 결정 파일을 만든다. 머리말의 <code>topic</code>은 <code>서사</code>, <code>owners</code>는 반영할 World·Scenario 절이다. 본문 배경에는 승인 날짜, 사용자 발언의 직접 인용, 승인 범위를 적는다.</li>
+<li>작성자는 승인 범위의 내용만 World·Scenario의 &quot;확정한&quot; 절에 쓰고 항목 끝에 <code>근거: 결정 N</code> 링크를 붙인다.</li>
+<li>기존 확정 내용을 바꿀 때도 사용자 승인과 새 결정이 필요하다. 새 결정은 앞선 결정을 <code>supersedes</code>나 <code>supersedes_part</code>로 가리킨다. 바뀐 정본 항목은 새 결정을 근거로 달고, 옛 문장은 결정 파일과 Git이 맡는다. 옛 항목의 상태는 대체됨이다.</li>
+<li>반영 뒤 작성자는 승인 범위, 정본 문장, 결정 파일이 서로 맞는지와 게임 요구사항과 충돌하지 않는지 확인하고 <code>node Tools/Agent/decisions.cjs check</code>를 실행한다.</li>
+<li>작성자는 결과와 다음 행동을 CurrentWork에 남기고 담당을 해제한다.</li>
+</ol>
+<h2 id="인계">인계</h2>
+<p>인계에는 완료 사실, 미승인 내용, 출처·검토 장애, 기다리는 결정과 다음 행동을 적는다. 문서 제출은 <a href="../VersionControl.html">VersionControl</a>을 따른다. 코드·설정·에셋 변경은 이 절차에 포함되지 않는다.</p>
+</main></body></html>

@@ -5,7 +5,7 @@ description: 세계의 지리·정착·세력·문화·경제의 인과관계를
 
 # 세계관과 설정 제작
 
-CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인)을 따른다. 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인)을 따른다. 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 사용자의 설정을 출발점으로 사람들이 그 세계에서 어떻게 살아가고, 무엇을 두고 협력하거나 충돌하며, 그 관계에서 어떤 사건의 계기가 생기는지 작성한다. 창작 방법을 소유하며 프로젝트의 정본 승인과 파일 관리 절차는 해당 프로젝트 지침을 따른다.
 

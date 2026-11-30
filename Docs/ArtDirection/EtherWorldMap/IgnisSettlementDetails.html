@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이그니스 정착지 상세 도안</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="이그니스-정착지-상세-도안">이그니스 정착지 상세 도안</h1>
+<p>정착지 사이와 외곽의 자료는 <a href="IgnisSharedTerrain.html">공통 지형 상세 배경</a>이 소유한다. 결정 55에 따라 이미지 추가 제작은 중단했다. 결정 56에 따라 아래 도안 뷰어·타일·좌표와 참고 자료를 보존하고 생성 안내 이미지·중간 합본·실험 스크립트를 제거했다. 검사 기록은 정리 전 제작본의 결과이며 현재 재생성 절차가 아니다.</p>
+<p>이그니스 대륙 배경과 정착지 36곳을 하나의 <a href="Atlas/IgnisSettlementDetails-v1/index.html">확대 뷰어</a>에서 확인한다. 정착지를 선택하면 해당 위치로 확대하고, <code>일대</code>는 기존 범위, <code>상세</code>는 새로 제작한 중심부를 보여 준다. <code>원본 비교</code>는 카메라 위치를 유지한 채 새 상세 타일을 숨긴다. 휠 확대·축소, 드래그 이동, 격자·이름·이동로 표시와 <code>Esc</code> 대륙 복귀를 지원한다.</p>
+<p>이번 범위는 <strong>대륙 전체의 정착지 중심부 1차 상세화</strong>다. <a href="#관리도시-m01-상세">관리도시 상세</a>의 기존 12칸을 재사용하고, 다른 35곳에 신규 138칸을 제작해 총 150칸을 조립했다. <a href="Atlas/IgnisSettlementDetails-v1/previews/settlements-36.png">36곳 비교 이미지</a>와 <a href="Atlas/IgnisSettlementDetails-v1/records/delivery.json">납품 목록</a>에서 범위를 확인한다. 외곽 전체와 정착지 사이의 모든 길을 같은 상세도로 완성했다는 뜻은 아니다.</p>
+<p><a href="#세계-격자">세계 격자</a>의 대륙 배경 50칸, 관리도시 12칸, 지도집 v1의 지형 이미지는 이 뷰어가 쓰는 부품이라 <code>Atlas/IgnisSettlementDetails-v1/sources/</code>에 둔다. 2026-11-30 <a href="../../decisions/0079-docs-rewrite-and-cleanup.html">결정 79</a>의 정리에서 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/IgnisConnectedAtlas.md">이그니스 연속 지역 지도</a>와 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/WorldSectorPlan.md">세계지도 고정 픽셀 섹터</a> 문서를 이 문서로 합치고, 각각의 옛 뷰어와 미리보기는 <a href="../../RemovedFiles.html#b1-지도-제작-이전판">지운 파일 색인</a>으로 옮겼다.</p>
+<h2 id="세계-격자">세계 격자</h2>
+<p>세계지도 전체에 같은 픽셀 격자를 두고 이그니스에 해당하는 칸을 제작한다. 정착지 수로 구역을 나누지 않는다. 2026-11-10 사용자가 이 분할 설계에 따른 이그니스 제작을 요청했다. 에테르 세계 전체의 제작은 나머지 대륙의 대략적인 설정이 정해진 이후로 보류한다.</p>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>지도 영역 크기</th>
+<th>분할</th>
+<th>개수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>에테르 전체 기본 단계 L0</td>
+<td>65,536×32,768px</td>
+<td>2,048×2,048px, 32열×16행</td>
+<td>512칸</td>
+</tr>
+<tr>
+<td>이그니스 전체 작업 사각형</td>
+<td>20,480×10,240px</td>
+<td>같은 크기, 10열×5행</td>
+<td>50칸</td>
+</tr>
+<tr>
+<td>이그니스 육지가 포함된 칸</td>
+<td>같은 격자</td>
+<td>내륙 10칸·해안 29칸</td>
+<td>39칸</td>
+</tr>
+<tr>
+<td>작업 사각형 안에서 이그니스 육지가 없는 칸</td>
+<td>같은 격자</td>
+<td>외곽 배경</td>
+<td>11칸</td>
+</tr>
+</tbody>
+</table>
+<p>2,048px은 개별 이미지 확인과 합성에 사용할 작업 단위다. 세계 전체 크기는 기존 지도 비율 2:1을 유지하면서 이그니스를 수십 개의 섹터로 다룰 수 있도록 정했다. 이는 목표 캔버스 크기이며 기존 저해상도 지형에 실제 세부 정보가 늘었다는 뜻이 아니다. 전체 캔버스를 한 번에 생성하지 않고 섹터와 축소 합본으로 관리한다.</p>
+<p>이그니스 범위는 세계 격자의 <strong>C11–C20, R01–R05</strong>다. 열·행 번호는 0부터 시작한다. 세계 픽셀 범위는 <code>[22528, 43008) × [2048, 12288)</code>이며, 50칸을 원래 주소대로 조립하면 20,480×10,240px이 된다. 정착지 36곳은 좌표를 바꾸지 않고 해당 칸에 배정했다. 같은 칸에 여러 정착지가 들어갈 수 있다.</p>
+<p><a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/WorldSectorPlan-v1/ignis-sector-layout.png">이그니스 고정 섹터 배치도</a></p>
+<p><a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/WorldSectorPlan-v1/ether-sector-layout.png">세계 전체 격자</a>, <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/WorldSectorPlan-v1/sectors.csv">섹터 목록 CSV</a>, <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/WorldSectorPlan-v1/sector-plan.json">좌표·경계 자료 JSON</a>을 함께 사용한다. 배치도의 기존 지형은 위치 확인용이며 상세화 결과가 아니다.</p>
+<ul>
+<li>기준은 기존 세계지도 정규화 좌표다. 좌상단 <code>(0, 0)</code>, 오른쪽이 동쪽, 아래쪽이 남쪽이다. <code>x = u × 65536</code>, <code>y = v × 32768</code>로 계산한다.</li>
+<li>L0 섹터 ID는 <code>L0-C열-R행</code>이다. 시작 픽셀은 <code>(열 × 2048, 행 × 2048)</code>이며 오른쪽·아래쪽 끝은 다음 칸에 속한다. UI와 이름 표기는 지형 픽셀에 포함하지 않는다.</li>
+<li>해안·강·경로는 세계 좌표의 공통 선을 참조한다. 각 섹터에서 별도로 위치를 정하지 않는다. 인접 경계 85곳과 그 위의 지형·경로 교차 90건을 계산했다. 경로에는 육상로 외 이동 수단도 있으므로 모두 도로로 그리지 않는다.</li>
+<li>제작 시 사방에 128px 문맥을 더한 2,304×2,304px 작업 영역을 사용한다. 이는 합성 규격이며 이미지 생성 도구가 해당 해상도로 출력한다는 보장은 아니다. 도구 출력은 작업 좌표로 정렬한 후 사용한다.</li>
+<li>접합부는 양쪽 지형을 함께 보며 같은 세계 좌표의 중첩 영역을 합성한다. 현재 제작본은 256px 중첩 영역에 완만한 가중치를 적용하고, 모서리에는 인접 네 칸을 함께 반영했다. 마지막에 중앙 2,048×2,048px을 잘라 원래 픽셀 주소에 배치한다. 강·산맥의 위치가 어긋나 단순 합성으로 해결되지 않는 접합부는 양쪽을 포함한 띠를 함께 수정한 뒤 양쪽 타일에 나눠 반영한다.</li>
+</ul>
+<p>고정 격자는 빈틈과 잘못된 배열을 막지만, 따로 생성한 지형의 연결을 자동으로 보장하지 않는다. 생성 후 공통 위치의 중첩 영역, 강 폭·흐름, 길과 해안의 경계 통과 지점, 색·식생 전환을 합본에서 확인해야 한다. 인접한 서로 다른 픽셀의 색이 같아야 한다는 검사로 대신하지 않는다.</p>
+<p>L0는 대륙 지형용이다. 벨레스처럼 지붕과 시설을 보는 화면은 동일한 좌표 체계에서 하위 섹터로 상세화한다. 확대 단계가 하나 늘 때마다 부모 한 칸을 2×2 자식으로 나누고, 자식 한 장의 출력 크기는 계속 2,048×2,048px로 유지한다. 실제 생성은 필요한 범위에만 수행한다.</p>
+<p>상세 도안은 <a href="../../decisions/0047-map-working-drawing-detail.html">결정 47</a>의 <a href="MapPresentation.html#제작-도안의-최소-상세-수준">최소 상세 기준</a>을 충족해야 한다. 관리도시 M01 화면처럼 건물·골목·진입로·주변 밭과 숲길을 읽는 수준이다. 현재 50개 L0 타일은 이 상세 기준을 충족한 결과가 아니며, 픽셀 조립 검사 통과를 상세 도안 완성으로 해석하지 않는다. 하위 섹터 제작 시 상위 좌표와 인접 지형·길의 연결을 유지한다.</p>
+<p>기존 반지름 기준 세계 둘레는 약 40,000km이므로 L0의 남북 방향은 약 1.221km/px이다. 예를 들어 L8은 L0 대비 256배로, 남북 약 4.77m/px이고 한 칸 높이는 약 9.77km다. 동서 실거리는 위도에 따라 달라진다. 이 수치는 기본 격자가 시설 상세도와 다른 단계임을 설명하는 값이며, L8을 모든 지역의 제작 범위로 확정한 것은 아니다.</p>
+<h2 id="대륙-배경-l0">대륙 배경 L0</h2>
+<p>이그니스의 육지 포함 39칸을 새로 생성하고 바다 배경 11칸과 함께 2,048px 타일 50장으로 내보냈다. 이 50칸이 뷰어의 대륙 배경이다. 새 결과는 검토 후보이며 채택된 v2 시안을 대체하지 않는다.</p>
+<p>각 육지 타일은 기존 지형과 공통 하천을 해당 세계 좌표로 잘라 만든 안내 이미지, 승인된 벨레스 v2 화풍을 참조해 생성했다. 생성 원본 39장은 각각 1,254×1,254px이다. 이를 2,304px 작업 캔버스로 리샘플링하고 중첩 영역을 합성한 뒤 2,048px 타일로 잘랐다. 바다 배경 11칸은 동일한 단색으로 구성했다. 기존 해안 좌표로 만든 마스크는 생성 지형이 대륙 외곽으로 번지는 것을 제한한다. 공유 생성 기록의 기기별 경로는 <a href="Atlas/path-portability.json">경로 정리 기록</a>에 따라 자리표시자로 바꿨다.</p>
+<p>입력은 <a href="Data/ignis-continent-georeference-v1.json">대륙 좌표 자료</a>의 36정착지·하천 14개·노선 24개와 <a href="Data/ether-world-map-land35-precise-v3.json">세계지도 해안</a>의 이그니스 해안 꼭짓점 6,156개다. 원자료는 수정하지 않았다.</p>
+<p><a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/WorldSectorPlan-v1/verification.json">분할 검사</a>에서 50개 ID 중복 없음, 정착지 36곳 배정, 이그니스 해안 전체 포함, 정수 픽셀 경계, 누락·중복 없는 분할, 인접 경계 85곳과 교차 위치 범위를 확인했다. <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/IgnisSectors-v1/records/assembly-verification.json">합성 검사</a>는 타일 50장의 ID·크기, 합본과 타일의 RGB 일치, 경계 85곳의 해안 마스크 중첩 일치를 확인했다. 85개 경계를 화면으로 검토한 범위에서 큰 물길·해안·산맥의 단절은 발견하지 못했다. 이는 모든 강·길·능선의 의미상 연속성을 자동으로 증명하는 검사가 아니다.</p>
+<h2 id="관리도시-m01-상세">관리도시 M01 상세</h2>
+<p>관리도시 M01의 중심 시가지와 진입로를 <strong>L10 타일 12장, 12,288×4,096px 합본</strong>으로 제작했다. <a href="../../decisions/0047-map-working-drawing-detail.html">결정 47</a>의 건물·골목 식별 기준을 적용한 첫 제작 범위이며, 정착지 상세의 150칸 가운데 12칸으로 재사용했다.</p>
+<p>범위는 세계 격자 L10의 C16316–C16321, R3286–R3287이다. 상위 L0-C15-R03 안에 있으며, 원자료의 국지 좌표로 북서쪽 약 <code>(16.559, −11.201)km</code>, 남동쪽 약 <code>(20.885, −13.625)km</code>에 해당한다. <a href="Atlas/IgnisSettlementDetails-v1/sources/ignis-v1-terrain/M01-terrain.png">기존 M01 지형</a>과 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/Ignis-v1/provenance/detail-plans.json">시설 후보 좌표</a>를 같은 세계 격자로 변환해 안내 이미지를 만들었다. M01의 기존 7×3.5km 범위 전체를 덮지는 않는다.</p>
+<p>신규 타일 원본 12장은 각각 1,254×1,254px이다. 시가지의 세로 접합부 세 곳에서 지붕 중복을 발견해 양쪽을 포함한 띠를 함께 수정했다. 보정 원본은 각각 887×1,774px이다. 뷰어는 화면의 가로 길이에 중심 위도 53.89°의 코사인을 적용해 가로 늘어짐을 줄인다. <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/IgnisM01Details-v1/records/assembly-verification.json">조립 검사</a> 53개와 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/IgnisM01Details-v1/records/viewer-verification.json">뷰어 검사</a> 8개가 통과했고, 내부 경계 16곳을 검토했다.</p>
+<h2 id="이전-지도집-v1">이전 지도집 v1</h2>
+<p>2026-11-09 사용자가 요청한 대륙 전체 연결도 1장, 연속 구역 9장, 주요 도시 권역도 8장, 정착지 상세 36장의 지도집 54장이다. 정착지 상세 36장은 각각 따로 만든 이미지라서 서로 맞물리는 전체 지도의 조건을 충족하지 못했고, 위의 격자 방식으로 대체했다. 지도집의 <a href="https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/Ignis-v1/verification.json">검증 결과</a>는 PASS였다. 지금 남은 것은 정착지 뷰어가 쓰는 지형 이미지 35장이다.</p>
+<h2 id="제작-범위와-좌표">제작 범위와 좌표</h2>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>범위</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대륙 배경</td>
+<td>기존 L0 50칸</td>
+<td>해안, 산맥, 큰 물길과 정착지 위치를 확인한다</td>
+</tr>
+<tr>
+<td>정착지 일대</td>
+<td>기존 배치 참고 36장</td>
+<td>도시·마을의 전체 구성과 새 상세 구역의 위치를 비교한다</td>
+</tr>
+<tr>
+<td>도시·읍 중심부</td>
+<td>L10 신규 74칸과 관리도시 기존 12칸</td>
+<td>지붕, 골목, 창고, 나루와 중심 접근로를 확인한다</td>
+</tr>
+<tr>
+<td>작은 마을 중심부</td>
+<td>L11 신규 64칸</td>
+<td>좁은 원본 범위 안에서 집과 작은 길을 충분히 크게 확인한다</td>
+</tr>
+</tbody>
+</table>
+<p><a href="Atlas/IgnisSettlementDetails-v1/records/plan.json">분할 계획</a>은 <a href="#세계-격자">세계 격자</a>를 그대로 사용한다. 타일 파일은 2,048×2,048px, 생성 안내 영역은 사방 128px를 포함한 2,304×2,304px이다. 뷰어와 계획의 <code>worldPixelBounds</code>는 공통 L10 세계 좌표를 사용한다. 따라서 L10 타일의 좌표 폭은 2,048, L11 타일의 좌표 폭은 1,024이며, 저장 이미지의 폭은 둘 다 2,048px이다. 주소의 C·R은 해당 LOD의 정수 열·행이다.</p>
+<p>기존 정착지의 국지 좌표와 원본 범위를 구면 AEQD에서 세계 정거원통 좌표로 변환했다. 각 타일의 작업 영역이 원본 안에 들어오는지 확인하고 인접한 칸을 선택한다. 원본 밖의 픽셀을 가장자리 색으로 늘려서 새 지형으로 취급하지 않는다. 뷰어는 정착지 확대 시 중심 위도의 코사인으로 화면 가로 비율을 보정하며 저장 좌표는 바꾸지 않는다.</p>
+<h2 id="표현과-조립">표현과 조립</h2>
+<p><a href="../../decisions/0047-map-working-drawing-detail.html">결정 47</a>의 건물·골목 식별 기준과 <a href="MapPresentation.html">통일 UI 기준</a>을 따른다. 내장 <code>image_gen</code>에 같은 좌표의 안내 이미지와 수직 시점 보정본을 넣어 지붕 재질, 골목, 마당, 적재장과 숲의 세부를 새로 만든다. 생성 원본의 실제 크기는 파일 검사 기록에 남기며 2,048px 출력 크기와 구분한다.</p>
+<p>생성 원본은 1,254×1,254px이며 2,304px 작업 영역에 정렬한 뒤 2,048px 코어를 내보낸다. 파일 출력 크기를 실제 생성 세부의 해상도로 해석하지 않는다. 이웃의 중첩 영역에서는 픽셀 차이가 작은 경로를 찾아 연결하고 그 주변 16px를 합성한다. 넓은 중첩 합성에서 나타난 지붕 중복을 줄이기 위한 처리다. 제작 구역 바깥쪽 128px는 기존 참고 지형으로 전환한다. 기존 참고 이미지에 새 세부가 생겼다는 뜻은 아니며 확대하면 해상도 차이가 보인다.</p>
+<p>숲 구역을 항구 참고 그림의 배치로 잘못 만든 T01·T11·V05의 각 1칸은 해당 지형 안내 이미지만 넣어 다시 생성했다. 여름뜰 V15의 끊긴 흙길 1곳은 <a href="Atlas/IgnisSettlementDetails-v1/records/V15-road-repair.json">640px 국소 영역</a>을 보정했다. 보정 결과를 합본에 반영한 뒤 코어 타일을 다시 추출하므로 합본과 타일은 같은 픽셀을 사용한다. 여러 타일을 한 장의 대륙 그림으로 다시 생성하지 않는다.</p>
+<p>지명과 시설 표식은 이미지에 굽지 않고 좌표 레이어로 표시한다. 이름이 있는 점은 같은 굵기의 실선 두 구간으로 연결하고, 글자가 겹치면 다른 방향을 찾거나 해당 축척에서 숨긴다. 확대하면 다시 표시한다. 대륙 이동로는 원자료의 육로·강·바다 이동을 구분하며 실제 도로 노면이나 항행 가능성의 검증 결과로 취급하지 않는다.</p>
+<h2 id="확인-범위와-남은-차이">확인 범위와 남은 차이</h2>
+<ul>
+<li><a href="Atlas/IgnisSettlementDetails-v1/records/assembly-verification.json">조립 검사</a> 835개가 통과했다. 정착지 주소 유지, 타일 ID·정수 경계·파일 크기·생성 원본, 합본과 코어 타일의 RGB 일치를 검사했다.</li>
+<li>전체 36곳의 <a href="Atlas/IgnisSettlementDetails-v1/records/viewer-verification.json">뷰어 검사</a> 47개가 통과했다. 이미지 로딩, 실제 드래그·휠 입력, 비교·표시 전환과 대륙 복귀를 확인했다.</li>
+<li>신규 138장의 비교 시트와 정착지 35곳의 내부 경계 111곳을 화면으로 검토했다. <a href="Atlas/IgnisSettlementDetails-v1/records/visual-review.json">시각 검토 기록</a>은 잘못 생성된 배치, 지붕 중복과 흙길 단절의 보정 및 남은 차이를 구분한다. 픽셀 일치는 모든 건물과 길의 지리적 정확성을 증명하지 않는다.</li>
+<li>벨레스의 승인 그림에는 모든 시설을 동시에 맞추는 정확한 지리 등록이 없다. 이번 임시 정합은 나루와 동굴을 기준으로 하며 숲 입구는 기존 공간 후보 좌표와 약 140m 차이가 남는다. 뷰어에서 이를 표시하며 확정 정합으로 사용하지 않는다.</li>
+<li>대륙 배경과 기존 정착지 일대는 동일한 게임 지형에서 추출한 이미지가 아니다. 새 타일 내부의 연결 확인과 대륙 배경까지의 지형 정합은 서로 다른 검사다. 중간 축척의 연결 지형, 도시 외곽 전체, 실제 시설 치수와 UE 이동 검증은 후속 범위다.</li>
+</ul>
+<p>기존 채택 지도와 관리도시 타일은 보존한다. 새 지붕·마당·시설 세부는 제작 후보이며 서사 정본이나 실제 게임 월드의 측량 자료로 사용하지 않는다.</p>
+</main></body></html>

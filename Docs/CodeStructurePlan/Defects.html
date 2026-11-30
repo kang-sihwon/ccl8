@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결함</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="결함">결함</h1>
+<p>지적의 분류와 기준 커밋은 <a href="../CodeStructurePlan.html">코드 구조 개선 계획</a>을 따른다. 줄 번호는 기준 커밋 <code>55afa51</code>의 값이다.</p>
+<h2 id="d1-언로드-대체-저장의-참여자-구간-누락">D1. 언로드 대체 저장의 참여자 구간 누락</h2>
+<p><code>UCCLAgentWorldSubsystem::Deinitialize</code>는 맵 이동 저장이 실패한 경우 세계를 다시 저장해 세션 저장소에 넣는다 (<code>Source/CCL/Agents/CCLAgentWorldSubsystem.cpp:95-119</code>). 이때 인벤토리와 플레이어 저장 참여자가 이미 등록을 해제했으면, 그 구간이 빠진 세계가 정상 저장으로 남는다. 코드와 엔진 근거는 확인했고 실행 재현은 하지 않았다.</p>
+<p>발생 경로는 다음과 같다.</p>
+<ol>
+<li>월드 해체가 시작되면 <code>OnWorldBeginTearDown</code>이 맵 이동 체크포인트를 저장한다 (<code>CCLAgentWorldSubsystem.cpp:223-241</code>). 지형 지역이 준비되지 않았으면 이 저장은 실패한다 (<code>CCLAgentWorldSubsystem.cpp:164-171</code>).</li>
+<li>참여자인 <code>UCCLInventoryPersistenceSubsystem</code>과 <code>UCCLPlayerPersistenceSubsystem</code>은 자기 <code>Deinitialize</code>에서 등록을 해제한다 (<code>Source/CCL/Items/CCLInventoryPersistenceSubsystem.cpp:92-99</code>, <code>Source/CCL/Session/CCLPlayerPersistenceSubsystem.cpp:64-71</code>).</li>
+<li>참여자가 Agent 서브시스템보다 먼저 해제되면 Agent의 대체 저장은 남은 참여자만 수집한다. <code>UCCLWorldSimulationSubsystem::Save</code>와 <code>CaptureParticipants</code>는 등록된 참여자를 순회할 뿐 누락을 검사하지 않는다 (<code>Source/CCL/Environment/CCLWorldSimulationSubsystem.cpp:323-357</code>, <code>:638-656</code>).</li>
+<li>스냅샷 검증은 존재하는 구간만 검사한다 (<code>Source/CCL/Environment/CCLWorldSnapshot.cpp:453-459</code>). 복원은 없는 구간을 빈 구간으로 처리한다 (<code>CCLWorldSimulationSubsystem.cpp:668</code>).</li>
+</ol>
+<p>해제 순서는 엔진이 보장하지 않는다. UE 5.8.3은 서브시스템을 <code>Initialize</code> 호출 전에 맵에 넣는다 (<code>&lt;Engine&gt;/Source/Runtime/Engine/Private/Subsystems/SubsystemCollection.cpp:524-526</code>). 그래서 <code>InitializeDependency</code>로 끌려온 서브시스템은 끌어온 쪽보다 뒤에 들어간다. 해제는 이 맵의 순서대로 진행하며 의존 역순을 따르지 않는다 (<code>SubsystemCollection.cpp:349-358</code>). 인벤토리 저장 서브시스템이 먼저 생성되면 해제도 Agent보다 먼저 일어난다. 반면 모든 월드 서브시스템의 <code>PreDeinitialize</code>는 해제 전에 호출된다 (<code>&lt;Engine&gt;/Source/Runtime/Engine/Private/World.cpp:6474-6486</code>).</p>
+<p>영향은 진행 손실이다. 보관함과 플레이어 프로필 구간이 빠진 세계가 세션 저장소에 들어가고, 다음 로드에서 그 상태가 비어 있는 채로 복원될 수 있다.</p>
+<p>수정 방향은 두 가지를 함께 적용하는 것이다.</p>
+<ul>
+<li>대체 저장을 <code>PreDeinitialize</code>로 옮기거나 없앤다. R1을 진행하면 이 책임은 <code>UCCLWorldSimulationSubsystem::PreDeinitialize</code>로 이동한다.</li>
+<li>캡처할 때 등록된 구간은 비어 있어도 항상 기록한다. 현재 형식의 스냅샷에서는 등록된 구간의 누락을 거부하고, 누락 허용은 이전 형식의 변환에만 둔다.</li>
+</ul>
+<p>검증은 자동 검사로 한다. 참여자 등록을 먼저 해제한 뒤 Agent의 대체 저장 경로를 실행하고, 결과 스냅샷에 인벤토리·플레이어 구간이 있는지 또는 저장이 거부되는지 확인한다. 수정 전 코드에서 이 검사가 실패하는지도 먼저 확인한다.</p>
+<h2 id="d2-열-노출-포인터의-역참조">D2. 열 노출 포인터의 역참조</h2>
+<p><code>UCCLWorldSimulationSubsystem::AdvancePending</code>은 <code>UCCLThermalExposureSubsystem</code> 포인터를 얻은 뒤 (<code>CCLWorldSimulationSubsystem.cpp:245</code>) 준비 람다 안에서만 null을 검사한다 (<code>:250</code>). 실패 경로의 <code>Cancel</code> (<code>:268</code>)과 성공 경로의 <code>Commit</code> (<code>:290</code>)은 검사 없이 역참조한다. 두 서브시스템의 생성 조건이 같고 <code>Initialize</code>에서 의존 초기화를 하므로 (<code>:35</code>) 현재는 null이 되지 않는다. 생성 조건이 달라지면 크래시가 난다. R1에서 열 노출을 참여자로 옮기면 이 코드는 사라진다.</p>
+</main></body></html>

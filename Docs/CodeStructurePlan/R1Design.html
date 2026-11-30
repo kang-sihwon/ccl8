@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R1 설계 초안</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="r1-설계-초안">R1 설계 초안</h1>
+<p>세계 소유권 구조 위험 R1의 설계 초안을 소유한다. 상위 문서는 <a href="../CodeStructurePlan.html">코드 구조 개선 계획</a>이다.</p>
+<h2 id="r1-설계-초안-1">R1 설계 초안</h2>
+<h3 id="목표와-제약">목표와 제약</h3>
+<p>세계 시계와 저장은 Agent 없이 시작해야 한다. Life는 인벤토리처럼 이름 있는 구간과 진행 단계를 가진 참여자가 되고, 열 노출은 진행 단계만 가진 참여자가 되어야 한다. 기존 트랜잭션 성질은 유지한다. 모든 참여자의 준비가 성공해야 코어 상태와 참여자 상태를 확정하고, 하나라도 실패하면 확정된 시각과 상태를 바꾸지 않는다.</p>
+<p>확정된 제약은 다음과 같다. 서버만 세계를 진행하고 저장한다. 참여자는 오름차순으로 실행한다 (<code>CCLWorldParticipant.h</code>의 <code>ICCLWorldParticipant</code> 설명). 열 노출은 단계 시작 시점의 표면 상태로 피해를 계산한다 (<code>CCLThermalExposure.cpp:145-160</code>). 세부 형식 버전과 이전 저장의 변환 정책은 미정이다.</p>
+<h3 id="책임과-수명">책임과 수명</h3>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>책임</th>
+<th>소유자와 수명</th>
+<th>권위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UCCLWorldSimulationSubsystem</code></td>
+<td>시계·표면·생태·천체 코어 상태, 세계 시작, 참여자 진행·저장 조율, 언로드 저장</td>
+<td>World. <code>OnWorldBeginPlay</code>에 시작하고 <code>PreDeinitialize</code>에 저장</td>
+<td>서버</td>
+</tr>
+<tr>
+<td><code>UCCLWorldSessionStore</code> (신규)</td>
+<td>도메인별 세계 바이트, 맵 이동 묶음, 실험 초기 스냅샷. 현재 <code>UCCLAgentSessionStore</code>의 역할을 옮긴다</td>
+<td>GameInstance</td>
+<td>서버</td>
+</tr>
+<tr>
+<td><code>FCCLLifeParticipant</code> (신규)</td>
+<td>Life 구간의 캡처·복원, 진행 후보 계산과 확정</td>
+<td><code>UCCLAgentWorldSubsystem</code>이 소유하고 등록</td>
+<td>서버</td>
+</tr>
+<tr>
+<td><code>UCCLAgentWorldSubsystem</code></td>
+<td><code>FCCLLifeSimulation</code> 소유, 인구 준비·퇴장 이벤트, 외부 사망 요청</td>
+<td>World</td>
+<td>서버</td>
+</tr>
+<tr>
+<td><code>UCCLThermalExposureSubsystem</code></td>
+<td>진행 참여자로서 피해 후보 계산과 확정</td>
+<td>World</td>
+<td>서버</td>
+</tr>
+<tr>
+<td><code>UCCLInventoryPersistenceSubsystem</code>, <code>UCCLPlayerPersistenceSubsystem</code></td>
+<td>기존 구간 참여 유지. 아이템 소유 확인은 공통 <code>FCCLWorldClaims</code>로 옮긴다</td>
+<td>World</td>
+<td>서버</td>
+</tr>
+</tbody>
+</table>
+<h3 id="클래스-다이어그램">클래스 다이어그램</h3>
+<p>저장 참여와 시간 진행은 두 인터페이스로 나눈다. <a href="../ProgressionFoundation/Verification.html#2026-10-11-설계-후속-수정">코드 설계 후속 수정</a>이 진행 함수를 <code>ICCLWorldAdvanceParticipant</code>로 분리하는 중이므로 이 초안도 그 분리를 전제로 한다. 2026-10-11 작업 트리의 진행 중 선언(<code>Source/CCL/Environment/CCLWorldAdvanceParticipant.h</code>)과 비교하면, 이 초안은 <code>PrepareWorldAdvance</code>의 표면 인자만 <code>FCCLWorldAdvanceView</code>로 바꾼다. 그 수정이 끝나면 실제 선언에 다시 맞춘다.</p>
+<pre><code class="language-mermaid">classDiagram
+    class ICCLWorldParticipant {
+        &lt;&lt;interface&gt;&gt;
+        +CaptureWorldSection()
+        +PrepareWorldRestore()
+        +CommitWorldRestore()
+        +CancelWorldRestore()
+    }
+    class ICCLWorldAdvanceParticipant {
+        &lt;&lt;interface&gt;&gt;
+        +PrepareWorldAdvance()
+        +CommitWorldAdvance()
+        +PublishWorldAdvance()
+        +CancelWorldAdvance()
+    }
+    class UCCLWorldSimulationSubsystem {
+        +StartWorld()
+        +AdvancePending()
+        +Save()
+        +PreDeinitialize()
+    }
+    class UCCLWorldSessionStore {
+        +SnapshotFor()
+    }
+    class UCCLAgentWorldSubsystem
+    class FCCLLifeParticipant
+    class UCCLThermalExposureSubsystem
+    class UCCLInventoryPersistenceSubsystem
+    class UCCLPlayerPersistenceSubsystem
+    UCCLWorldSimulationSubsystem o-- ICCLWorldParticipant : 저장 참여
+    UCCLWorldSimulationSubsystem o-- ICCLWorldAdvanceParticipant : 시간 진행
+    UCCLWorldSimulationSubsystem ..&gt; UCCLWorldSessionStore : 시작·언로드 저장
+    UCCLAgentWorldSubsystem *-- FCCLLifeParticipant : 소유
+    FCCLLifeParticipant ..|&gt; ICCLWorldParticipant
+    FCCLLifeParticipant ..|&gt; ICCLWorldAdvanceParticipant
+    UCCLThermalExposureSubsystem ..|&gt; ICCLWorldAdvanceParticipant
+    UCCLInventoryPersistenceSubsystem ..|&gt; ICCLWorldParticipant
+    UCCLInventoryPersistenceSubsystem ..|&gt; ICCLWorldAdvanceParticipant
+    UCCLPlayerPersistenceSubsystem ..|&gt; ICCLWorldParticipant
+</code></pre>
+<p><code>o--</code>는 등록 관계, <code>*--</code>는 소유, <code>..&gt;</code>는 사용, <code>..|&gt;</code>는 구현이다. Life는 저장과 진행을 모두 구현한다. 열 노출은 저장할 상태가 없으므로 진행만 구현한다. 인벤토리는 보관된 음식의 시간 변화 때문에 진행도 구현한다. Environment는 Agents를 include하지 않고, Agents가 Environment의 계약을 구현한다.</p>
+<h3 id="인터페이스-초안">인터페이스 초안</h3>
+<pre><code class="language-cpp">// Ownership claims shared by participants during one capture, restore or advance.
+// Replaces ClaimedItems, KeptItems and ClaimedContainers with named spaces.
+struct CCL_API FCCLWorldClaims
+{
+	bool Claim(FName Space, FGuid Id);
+	bool IsClaimed(FName Space, FGuid Id) const;
+
+	TMap&lt;FName, TSet&lt;FGuid&gt;&gt; Claimed;
+};
+
+// Read-only facts every advancing participant sees for one step.
+struct CCL_API FCCLWorldAdvanceView
+{
+	// Committed state at the start of the step.
+	const FCCLSurfaceSimulation* Previous = nullptr;
+
+	// Candidate state at the end of the step.
+	const FCCLSurfaceSimulation* Candidate = nullptr;
+
+	FCCLWorldClaims* Claims = nullptr;
+};
+
+// Time advance contract split from ICCLWorldParticipant by the in-progress design fixes.
+// This draft only replaces the surface argument with FCCLWorldAdvanceView.
+class CCL_API ICCLWorldAdvanceParticipant
+{
+public:
+	// GetWorldAdvanceOrder and NeedsWorldAdvance stay as declared by the design fixes.
+
+	// A failed prepare leaves no staged state. Every successful prepare is followed by Commit or Cancel.
+	virtual bool PrepareWorldAdvance(const FCCLWorldStep&amp; Step, const FCCLWorldAdvanceView&amp; View, FString&amp; Error) = 0;
+	virtual void CommitWorldAdvance() = 0;
+	virtual void PublishWorldAdvance() = 0;
+	virtual void CancelWorldAdvance() = 0;
+};
+
+UCLASS()
+class CCL_API UCCLWorldSimulationSubsystem : public UTickableWorldSubsystem
+{
+	GENERATED_BODY()
+
+	// 부모 인터페이스 함수
+public:
+	virtual void OnWorldBeginPlay(UWorld&amp; InWorld) override;
+
+	// Saves the unload checkpoint while every participant is still registered.
+	virtual void PreDeinitialize() override;
+
+	// 내 클래스 함수
+public:
+	bool StartWorld(ECCLWorldDomain Domain, const TArray&lt;uint8&gt;&amp; Saved, FString&amp; Error);
+	bool AdvancePending(double MaxGameSeconds, double MaxWorldSeconds, FString&amp; Error);
+	bool Save(TArray&lt;uint8&gt;&amp; Bytes, FString&amp; Error);
+	bool Restore(const TArray&lt;uint8&gt;&amp; Bytes, FString&amp; Error);
+};
+</code></pre>
+<p><code>FCCLLifeSimulation</code>은 지금 <code>TryAdvanceTo</code> 안에서 후보 계산과 교체를 함께 한다. 참여자로 옮기려면 후보 계산(현재 비공개 <code>AdvanceCandidate</code>)과 교체를 공개 단계로 나눠야 한다.</p>
+<h3 id="핵심-경로-예시">핵심 경로 예시</h3>
+<p>진행 한 단계의 확정 순서다. 시각 경계 제한, CSV 측정과 오류 보고의 세부는 생략했다.</p>
+<pre><code class="language-cpp">bool UCCLWorldSimulationSubsystem::AdvancePending(double MaxGameSeconds, double MaxWorldSeconds, FString&amp; Error)
+{
+	if (!CheckAuthority(Error))
+	{
+		return false;
+	}
+
+	// Registered advance participants are sorted by GetWorldAdvanceOrder.
+	TArray&lt;ICCLWorldAdvanceParticipant*&gt; Advancing;
+	for (auto* Participant : AdvanceParticipants)
+	{
+		if (Participant-&gt;NeedsWorldAdvance())
+		{
+			Advancing.Add(Participant);
+		}
+	}
+
+	FCCLWorldClock CandidateClock = Clock;
+	FCCLWorldStep Step;
+	if (!CandidateClock.Prepare(FMath::Min(MaxGameSeconds, .25), MaxWorldSeconds, Step, Error) ||
+		!CandidateClock.Commit(Step.Ticket, Error))
+	{
+		return false;
+	}
+
+	// Ecology claims its individuals so the Life participant can reject an Agent with the same id.
+	FCCLWorldClaims Claims;
+	FCCLSurfaceSimulation CandidateSurface = SurfaceSimulation;
+	FCCLEcologySimulation CandidateEcology = EcologySimulation;
+	if (!AdvanceCore(Step, CandidateSurface, CandidateEcology, Claims, Error))
+	{
+		return false;
+	}
+
+	const FCCLWorldAdvanceView View{&amp;SurfaceSimulation, &amp;CandidateSurface, &amp;Claims};
+	int32 Prepared = 0;
+	for (; Prepared &lt; Advancing.Num(); ++Prepared)
+	{
+		if (!Advancing[Prepared]-&gt;PrepareWorldAdvance(Step, View, Error))
+		{
+			break;
+		}
+	}
+
+	if (Prepared &lt; Advancing.Num())
+	{
+		for (int32 Index = 0; Index &lt; Prepared; ++Index)
+		{
+			Advancing[Index]-&gt;CancelWorldAdvance();
+		}
+
+		ReportFailure(Error);
+		return false;
+	}
+
+	Clock = MoveTemp(CandidateClock);
+	SurfaceSimulation = MoveTemp(CandidateSurface);
+	EcologySimulation = MoveTemp(CandidateEcology);
+	for (auto* Participant : Advancing)
+	{
+		Participant-&gt;CommitWorldAdvance();
+	}
+
+	// Every participant commits before any of them notifies listeners.
+	for (auto* Participant : Advancing)
+	{
+		Participant-&gt;PublishWorldAdvance();
+	}
+
+	Publish();
+	return true;
+}
+</code></pre>
+<p><code>AdvanceCore</code>는 현재 <code>CCLWorldAdvance::Advance</code>에서 Life를 뺀 표면·생태 계산을 맡는 비공개 함수다. 새 모듈 의존은 없다.</p>
+<h3 id="트레이드오프와-대안">트레이드오프와 대안</h3>
+<p>이 구조에서는 계층이 FrameworkPlan과 일치하고, Agent 호스트가 없는 게임에서도 시계가 돈다. 코어 함수의 시그니처는 새 참여자가 생겨도 바뀌지 않는다. 언로드 저장이 <code>PreDeinitialize</code>로 옮겨 D1의 원인도 함께 사라진다.</p>
+<p>비용은 다음과 같다.</p>
+<ul>
+<li>Life가 코어에서 구간으로 옮겨 세계 스냅샷 형식 버전이 올라간다. 이전 저장을 읽으려면 변환 경로가 필요하다.</li>
+<li>생태와 Agent 생물학의 개체 중복 검사 (<code>CCLWorldAdvance.cpp:26-37</code>)를 <code>FCCLWorldClaims</code>로 옮겨야 하고, 참여자 순서가 이 검사의 전제가 된다.</li>
+<li>열 노출은 피해 후보를 만들 때 Agent의 생존과 실행권을 확인한다 (<code>CCLThermalExposure.cpp:188-204</code>). 참여자로 옮겨도 이 Agent 의존은 남으므로, 열 노출을 환경과 Agent를 잇는 조합 계층에 둘지는 착수 때 정한다.</li>
+<li>보관함 소유 확인은 지금 <code>UObject*</code> 기준이다. <code>FGuid</code> 기준으로 바꾸려면 모든 보관함에 고정 ID가 있어야 하며, 이 조건은 미확인이다.</li>
+<li><code>CCLWorldAdvance</code>·<code>CCLWorldSnapshot</code> 계열 자동 검사를 다시 써야 한다.</li>
+</ul>
+<p>대안은 시작·저장·이동의 소유만 세계 시뮬레이션으로 옮기고 Life는 코어에 두는 절반 수정이다. 비용은 작고 D1도 해결되지만, <code>KSIWorldTime</code>은 계속 Agent에 의존한다.</p>
+<h3 id="검증-방법">검증 방법</h3>
+<p>실행 전 예상 결과는 기존 자동 검사가 동작 변경 없이 통과하는 것이다. 구현을 맡은 AI는 다음을 추가로 확인한다.</p>
+<ol>
+<li><code>CCL.Environment.*</code>, <code>CCL.Agents.*</code> 자동 검사와 패키지 smoke 검사(<code>-CCLWorldSmoke</code> 등)를 다시 실행한다.</li>
+<li>Agent 호스트가 없는 맵에서 세계 시계가 진행되는지 확인한다.</li>
+<li>참여자 생성 순서를 바꿔도 언로드 저장의 구간 목록이 같은지 확인한다.</li>
+<li>변경 전 형식의 저장이 변환되어 같은 상태로 복원되는지 확인한다.</li>
+<li>진행 중 한 참여자의 준비를 실패시켜 시계·표면·Life가 모두 이전 상태로 남는지 확인한다.</li>
+</ol>
+</main></body></html>

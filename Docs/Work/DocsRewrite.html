@@ -4,7 +4,7 @@
 <style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
 </head><body><main>
 <h1>Docs 전면 정리와 HTML 전환</h1>
-<p>상위 문서는 <a href="README.md">진행 중인 작업</a>이고 근거는 <a href="../decisions/0079-docs-rewrite-and-cleanup.html">결정 79</a>다.</p>
+<p>상위 문서는 <a href="README.html">진행 중인 작업</a>이고 근거는 <a href="../decisions/0079-docs-rewrite-and-cleanup.html">결정 79</a>다.</p>
 <p>이 작업은 <code>Docs/</code> 전체를 HTML로 옮기고, 새 판이 대체한 이전판과 중복 문서를 지운다. 지운 파일은 <code>Docs/RemovedFiles.html</code>에 기준 커밋의 고정 링크와 함께 적는다.</p>
 
 <h2 id="기준">기준</h2>
@@ -29,7 +29,7 @@
 <tr><td>1</td><td>옛 판 이름의 부품 폴더 6개를 쓰는 뷰어로 옮긴다</td><td>완료. 두 뷰어를 로컬 서버에서 다시 열어 확인했다</td></tr>
 <tr><td>4</td><td>변환기 <code>md2html.cjs</code>를 만들고 샘플 5개로 시험한다</td><td>완료. 샘플 5개에서 내용·앵커 손실 0건</td></tr>
 <tr><td>5</td><td>영역별로 내용을 정리한다. md 상태로 하고 영역마다 커밋한다</td><td>완료. 대응표에 영역별 처리를 적었다</td></tr>
-<tr><td>6</td><td>남은 md를 HTML로 일괄 변환하고 Docs 안팎의 링크를 다시 쓴다. 한 커밋으로 한다</td><td>미착수</td></tr>
+<tr><td>6</td><td>남은 md를 HTML로 일괄 변환하고 Docs 안팎의 링크를 다시 쓴다. 한 커밋으로 한다</td><td>완료. 2026-11-30 문서 599개를 변환했다. 모든 문서에서 <code>preserve.cjs</code> 누락과 앵커 손실이 0건이다. Docs 안팎의 경로 2,654곳을 다시 썼고 결정 색인은 <a href="../Decisions.html">Decisions.html</a>로 바뀌었다. 생성 기록 JSON과 이력 문서 본문의 옛 파일 이름 언급은 그때의 기록이라 고치지 않았다</td></tr>
 <tr><td>7</td><td>검사, 뷰어 확인, push, 작업 지도 마감</td><td>미착수</td></tr>
 </table>
 
@@ -42,22 +42,22 @@
 </ul>
 <table>
 <tr><th>옛 경로</th><th>처리</th><th>새 위치 또는 이유</th></tr>
-<tr><td><code>Work/VelesBlockout.md</code> 101~181행</td><td>삭제</td><td>2026-11-24 리셋으로 지운 맵의 기록. 문서 안 <a href="VelesBlockout.md#리셋-전-기록">리셋 전 기록</a>의 고정 링크로 대신한다</td></tr>
+<tr><td><code>Work/VelesBlockout.md</code> 101~181행</td><td>삭제</td><td>2026-11-24 리셋으로 지운 맵의 기록. 문서 안 <a href="VelesBlockout.html#리셋-전-기록">리셋 전 기록</a>의 고정 링크로 대신한다</td></tr>
 <tr><td>A 묶음 195개 파일</td><td>삭제</td><td><a href="../RemovedFiles.html">지운 파일 색인</a></td></tr>
 <tr><td>지도 B 묶음 330개 파일</td><td>삭제</td><td><a href="../RemovedFiles.html#b1-지도-제작-이전판">지운 파일 색인 B1·B2</a></td></tr>
 <tr><td><code>Atlas/VelesDetailArt-v2</code>~<code>v4/assets</code> 22개</td><td>이동</td><td>v5 뷰어가 쓰는 부품이라 <code>VelesDetailArt-v5/assets/legacy-v2</code>~<code>legacy-v4</code>로 옮겼다</td></tr>
 <tr><td><code>Atlas/Ignis-v1</code> 지형 PNG 35개, <code>IgnisSectors-v1</code> 51개, <code>IgnisM01Details-v1</code> 12개</td><td>이동</td><td>정착지 뷰어가 쓰는 부품이라 <code>IgnisSettlementDetails-v1/sources/</code>의 <code>ignis-v1-terrain</code>, <code>sectors</code>, <code>m01</code>로 옮겼다. 생성 기록(<code>records/*.json</code>, <code>reference-cleanup.json</code>, <code>path-portability.json</code>)의 옛 경로는 그때의 기록이라 고치지 않았다</td></tr>
 <tr><td>서사 초안·리뷰 8개</td><td>삭제</td><td><a href="../RemovedFiles.html#n1-대체된-서사-초안과-리뷰">지운 파일 색인 N1</a>. <code>2026-11-08-monster-roster/species.md</code>와 그 리뷰는 새 명부가 고유 자료를 소유한다고 적고 있어 남겼다</td></tr>
-<tr><td><code>VelesVillageOptions-2026-11-25</code>의 10안과 비교 페이지</td><td>삭제</td><td><a href="../RemovedFiles.html#c1-벨레스-마을-콘셉트-10안">지운 파일 색인 C1</a>. 채택한 파노라마·조감도는 남기고 <code>ArtDirection.md</code> 미정 절을 고쳤다</td></tr>
+<tr><td><code>VelesVillageOptions-2026-11-25</code>의 10안과 비교 페이지</td><td>삭제</td><td><a href="../RemovedFiles.html#c1-벨레스-마을-콘셉트-10안">지운 파일 색인 C1</a>. 채택한 파노라마·조감도는 남기고 <code>ArtDirection.html</code> 미정 절을 고쳤다</td></tr>
 <tr><td>Megascans 보류·제외 자산 이미지 1,362개</td><td>삭제</td><td><a href="../RemovedFiles.html#c2-megascans-보류와-제외-자산-이미지">지운 파일 색인 C2</a>. 검토 페이지의 썸네일 1,339개는 고정 링크로 바꿨다</td></tr>
 <tr><td><code>Work/VelesBlockout.md</code> 1~22행(범위·완료 조건·도로 통합 기준)</td><td>삭제</td><td>2026-11-24 리셋으로 지운 <code>/Game/Maps/VelesBlockout</code>의 기준이다. 문서 머리를 현재 레벨 안내로 바꾸고 리셋 전 기록의 고정 링크로 대신한다</td></tr>
-<tr><td><code>Work/MegascansReview.md</code></td><td>합침</td><td>끝난 조사의 지도다. 선별 기준, B안 묶음 구성, 검증 범위, 적용 경계를 <a href="../ArtDirection/QuixelMegascansReview.md#검증-범위와-이미지-보관">소유 문서</a>로 옮겼다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
-<tr><td><code>EtherWorldMap/WorldSectorPlan.md</code>, <code>EtherWorldMap/IgnisConnectedAtlas.md</code></td><td>합침</td><td><a href="../ArtDirection/EtherWorldMap/IgnisSettlementDetails.md">정착지 상세 도안</a>의 세계 격자·대륙 배경 L0·관리도시 M01·이전 지도집 v1 절로 옮겼다. 옛 뷰어와 미리보기·검사 기록으로 가는 고정 링크와 지도집 v1의 화면 크기 수치는 옮기지 않았다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
+<tr><td><code>Work/MegascansReview.md</code></td><td>합침</td><td>끝난 조사의 지도다. 선별 기준, B안 묶음 구성, 검증 범위, 적용 경계를 <a href="../ArtDirection/QuixelMegascansReview.html#검증-범위와-이미지-보관">소유 문서</a>로 옮겼다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
+<tr><td><code>EtherWorldMap/WorldSectorPlan.md</code>, <code>EtherWorldMap/IgnisConnectedAtlas.md</code></td><td>합침</td><td><a href="../ArtDirection/EtherWorldMap/IgnisSettlementDetails.html">정착지 상세 도안</a>의 세계 격자·대륙 배경 L0·관리도시 M01·이전 지도집 v1 절로 옮겼다. 옛 뷰어와 미리보기·검사 기록으로 가는 고정 링크와 지도집 v1의 화면 크기 수치는 옮기지 않았다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
 <tr><td><code>EtherWorldMap/MapPresentation.md</code>의 이전 v1 절</td><td>줄임</td><td>지금도 쓰는 사실(아핀 변환, 해안 꼭짓점 32,129개·오차 0)과 다음 지도 절차만 남기고 기준 커밋의 고정 링크로 대신한다</td></tr>
 <tr><td><code>EtherWorldMap/IgnisSharedTerrain.md</code>의 v2~v4 절</td><td>줄임</td><td>판마다 한 문장과 고정 링크로 줄였다. 현행 v5와 좌표 원본 v1 절은 유지한다</td></tr>
-<tr><td><code>ArtDirection/VelesResidents-2026-11-26</code></td><td>새 문서</td><td>루트 <code>index.html</code>을 만들어 세브린·15명·표정집·16인 시트를 잇고 <code>ArtDirection.md</code>에 등록했다</td></tr>
-<tr><td>MedievalDwellings·VelesVillageReferences의 <code>README.md</code>와 <code>index.html</code></td><td>유지</td><td>README 문장 가운데 갤러리에 같은 문장이 있는 비율이 6~7%다. README는 해설, index는 사진 비교라 역할이 다르다</td></tr>
-<tr><td>실험장·<code>Campaign</code> 맵을 말하는 상위 문서 10개</td><td>줄임</td><td>2026-11-30 사용자는 실험장을 필요할 때 다시 만들기로 했다. <a href="../EnvironmentPlan.md#맵-리셋-이후">맵 리셋 이후</a>가 지운 맵 21개와 코드가 남아 있다는 사실을 소유하고, 다른 상위 문서 9개는 한 줄로 가리킨다. 하위 문서의 맵 기반 검증 기록은 그때의 증거라 고치지 않는다</td></tr>
+<tr><td><code>ArtDirection/VelesResidents-2026-11-26</code></td><td>새 문서</td><td>루트 <code>index.html</code>을 만들어 세브린·15명·표정집·16인 시트를 잇고 <code>ArtDirection.html</code>에 등록했다</td></tr>
+<tr><td>MedievalDwellings·VelesVillageReferences의 <code>README.html</code>과 <code>index.html</code></td><td>유지</td><td>README 문장 가운데 갤러리에 같은 문장이 있는 비율이 6~7%다. README는 해설, index는 사진 비교라 역할이 다르다</td></tr>
+<tr><td>실험장·<code>Campaign</code> 맵을 말하는 상위 문서 10개</td><td>줄임</td><td>2026-11-30 사용자는 실험장을 필요할 때 다시 만들기로 했다. <a href="../EnvironmentPlan.html#맵-리셋-이후">맵 리셋 이후</a>가 지운 맵 21개와 코드가 남아 있다는 사실을 소유하고, 다른 상위 문서 9개는 한 줄로 가리킨다. 하위 문서의 맵 기반 검증 기록은 그때의 증거라 고치지 않는다</td></tr>
 <tr><td><code>Ecology/Behavior.md</code>, <code>Ecology/Food.md</code>, <code>SessionFoundation/PlayerRestore.md</code>, <code>EnvironmentPlan/Stages0to3.md</code>, <code>ConceptImageToolTest/Prompts.md</code></td><td>합침</td><td>표만 있던 안내 문서다. 표 행을 상위 문서 표로 옮기고 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m2-표만-있던-안내-문서">M2</a>)</td></tr>
 <tr><td>VelesNature·MedievalSettlementMapReferences의 README와 갤러리</td><td>유지</td><td>2026-11-30 사용자가 둘 다 남기기로 했다</td></tr>
 <tr><td><code>Learning/</code> 38개</td><td>유지</td><td>각 장은 Git의 특정 코드로 시스템을 읽는 학습 문서다. <code>Learning/README.md</code>에 맵 리셋 안내를 더했다</td></tr>
@@ -73,6 +73,7 @@
 
 <h2 id="아직-모르는-것">아직 모르는 것</h2>
 <ul>
-<li>markdown-it으로 변환한 표와 목록이 GitHub와 로컬 브라우저에서 읽기 편한지. 샘플로 확인한다.</li>
+<li>GitHub에서 HTML 원본이 보이는 열람 방식으로 충분한지. GitHub Pages 배포는 정하지 않았다.</li>
+<li><code>ccl8-verify</code>의 <a href="../../.agents/skills/ccl8-verify/features/README.md">기능 색인</a>이 2026-11-24에 지운 맵(Campaign, CombatPlayground, EnvironmentPlayground·Scenario, MultiplayerPlayground)을 쓰는 스모크를 가리킨다. 실험장을 다시 만들 때까지 해당 스모크는 실행할 수 없다. 스킬 수정은 따로 확인받는다.</li>
 </ul>
 </main></body></html>

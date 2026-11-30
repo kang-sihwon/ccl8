@@ -26,7 +26,7 @@ function resolveRuntime(root = projectRoot, env = process.env) {
     fs.existsSync(path.join(candidate, 'package.json')) &&
     fs.existsSync(path.join(candidate, 'dist', 'engine.js')));
   if (!graftPackageRoot) {
-    throw new Error('Graft runtime missing. Follow Docs/AgentContextTools.md to install it locally.');
+    throw new Error('Graft runtime missing. Follow Docs/AgentContextTools.html to install it locally.');
   }
   return {
     projectRoot: root,

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진행 중인 작업</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="진행-중인-작업">진행 중인 작업</h1>
+<p>새 세션은 이 목록에서 이어갈 작업을 고른다. 작업별 지도는 결과·다음 행동을 소유하며, 완료 결과는 소유 사양서에 둔다. 근거는 <a href="../decisions/0028-agent-workflow-restructure.html">결정 28</a>이다.</p>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th>지도</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아이템 축 재설계</td>
+<td><a href="ItemRedesign.html">검토와 다음 결정</a></td>
+<td>결정 68-72 기록. 구현 단계 1(편집 객체)과 단계 2(Fragment 계층·정의 재생성) 완료, 빌드·자동화 171/172·스모크 PASS. 다음은 단계 3(장비 컴포넌트·출처 등록부·무브셋·손 입력)이다.</td>
+</tr>
+<tr>
+<td>벨레스 건축 키트</td>
+<td><a href="VelesBuildingKits.html">조사 결과와 다음 시험</a></td>
+<td>16개 상세·이미지 비교 후 결정 67로 9개 제외, 검토 대상 7개 유지. K01 우선 시험·K02 대안 제안. 임포트와 최종 채택은 미실행이다.</td>
+</tr>
+<tr>
+<td>벨레스 레벨</td>
+<td><a href="VelesBlockout.html">제작·검증</a></td>
+<td><a href="VelesBlockout.html#벨레스에서-수원-공동까지">벨레스에서 수원 공동까지</a>의 통합 검토본은 <code>WP_VelesDeparture</code>다. <a href="VelesBlockout.html#숲문과-황금안개숲-첫-갈림길">숲문과 첫 갈림길</a>과 <a href="VelesBlockout/DepartureRegions/index.html">출항 전 독립 맵 시안 16장</a>도 따로 열 수 있다.</td>
+</tr>
+<tr>
+<td>Docs 전면 정리와 HTML 전환</td>
+<td><a href="DocsRewrite.html">단계와 대응표</a></td>
+<td>결정 79 확정, 기준 커밋 <code>26b20a58</code>(태그 <code>docs-tree-v1</code>). 파일 정리, 영역별 내용 정리, HTML 일괄 변환(문서 599개)까지 완료했다. 남은 것은 마무리 검증과 push다.</td>
+</tr>
+<tr>
+<td>시나리오·세계관</td>
+<td><a href="../Narrative/CurrentWork.html">현재 상태</a></td>
+<td>NG01-NG08의 채택 범위는 완료했다. HO01-HO06·공통 경계는 결정 64·정본 반영과 NG04 검토 PASS·잔여 지적 0으로 CLOSED다. <a href="../Narrative/WorkGroups/next-workgroups.html">후속 작업군</a>의 우선순위·완료 기준을 정리하고 독립 검토 PASS로 마쳤다. NG09 상호작용·작업 기록 상세는 작성·검토 PASS·잔여 지적 0이며 IR01-IR06·공통 경계는 결정 65·정본 반영과 NG04 검토 PASS·잔여 지적 0으로 CLOSED다. NG10-NG12는 미착수다. 서사 통합 GX·WC는 미실행이다.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="다음-작업-후보">다음 작업 후보</h2>
+<p>아직 지도가 없는 작업이다. 시작할 때 지도를 만들고 위 표로 옮긴다. 범위와 근거는 소유 문서에 있다.</p>
+<table>
+<thead>
+<tr>
+<th>작업</th>
+<th>소유 문서</th>
+<th>시작 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사용자의 실제 플레이로 조작감·콘텐츠 분량·아트·밸런스 검토</td>
+<td><a href="../StudyRoadmap.html">StudyRoadmap</a></td>
+<td>사용자가 플레이할 시점을 정한다</td>
+</tr>
+<tr>
+<td>전투의 남은 검사(정확한 방어 구간 경계, 동시 피격 등)</td>
+<td><a href="../CombatFoundation/Verification.html#미검증">CombatFoundation</a></td>
+<td>없음</td>
+</tr>
+<tr>
+<td>패키지의 미확인 환경(다른 PC·Shipping·외부 인터넷·NAT)</td>
+<td><a href="../Packaging/Records.html#세계-모듈-분리-후-패키지">Packaging</a></td>
+<td>검증할 기기와 네트워크가 있어야 한다</td>
+</tr>
+<tr>
+<td>자연 환경 단계 8 마무리와 단계 9</td>
+<td><a href="../EnvironmentPlan.html#단계별-현황">EnvironmentPlan</a></td>
+<td>없음</td>
+</tr>
+<tr>
+<td>전체 소스 설계 검토의 결함 D1·D2와 위험 R1~R6 수정</td>
+<td><a href="../CodeStructurePlan.html">CodeStructurePlan</a></td>
+<td>없음. 2026-10-11 검토 뒤 미착수다</td>
+</tr>
+<tr>
+<td>GitHub Issues와 CI 도입</td>
+<td><a href="../decisions/0028-agent-workflow-restructure.html">결정 28</a></td>
+<td>보류. 여러 세션이 동시에 일을 가져갈 때 다시 검토한다</td>
+</tr>
+<tr>
+<td>전역 설정과 프로젝트 설정의 graft 훅 중복 제거</td>
+<td><a href="../AgentContextTools.html">AgentContextTools</a></td>
+<td>보류. 세션 시작 문구가 두 번 들어오지만 2026-10-31에 고치지 않기로 했다</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

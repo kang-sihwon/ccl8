@@ -5,7 +5,7 @@ description: 세계·지역·도시·던전·전투 지도를 새로 만들거�
 
 # 지도 제작
 
-관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
 
 지도의 용도에 맞는 배치와 시각 결과를 만든다. 생성, 검토, 부분 수정 중 사용자가 요청한 작업을 수행하고, 그림에서 확인한 관계와 좌표·치수로 검증한 값을 구분한다.
 
@@ -13,13 +13,13 @@ description: 세계·지역·도시·던전·전투 지도를 새로 만들거�
 
 1. 지도 종류, 보여 줄 범위, 사용 목적을 대화와 기존 자료에서 찾는다. 목적을 전혀 알 수 없으면 필요한 질문 하나를 하고, 주변 세부는 가정으로 표시해 진행한다.
 2. 기존 지도·설정·좌표·지명 목록을 읽고 현재 기준과 보류 시안을 구분한다. 고정할 요소, 이번에 바꿀 요소, 새로 제안할 요소를 정리한다. 생성물은 후보 자료로 다룬다.
-3. 출력 형태를 요청에서 정한다. 그림 요청에는 실제 이미지, 정밀 배치면 좌표 기반 도면, 검토면 지적과 수정안, 프롬프트 요청이면 실행 가능한 입력문을 낸다. CCL에서는 그림 요청도 좌표 도안 기반 도면·뷰어로 내고, 래스터 이미지는 사용자가 이미지 생성을 지정할 때 만든다([결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.md)).
+3. 출력 형태를 요청에서 정한다. 그림 요청에는 실제 이미지, 정밀 배치면 좌표 기반 도면, 검토면 지적과 수정안, 프롬프트 요청이면 실행 가능한 입력문을 낸다. CCL에서는 그림 요청도 좌표 도안 기반 도면·뷰어로 내고, 래스터 이미지는 사용자가 이미지 생성을 지정할 때 만든다([결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.html)).
 
-CCL에서는 [서사 작업 현황](../../../Docs/Narrative/CurrentWork.md)에서 설정을, [지도 아트 지도](../../../Docs/ArtDirection/EtherWorldMap.md)에서 현재 이미지와 기준 자료를 찾는다. 화풍·공통 UI·지명 표기는 [결정 46](../../../Docs/decisions/0046-unified-map-v2-adoption.md)의 v2 기준과 [지도 제작 기준](../../../Docs/ArtDirection/EtherWorldMap/MapPresentation.md)을 따른다. 지역 지도의 수직 시점과 수관·지붕 표현은 [결정 35](../../../Docs/decisions/0035-nadir-map-presentation.md)를 따른다.
+CCL에서는 [서사 작업 현황](../../../Docs/Narrative/CurrentWork.html)에서 설정을, [지도 아트 지도](../../../Docs/ArtDirection/EtherWorldMap.html)에서 현재 이미지와 기준 자료를 찾는다. 화풍·공통 UI·지명 표기는 [결정 46](../../../Docs/decisions/0046-unified-map-v2-adoption.html)의 v2 기준과 [지도 제작 기준](../../../Docs/ArtDirection/EtherWorldMap/MapPresentation.html)을 따른다. 지역 지도의 수직 시점과 수관·지붕 표현은 [결정 35](../../../Docs/decisions/0035-nadir-map-presentation.html)를 따른다.
 
-[결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.md)로 지도 이미지의 추가 생성·보정을 중단했고, 기존 좌표 도안이 배치 기준이다. 현재는 `Docs/ArtDirection/EtherWorldMap/Atlas/` 아래 HTML 뷰어와 `Tools/WorldBuilding/`의 생성·검사 스크립트로 작업한다. 보존할 도안·좌표는 [결정 56](../../../Docs/decisions/0056-map-reference-cleanup.md)을 따른다.
+[결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.html)로 지도 이미지의 추가 생성·보정을 중단했고, 기존 좌표 도안이 배치 기준이다. 현재는 `Docs/ArtDirection/EtherWorldMap/Atlas/` 아래 HTML 뷰어와 `Tools/WorldBuilding/`의 생성·검사 스크립트로 작업한다. 보존할 도안·좌표는 [결정 56](../../../Docs/decisions/0056-map-reference-cleanup.html)을 따른다.
 
-새 설정·승인·기록은 [ccl8-narrative](../ccl8-narrative/SKILL.md), 결과 위치는 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인)을 따른다. 작업마다 요청 범위에 필요한 자료만 읽는다.
+새 설정·승인·기록은 [ccl8-narrative](../ccl8-narrative/SKILL.md), 결과 위치는 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인)을 따른다. 작업마다 요청 범위에 필요한 자료만 읽는다.
 
 ## 제작과 수정
 

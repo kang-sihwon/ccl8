@@ -17,10 +17,10 @@ disable-model-invocation: true
 | `ccl8-teach` | 시스템이나 개념을 단계적으로 배우고 싶을 때 |
 | `ccl8-benchmark` | 성능 수치를 보고하거나 비교하기 전에 |
 | `ccl8-blast-radius` | 위험한 변경을 머지하기 전에 안전하다는 근거를 실행으로 확인할 때 |
-| `roadmap-review` | `Docs/StudyRoadmap.md` 같은 로드맵 초안을 검토할 때 |
+| `roadmap-review` | `Docs/StudyRoadmap.html` 같은 로드맵 초안을 검토할 때 |
 | `graphify` | 문서 그래프를 직접 만들거나 질의할 때 |
 | `/trace` (Claude Code 명령) | UE 5.8 심볼·CVar를 엔진 소스에서 추적해 볼트에 적을 때 |
 
 에이전트가 후보로 찾는 기존 스킬은 `graft`, `ccl8-design`, `ccl8-verify`, `ccl8-debug`, `ccl8-review`, `ccl8-docs`, `ccl8-writing`, `ccl8-narrative`, `worldbuilding-studio`, `map-maker`, `grilling`, `writing-for-agents`다. 이 스킬들도 이름으로 직접 부를 수 있다.
 
-게임 제작·조사 스킬 15개의 전체 목록·역할·요청 예는 [스킬 선택과 사용 안내](../../../Docs/AgentContextTools/SkillUsage.md)에 있다. 작업 요청에는 그 안내에 따라 사용할 스킬과 관련 후보를 보여 주고 선택을 확인한다. 기존 승인 범위의 후속 작업은 반복 확인하지 않는다.
+게임 제작·조사 스킬 15개의 전체 목록·역할·요청 예는 [스킬 선택과 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html)에 있다. 작업 요청에는 그 안내에 따라 사용할 스킬과 관련 후보를 보여 주고 선택을 확인한다. 기존 승인 범위의 후속 작업은 반복 확인하지 않는다.

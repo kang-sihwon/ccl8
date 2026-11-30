@@ -70,3 +70,14 @@ test('the removed-files index gains one section per group', t => {
   assert.match(page, /Docs\/a%20b\.png">Docs\/a b\.png<\/a>/);
   assert.throws(() => appendIndex(root, [], [{ key: 'G2' }]), /no files for group G2/);
 });
+
+test('relink also fixes repository-rooted Docs paths and HTML code text', t => {
+  const root = repository(t, {
+    'AGENTS.md': '규칙은 `Docs/Coding.md`와 [지도](Docs/README.md#절)에 있다.\n',
+    'Docs/Page.html': '<p><code>Docs/Coding.md</code>와 <a href="Coding.md">코딩</a></p>',
+  });
+  const moves = new Map([['Docs/Coding.md', 'Docs/Coding.html'], ['Docs/README.md', 'Docs/README.html']]);
+  relink(root, moves, true);
+  assert.equal(read(root, 'AGENTS.md'), '규칙은 `Docs/Coding.html`와 [지도](Docs/README.html#절)에 있다.\n');
+  assert.equal(read(root, 'Docs/Page.html'), '<p><code>Docs/Coding.html</code>와 <a href="Coding.html">코딩</a></p>');
+});

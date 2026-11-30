@@ -14,7 +14,7 @@ const MAP_FILES = ['Docs/README.html', 'Docs/README.md'];
 const SCANNED = /^(Docs\/|AGENTS\.md$|README\.md$|GLOSSARY\.md$|\.agents\/skills\/)/;
 // Third-party reference guides keep their upstream links; skills.cjs checks the paths skills rely on.
 const NOT_SCANNED = /^\.agents\/skills\/[^/]+\/references\//;
-// Records that Docs/Narrative/Workflow.md names by folder and file pattern instead of one link each.
+// Records that Docs/Narrative/Workflow.html names by folder and file pattern instead of one link each.
 const UNLISTED = /^Docs\/Narrative\/(Research|Drafts|Reviews)\//;
 // Links that are known to be broken, listed until their documents are rewritten (결정 28).
 const KNOWN_BROKEN = new Set([

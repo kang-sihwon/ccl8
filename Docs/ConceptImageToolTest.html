@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컨셉 이미지 도구 비교 테스트</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="컨셉-이미지-도구-비교-테스트">컨셉 이미지 도구 비교 테스트</h1>
+<p>시나리오와 배경 설명으로 컨셉 시안과 3D 모델링용 기준 이미지를 만들 AI 도구를 고르기 위한 비교 테스트다. 같은 프롬프트를 후보 도구마다 넣고 채점표로 비교한 뒤, 단계별로 쓸 도구를 정한다. 이 문서는 비교 대상, 진행 조건, 테스트 프롬프트, 채점 기준을 소유한다. 시각 기준은 <a href="ArtDirection.html">ArtDirection</a>이, 에이전트 도구 조사는 <a href="AgentToolingResearch.html">AgentToolingResearch</a>가 소유한다.</p>
+<p>2026-10-30까지 T1 영어·한국어와 T2 프롬프트의 1라운드 일부, T3부터 T7까지의 1라운드를 실행했고 도구는 아직 정하지 않았다. T0과 T8부터 T12까지는 2026-10-31에 실행했다. 결과는 <a href="ConceptImageToolTest/Results.html">시험 결과</a>의 해당 하위 문서에 날짜를 붙여 추가하고, 결과 이미지는 <code>ConceptImageToolTest/</code> 폴더에 테스트 ID별로 둔다.</p>
+<p>2026-11-30 기준으로 이 비교는 도구를 고르지 않은 채 끝났다. 이후의 콘셉트 시안은 내장 <code>image_gen</code>으로 만들고 있다. 이 문서와 결과는 당시 비교의 기록으로 남긴다.</p>
+<h2 id="하위-문서">하위 문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>읽는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ConceptImageToolTest/Prompts/Round1.html">1라운드 프롬프트</a></td>
+<td>T1-T7과 이미지→3D 단계의 입력을 볼 때. 원문은 측정 입력이므로 고치지 않는다</td>
+</tr>
+<tr>
+<td><a href="ConceptImageToolTest/Prompts/Round2.html">2라운드 프롬프트</a></td>
+<td>T0 시안과 T8-T12의 입력을 볼 때. 원문은 측정 입력이므로 고치지 않는다</td>
+</tr>
+<tr>
+<td><a href="ConceptImageToolTest/Results.html">시험 결과</a></td>
+<td>도구별 결과, 채점, 사용자 순위를 확인할 때</td>
+</tr>
+</tbody>
+</table>
+<h2 id="피사체의-지위">피사체의 지위</h2>
+<p>프롬프트의 마을, 주인공, 몹, 소품은 도구를 비교하기 위한 임시값이다. 2026-10-28 기준 <a href="Narrative/World.html">세계관 정본</a>과 <a href="Narrative/Scenario.html">시나리오 정본</a>에는 확정한 설정이 없다. 그래서 피사체는 ArtDirection의 시각 기준 제안과 <a href="GameDesign.html">GameDesign</a>의 일반 몹 역할 예시에만 맞췄다. 이 프롬프트나 결과 이미지를 세계 설정, 인물 디자인, 몹 외형의 근거로 쓰지 않는다.</p>
+<p>T0과 T8은 게임에 맞는 세계로 시험하려고 <a href="Narrative/Drafts/2026-10-31-t0-world-candidates.html">T0 세계 후보 비교</a>의 후보 A, 닫힌 수문을 기준으로 삼았다. 사용자가 2026-10-31에 시안 기준으로 고른 후보이고 정본 승인은 아니다. 그래서 T0과 T8의 피사체도 임시값이다.</p>
+<h2 id="비교-대상">비교 대상</h2>
+<p>2026-10-28 웹 조사로 단계마다 후보를 골랐다. 출처 대부분이 업체나 제휴 블로그의 비교 글이고 일부는 자기 제품을 순위에 넣었다. 그래서 아래의 강점은 출처의 주장이며 ccl8에서 확인한 사실이 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>후보</th>
+<th>출처가 주장하는 강점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분위기·발상</td>
+<td>Midjourney V8</td>
+<td>컨셉아트·키아트 품질, <code>--sref</code> 스타일 코드 재사용</td>
+</tr>
+<tr>
+<td>디자인 고정·부분 수정</td>
+<td>GPT Image 2</td>
+<td>수정할 때 원래 형태와 실루엣 보존</td>
+</tr>
+<tr>
+<td>참조 여러 장·3면도</td>
+<td>Nano Banana Pro</td>
+<td>참조 이미지 최대 14장(캐릭터 5장, 스타일 3장), 분위기 표현</td>
+</tr>
+<tr>
+<td>오픈 가중치·로컬 제어</td>
+<td>FLUX.2</td>
+<td>오픈 가중치, 자체 실행과 미세 조정, 프롬프트 반영</td>
+</tr>
+<tr>
+<td>전용 모델 학습(선택)</td>
+<td>Scenario</td>
+<td>이미지 5장 이상으로 LoRA 학습, 턴어라운드 기능</td>
+</tr>
+<tr>
+<td>이미지→3D</td>
+<td>Hunyuan3D, Tripo, Meshy</td>
+<td>Hunyuan3D 2.1 오픈 가중치와 3.1 Pro의 8시점 입력, Tripo 자동 리깅, Meshy 로우폴리·PBR</td>
+</tr>
+</tbody>
+</table>
+<p>한국어 서술형 문장은 대화형 모델(GPT Image 2, Nano Banana Pro)이 Midjourney보다 잘 이해할 것이라고 추정했다. 이 추정은 T1의 한국어 프롬프트로 확인한다.</p>
+<p>조사 출처는 다음과 같다.</p>
+<ul>
+<li><a href="https://ludo.ai/compare/best-ai-image-generators-for-game-art">Ludo, Best AI Image Generators for Game Art</a></li>
+<li><a href="https://tech-insider.org/gpt-image-2-vs-nano-banana-pro/">Tech Insider, GPT Image 2 vs Nano Banana Pro</a></li>
+<li><a href="https://blog.laozhang.ai/en/posts/nano-banana-pro-vs-gpt-image-2-5">laozhang, Nano Banana Pro vs GPT Image 2.5</a></li>
+<li><a href="https://docs.midjourney.com/docs/character-reference">Midjourney, Character Reference</a></li>
+<li><a href="https://help.scenario.com/articles/1419523552-generate-character-turnarounds">Scenario, Generate Character Turnarounds</a></li>
+<li><a href="https://apatero.com/blog/ai-character-turnaround-sheet-generation-guide-2026">Apatero, AI Character Turnaround Sheet Guide 2026</a></li>
+<li><a href="https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/best-image-to-3d-tools-2026">3D AI Studio, Best Image to 3D Tools 2026</a></li>
+<li><a href="https://inker.si/blog/best-ai-3d-model-generators-2026">Inker, Meshy vs Tripo vs Hunyuan vs Rodin</a></li>
+<li><a href="https://comfy.org/workflows/model/flux/">ComfyUI, FLUX workflows</a></li>
+</ul>
+<h2 id="이용-조건과-출시-공개">이용 조건과 출시 공개</h2>
+<p>테스트 결과를 제작에 쓰기 전에 도구별 이용 조건을 다시 확인한다. 아래는 2026-10-28에 읽은 2차 자료의 내용이고 각 서비스의 약관 원문은 확인하지 않았다.</p>
+<ul>
+<li>Midjourney는 연 매출 100만 달러가 넘는 회사에 Pro 이상 플랜을 요구하고, 비공개 생성(Stealth Mode)은 Pro와 Mega에서만 된다고 한다.</li>
+<li>Recraft와 Leonardo는 무료 플랜 결과물이 공개되고, Scenario 무료 플랜 결과물은 개인·평가용이라고 한다. 위 두 항목의 출처는 <a href="https://ludo.ai/compare/best-ai-image-generators-for-game-art">Ludo의 비교 글</a>이다.</li>
+<li>Steam은 2026-01-16 개정으로 출시물에 들어가지 않는 발상용 컨셉아트를 공개 대상에서 뺐다고 한다. AI로 만든 메시나 텍스처를 게임에 넣으면 공개 대상이다. Steamworks 원문은 확인하지 않았다. <a href="https://legalmoveslawfirm.com/steam-ai-policy/">Legal Moves, Steam AI Policy</a></li>
+</ul>
+<h2 id="진행-조건">진행 조건</h2>
+<ol>
+<li>
+<p>테스트하는 사람이 각 도구에 프롬프트를 고치지 않고 그대로 넣는다. 화면비는 프롬프트에 적힌 값으로 맞춘다.</p>
+</li>
+<li>
+<p>프롬프트당 4장을 뽑고, 재시도 없이 첫 묶음으로 채점한다. 도구별 버전과 품질 설정을 함께 기록한다.</p>
+</li>
+<li>
+<p>1라운드는 스타일 참조 없이 진행한다.</p>
+</li>
+<li>
+<p>2라운드는 T0 시안을 종류마다 세 장씩 묶어 스타일 참조로 걸고 T8의 새 피사체를 뽑는다. 시안은 Midjourney로 만들고 다른 도구가 화풍만 이어받아 새 모델을 만드는 방향을 사용자가 2026-10-31에 제안해, T1을 참조로 T2와 T3를 다시 뽑던 계획을 바꿨다. Midjourney는 <code>--sref &lt;이미지 URL&gt;</code>을 쓴다. GPT Image 2.5, Nano Banana Pro, FLUX 2는 이미지를 첨부하고 아래 문장을 프롬프트 끝에 붙인다. 모델링 기준 이미지는 고른 조명이 필요하므로 참조의 조명은 따라오지 않게 했다.</p>
+<pre><code>Match only the rendering style, color palette and material texture of the attached images. Do not copy their subjects, designs, compositions or lighting.
+</code></pre>
+</li>
+<li>
+<p>프롬프트에 작가 이름과 Orbis 이름을 넣지 않는다.</p>
+</li>
+<li>
+<p>프롬프트를 고쳐야 하면 기존 프롬프트를 바꾸지 않고 새 ID(예: T1b)로 추가한다. 고친 프롬프트로 뽑은 결과는 이전 결과와 비교할 수 없기 때문이다.</p>
+</li>
+</ol>
+<h2 id="채점-기준">채점 기준</h2>
+<p>항목마다 1-5점을 준다. 비용·속도는 점수 대신 4장을 뽑는 데 든 크레딧과 시간을 적는다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>보는 것</th>
+<th>해당 테스트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지시 반영</td>
+<td>프롬프트의 요소가 빠지거나 엉뚱한 요소가 추가되지 않았는가</td>
+<td>T0을 뺀 전부</td>
+</tr>
+<tr>
+<td>서술 이해</td>
+<td>한국어 서술문의 분위기와 디테일을 살렸는가</td>
+<td>T1 한국어</td>
+</tr>
+<tr>
+<td>스타일 적합</td>
+<td>ArtDirection의 PBR 재질, 생활감, 큰 색면, 차가운 보스 공간 기준에 맞는가</td>
+<td>T1, T2, T3</td>
+</tr>
+<tr>
+<td>톤 유지</td>
+<td>피사체가 바뀌어도 참조와 같은 화풍, 색감, 질감인가</td>
+<td>T8</td>
+</tr>
+<tr>
+<td>내용 번짐</td>
+<td>참조의 피사체, 디자인, 구도가 따라오지 않았는가. 5점이 번짐 없음이다</td>
+<td>T8</td>
+</tr>
+<tr>
+<td>입력 일치</td>
+<td>뽑은 오브젝트의 디자인, 재질, 색이 입력과 같은가</td>
+<td>T12</td>
+</tr>
+<tr>
+<td>편집 보존</td>
+<td>지시한 한 가지만 바뀌었는가. T11은 입력의 방이 유지되는가</td>
+<td>T4, T9, T11</td>
+</tr>
+<tr>
+<td>시점 일관성</td>
+<td>시점끼리 디테일이 맞고, 뒷면을 지어내지 않고, 축이 정렬됐는가</td>
+<td>T5, T7, T10</td>
+</tr>
+<tr>
+<td>모델링 활용도</td>
+<td>형태가 모호하지 않고 Blender 배경 평면으로 바로 쓸 수 있는가</td>
+<td>T3, T5, T6, T7, T8a, T8b, T10, T12</td>
+</tr>
+<tr>
+<td>실루엣 구분</td>
+<td>실루엣만 보고 세 몹을 구분할 수 있는가</td>
+<td>T6</td>
+</tr>
+<tr>
+<td>비용·속도</td>
+<td>4장에 든 크레딧과 시간</td>
+<td>전부</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

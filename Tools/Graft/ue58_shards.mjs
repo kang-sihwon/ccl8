@@ -5,7 +5,7 @@
 //
 // The builder calls the Graft engine API instead of the CLI. A Plugins shard scopes several
 // hundred Source folders, and that many --only-dir flags exceed the Windows command-line
-// limit. build_ue58_graft_indexes.ps1 drives both commands; see Docs/AgentContextTools.md.
+// limit. build_ue58_graft_indexes.ps1 drives both commands; see Docs/AgentContextTools.html.
 
 import fs from "node:fs";
 import path from "node:path";

@@ -10,7 +10,7 @@ status: "유효"
 summary: "Docs 전체를 HTML로 옮기고, 새 판에 대체된 이전판과 중복 문서를 지운다. 지운 파일은 기준 커밋의 고정 링크 색인으로 찾는다. 이력 문서는 문장을 그대로 두고 형식만 바꾼다"
 refines: [30, 31]
 supersedes_part: [32, 35, 36, 43, 44, 46, 56]
-owners: "[Docs 정리 작업 지도](../Work/DocsRewrite.html), [문서의 종류와 소유](../WritingGuide.md#문서의-종류와-소유)"
+owners: "[Docs 정리 작업 지도](../Work/DocsRewrite.html), [문서의 종류와 소유](../WritingGuide.html#문서의-종류와-소유)"
 ---
 -->
 <title>결정 79 · Docs 전면 정리와 HTML 전환</title></head><body><main>
@@ -52,7 +52,7 @@ owners: "[Docs 정리 작업 지도](../Work/DocsRewrite.html), [문서의 종�
 <h3>형식 전환</h3>
 <ul>
 <li><code>Docs/</code>의 md 문서를 모두 HTML로 바꾼다.</li>
-<li>이력 문서(결정 본문, 날짜 붙은 QA·검토 보고서, Research, 남기는 초안·리뷰)와 서사 정본의 문장은 바꾸지 않는다. 형식 변환은 다시 쓰기로 보지 않는다. <a href="../WritingGuide.md#문서의-종류와-소유">문서의 종류와 소유</a>의 "경로가 바뀌면 링크 대상만 고친다"를 확장자 변경에도 똑같이 적용한다.</li>
+<li>이력 문서(결정 본문, 날짜 붙은 QA·검토 보고서, Research, 남기는 초안·리뷰)와 서사 정본의 문장은 바꾸지 않는다. 형식 변환은 다시 쓰기로 보지 않는다. <a href="../WritingGuide.html#문서의-종류와-소유">문서의 종류와 소유</a>의 "경로가 바뀌면 링크 대상만 고친다"를 확장자 변경에도 똑같이 적용한다.</li>
 <li>제목 앵커는 지금의 한글 슬러그를 그대로 id로 쓴다. 기존 링크와 결정의 owners가 깨지지 않게 하기 위해서다.</li>
 <li>현황, 사양, 절차, 참조 문서는 영역별로 다시 쓰고 합친다. 옛 문서 하나하나를 합침, 삭제, 이동 가운데 무엇으로 처리했는지 작업 지도의 대응표에 적는다. 내용이 빠지지 않았는지는 <code>Tools/Agent/preserve.cjs</code>로 확인한다.</li>
 <li>다시 쓰기는 결정 31을 따른다. 문서마다 승인을 받지 않고 끝까지 진행하고, 애매한 항목은 작업 지도에 모아 한 번에 묻는다. 결정 30의 태그 백업도 이번에 그대로 따른다. 다만 파일 삭제는 이 원칙에서 빼고, 항목 목록을 먼저 확인받는다.</li>
@@ -68,7 +68,7 @@ owners: "[Docs 정리 작업 지도](../Work/DocsRewrite.html), [문서의 종�
 <li><strong>결정 56:</strong> "문서에서 비교하는 그림과 검사 결과는 근거 자료로 보존한다"를 다음으로 대체한다. 현행 뷰어가 쓰는 파일과 정본·유효 결정이 가리키는 파일만 남긴다. 도안과 좌표 원본의 보존은 유지한다.</li>
 <li><strong>결정 32:</strong> 하위 문서 없이 다른 문서로 안내만 하는 문서는 상위 문서에 합칠 수 있다. 폴더 배치 원칙은 유지한다.</li>
 <li><strong>과거 결정의 owners:</strong> 가리키는 파일을 지우면 링크 대상만 기준 커밋의 고정 링크나 대체 문서로 바꾼다.</li>
-<li><strong>Narrative 기록 절차:</strong> <a href="../Narrative/Workflow.md#기록-위치">기록 위치</a>의 파일 이름 규칙(<code>.md</code>)과 초안·리뷰 삭제 절차를 이 결정에 맞게 고친다.</li>
+<li><strong>Narrative 기록 절차:</strong> <a href="../Narrative/Workflow.html#기록-위치">기록 위치</a>의 파일 이름 규칙(<code>.md</code>)과 초안·리뷰 삭제 절차를 이 결정에 맞게 고친다.</li>
 </ul>
 
 <h3>범위 밖</h3>

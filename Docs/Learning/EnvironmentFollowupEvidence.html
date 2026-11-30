@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자연환경 후속 학습의 비교 근거</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="자연환경-후속-학습의-비교-근거">자연환경 후속 학습의 비교 근거</h1>
+<p><a href="EnvironmentTimeAccuracy.html">시간 분할 정밀도</a>, <a href="EnvironmentRestoreParticipants.html">세계 저장 참여자</a>, <a href="EnvironmentMapConfiguration.html">환경 맵 설정</a>의 Git 기준과 확인 범위를 기록한다. 기존 단계 0-7의 미커밋 소스 조사 기록은 <a href="EnvironmentEvidence.html">원래 비교 근거</a>에 보존한다.</p>
+<h2 id="브랜치와-고정-기준">브랜치와 고정 기준</h2>
+<p>2026-10-11 조사 시작 때 로컬 브랜치는 <code>main</code> 하나이며 작업 트리는 깨끗했다. HEAD와 로컬 원격 추적 <code>origin/main</code>은 모두 <code>d7782f1</code>이었다. 원격 서버를 fetch한 결과는 아니다. 브랜치를 전환하지 않고 <code>git show</code>와 <code>git diff --ignore-all-space</code>로 의미가 바뀐 부분을 비교했다. 들여쓰기만 바뀐 코드를 새 설계의 증거로 세지 않았다.</p>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th>전체 SHA</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a817082</code></td>
+<td><code>a817082fc8dfbbc63f2bed292a70f39cd22f8cc5</code></td>
+<td>시간 종료 조건의 수정 전</td>
+</tr>
+<tr>
+<td><code>c8816e7</code></td>
+<td><code>c8816e7000a356753b3be910a1a4e8f2572aa4a8</code></td>
+<td>환경·생태·저장 소스의 커밋 기준, 시계 수정 포함</td>
+</tr>
+<tr>
+<td><code>b888b13</code></td>
+<td><code>b888b132671b82511cc866e928f8cfb09458ecac</code></td>
+<td>세계 형식 7·참여자·맵 설정 변경</td>
+</tr>
+<tr>
+<td><code>d7782f1</code></td>
+<td><code>d7782f19516befa70a9e8df23ce90e76da52386b</code></td>
+<td>작성 시작 HEAD, 후속 검증 문서</td>
+</tr>
+</tbody>
+</table>
+<p>2026-10-11 시점에는 기존 문서의 <code>WT-2026-10-10</code>을 위 커밋 이름으로 일괄 치환하지 않았다. 2026-10-31에는 해당 소스가 <code>c8816e7</code>에 커밋된 것을 확인하고, 각 발췌를 <code>d4888b0</code>와 대조한 뒤 출처를 바꿨다. 조사 사본 이후 수정된 함수가 있고, 당시 줄 번호와 해시는 당시 바이트를 식별하기 때문이다. 새 장의 발췌는 모두 Git에 저장된 코드에서 가져왔다. 파일 링크는 현재 체크아웃을 열며, 줄 번호와 코드 블록의 정본은 표시한 커밋이다.</p>
+<p>시계 변경 이유는 <a href="../EnvironmentPlan/Integration/Clock.html#시간-분할-정밀도-구현검증">환경 계획의 정밀도 기록</a>, 저장·맵 설정의 변경 사실은 <code>b888b13</code> 커밋 본문과 같은 문서의 시작점 절을 사용했다. 원격 플레이어 유지 정책은 <a href="../decisions/0021-server-issued-player-identity.html">결정 21</a>과 <a href="../SessionFoundation.html">세션 사양</a>이 소유한다. 이번 작업은 새 게임 결정을 추가하지 않는다.</p>
+<h2 id="코드-확인과-실행-결과의-구분">코드 확인과 실행 결과의 구분</h2>
+<p>아래는 기존 로컬 보고서를 이번 문서 작성 중 읽은 결과다. 두 JSON에서 <code>succeededWithWarnings</code>, <code>failed</code>, <code>notRun</code>, <code>inProcess</code>가 모두 0임을 확인했다. 새 자동화 실행 결과는 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>기존 실행의 목적</th>
+<th>succeeded</th>
+<th>보고서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시간 분할 수정과 당시 회귀</td>
+<td>144</td>
+<td><code>Saved/Tests/Automation/20261010-232809-465/report/index.json</code></td>
+</tr>
+<tr>
+<td>전체 검토 수정 뒤 최종 자동화</td>
+<td>154</td>
+<td><code>Saved/Tests/Automation/20261011-132651-391/report/index.json</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="../QA/FullReviewReverification-2026-10-11.html">2026-10-11 재검증 기록</a>은 다중 플레이어 복원, 환경 Scenario Dedicated와 Playground Standalone을 포함한 기존 실행을 설명한다. 스모크 실행 뒤 형식 정리·GameplayCue 경로 설정이 추가됐고, 최종 코드에서는 생성·빌드·자동 검사를 다시 수행했다는 기록이다. 이 문서 작성에서 각 스모크를 다시 실행한 것은 아니다.</p>
+<p>같은 기록에는 이동 Dedicated가 한 번 실패한 뒤 같은 코드의 재실행에서 통과한 사실과 원인 미확인이 남아 있다. 또한 최신 변경을 포함한 Windows 패키지는 다시 만들지 않았다. <a href="../Packaging/Records.html#세계-모듈-분리-후-패키지">세계 모듈 분리 후 패키지</a>가 소유한 미확인 환경의 한계를 유지한다. 자동 검사 성공을 모든 네트워크 조건·렌더링·패키지의 성공으로 확대하지 않는다.</p>
+<h2 id="지식-노트와-문서-확인">지식 노트와 문서 확인</h2>
+<p>기존 볼트의 <code>UE5/Gameplay/World-Time-Commit-Boundaries.md</code>와 <code>Session-Checkpoint-Validation.md</code>에서 끝점 보존과 여러 소유자의 알림 전 확정 원리를 참고했다. 이번에는 프로젝트별 후속 코드 비교를 저장소에 기록했다. 볼트에는 다른 작업의 변경이 있어 합치거나 커밋하지 않았다.</p>
+<p>새 장은 실제 코드의 연속 발췌, 전후 차이, 실패·수명, 선택 비용과 이해 확인 해설을 포함한다. 문서 검사에서는 고정 커밋의 발췌 원문, 상대 링크와 제목 앵커, Guide·학습 목록 등록, 코드 블록의 닫힘과 공백 오류를 확인한다. 게임 코드·에셋·설정은 수정하지 않는다.</p>
+<p>이번 확인에서 Guide와 학습 문서 40개의 상대 링크 497개, 새 코드 발췌 11개를 대조했다. 누락 링크·제목 앵커·발췌 불일치는 0건이었다. 후속 파일 이동으로 끊긴 GAS 전투 소스 링크는 현재 경로로 고치고 당시 커밋과 줄 번호를 유지했다. <code>git diff --check</code>도 통과했다.</p>
+</main></body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화풍 잇기 시험 결과</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="화풍-잇기-시험-결과">화풍 잇기 시험 결과</h1>
+<h2 id="2026-10-31-t0과-t8">2026-10-31 T0과 T8</h2>
+<p>시안의 화풍만 다른 도구로 잇는 방식은 쓸 수 있었다. 톤 유지는 GPT Image 2.5가 가장 높았지만, 같은 종류를 참조한 T8a에서는 주인공의 옷 구조까지 따라왔다. Nano Banana Pro는 번짐이 적고 지시 반영이 고르다. 참조를 세 장에서 한 장으로 줄인 T8b 대조는 결과 차이가 작았다.</p>
+<p>T0은 사용자가 이미지 생성 화면에서 실행했고 진행 조건 2를 적용하지 않는다. 크기는 T0a 1456×816, T0b와 T0c 896×1344다. 사용자가 참조로 T0a 1, 2, 4번, T0b 1, 2, 3번, T0c 2, 3, 4번을 골랐고 T8b 대조의 한 장은 T0c 3번이다. T0c의 프롬프트와 설정은 캔버스에서 확인했지만 T0a와 T0b는 마지막 값만 남아 확인하지 못했다. Midjourney는 <code>sref</code> 입력으로 실행했다.</p>
+<p>점수는 톤 유지, 내용 번짐, 지시 반영, 모델링 활용도 순이다. T8c는 모델링 활용도를 매기지 않는다.</p>
+<table>
+<thead>
+<tr>
+<th>테스트</th>
+<th>도구</th>
+<th>1번</th>
+<th>2번</th>
+<th>3번</th>
+<th>4번</th>
+<th>평균</th>
+<th>사용자 순위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T8a 안내인</td>
+<td>GPT Image 2.5</td>
+<td>5/2/4/4</td>
+<td>5/2/4/5</td>
+<td>5/2/4/4</td>
+<td>5/2/4/4</td>
+<td>5 / 2 / 4 / 4.25</td>
+<td>4(실패)</td>
+</tr>
+<tr>
+<td></td>
+<td>Nano Banana Pro</td>
+<td>4/5/5/5</td>
+<td>4/4/4/5</td>
+<td>3/5/5/5</td>
+<td>4/5/5/5</td>
+<td>3.75 / 4.75 / 4.75 / 5</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>FLUX 2</td>
+<td>2/5/5/4</td>
+<td>2/5/5/4</td>
+<td>3/5/5/4</td>
+<td>2/5/4/4</td>
+<td>2.25 / 5 / 4.75 / 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>Midjourney v8.2</td>
+<td>4/5/4/4</td>
+<td>4/5/4/4</td>
+<td>4/4/4/3</td>
+<td>4/4/4/3</td>
+<td>4 / 4.5 / 4 / 3.5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T8b 수로지기</td>
+<td>GPT Image 2.5</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5 / 4 / 5 / 4</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>Nano Banana Pro</td>
+<td>4/5/5/4</td>
+<td>3/5/4/4</td>
+<td>4/5/5/4</td>
+<td>4/5/4/4</td>
+<td>3.75 / 5 / 4.5 / 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>FLUX 2</td>
+<td>3/5/3/3</td>
+<td>3/5/4/4</td>
+<td>3/5/4/4</td>
+<td>2/5/2/3</td>
+<td>2.75 / 5 / 3.25 / 3.5</td>
+<td>4</td>
+</tr>
+<tr>
+<td></td>
+<td>Midjourney v8.2</td>
+<td>3/5/4/3</td>
+<td>3/5/4/3</td>
+<td>3/5/4/3</td>
+<td>3/5/4/3</td>
+<td>3 / 5 / 4 / 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T8b 대조</td>
+<td>GPT Image 2.5</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5/4/5/4</td>
+<td>5 / 4 / 5 / 4</td>
+<td>-</td>
+</tr>
+<tr>
+<td></td>
+<td>Nano Banana Pro</td>
+<td>4/5/5/4</td>
+<td>4/5/5/4</td>
+<td>3/5/4/4</td>
+<td>3/5/4/4</td>
+<td>3.5 / 5 / 4.5 / 4</td>
+<td>-</td>
+</tr>
+<tr>
+<td></td>
+<td>FLUX 2</td>
+<td>3/5/4/3</td>
+<td>3/5/4/4</td>
+<td>3/5/4/4</td>
+<td>3/5/3/3</td>
+<td>3 / 5 / 3.75 / 3.5</td>
+<td>-</td>
+</tr>
+<tr>
+<td></td>
+<td>Midjourney v8.2</td>
+<td>3/5/4/3</td>
+<td>3/5/4/3</td>
+<td>3/5/4/3</td>
+<td>2/5/3/2</td>
+<td>2.75 / 5 / 3.75 / 2.75</td>
+<td>-</td>
+</tr>
+<tr>
+<td>T8c 보스 공간</td>
+<td>GPT Image 2.5</td>
+<td>4/5/4</td>
+<td>4/5/4</td>
+<td>4/5/4</td>
+<td>4/5/4</td>
+<td>4 / 5 / 4</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>Nano Banana Pro</td>
+<td>4/5/5</td>
+<td>4/5/5</td>
+<td>4/5/5</td>
+<td>4/5/5</td>
+<td>4 / 5 / 5</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>FLUX 2</td>
+<td>2/5/4</td>
+<td>3/5/3</td>
+<td>3/5/3</td>
+<td>3/5/4</td>
+<td>2.75 / 5 / 3.5</td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>Midjourney v8.2</td>
+<td>5/5/3</td>
+<td>5/5/2</td>
+<td>5/5/2</td>
+<td>5/5/3</td>
+<td>5 / 5 / 2.5</td>
+<td>4(실패)</td>
+</tr>
+</tbody>
+</table>
+<p>순서 번호는 YouArt 결과 목록의 순서이고, FLUX 2는 노드 순서다. 사용자 순위는 시험별로 도구 단위로 매겼고 1이 가장 좋다. 사용자는 T0을 그대로 따라 하면 의미가 없고, 지시를 어기거나 화풍과 질감이 크게 어긋나면 안 된다는 기준으로 매겼다. &quot;실패&quot;는 이 기준에 따른 판정이다. T8b 대조는 순위를 매기지 않았다.</p>
+<ul>
+<li><strong>GPT Image 2.5</strong>: 참조의 누빈 양털, 녹슨 쇠, 푸른 얼음 질감을 가장 잘 이었다. T8a는 4장 모두 얼굴을 후드로 가리고 주인공의 옷 구조를 따라와, 늙은 양치기로 읽히지 않는다. T8c는 4장이 거의 같은 중앙 폭포 구도이고 톱니가 어둡다.</li>
+<li><strong>Nano Banana Pro</strong>: T8a는 얼굴이 보이는 양치기이고 참조 형태가 거의 따라오지 않았다. 2번만 후드와 신발의 가시가 따라왔다. T8c는 톱니, 폭포, 둥근 바닥을 가장 고르게 그렸다. 톤은 참조보다 사실적인 쪽으로 기운다.</li>
+<li><strong>FLUX 2</strong>: 내용 번짐은 없지만 깨끗한 CG 느낌이라 참조의 회화 톤에서 가장 멀다. T8b는 1번에 삼지창, 4번에 로브 없는 해골 몸이 나왔다.</li>
+<li><strong>Midjourney v8.2</strong>: T8c는 마을의 회화 톤과 가장 비슷하지만 원형 바닥이 없고, 2번과 3번에 시키지 않은 인물이 있다. T8b는 키 크고 마른 체형이 가장 잘 나왔지만 밝은 청백색으로 바뀌어 경비병의 톤과 다르고, 로브가 뭉쳐 구조가 덜 읽힌다.</li>
+</ul>
+</main></body></html>

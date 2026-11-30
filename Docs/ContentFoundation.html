@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마을 서비스와 전투 콘텐츠</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="마을-서비스와-전투-콘텐츠">마을 서비스와 전투 콘텐츠</h1>
+<p>같은 원정 안에 일반 적 두 유형, 보스의 체력별 패턴, 마을 안내인, 상점, 퀘스트, 튜토리얼을 연결했고 UE 5.8.3에서 Standalone, Dedicated, Listen, 지연·손실 구성을 검증했다. 이 문서는 마을 서비스와 전투 콘텐츠의 책임 배치를 소유하고 하위 문서로 안내한다. <a href="StudyRoadmap.html">StudyRoadmap</a>의 단계 5 사양이다. 이름, 수치, 대사는 기능 검증용 초안이며 정본 서사와 최종 밸런스가 아니다.</p>
+<p>이 문서가 말하는 <code>Campaign</code> 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 <a href="EnvironmentPlan.html#맵-리셋-이후">맵 리셋 이후</a>에 있다.</p>
+<h2 id="하위-문서">하위 문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>읽는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ContentFoundation/Rules.html">콘텐츠 규칙과 데이터</a></td>
+<td>대화, 상점, 퀘스트, 적, 보스의 규칙과 데이터 위치를 바꿀 때</td>
+</tr>
+<tr>
+<td><a href="ContentFoundation/Verification.html">콘텐츠 검증</a></td>
+<td>검사 방법, 실행 결과, 미검증 범위를 볼 때</td>
+</tr>
+</tbody>
+</table>
+<h2 id="책임과-수명">책임과 수명</h2>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>책임</th>
+<th>소유자와 수명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EnemyCharacter·EnemyDefinition</td>
+<td>서버가 적 정의의 체력 조건에서 공격 패턴 선택</td>
+<td>적 Actor와 공유 정의 에셋</td>
+</tr>
+<tr>
+<td>CombatDefinition</td>
+<td>공격 시간·범위·피해·방어 가능 여부</td>
+<td>공유 에셋</td>
+</tr>
+<tr>
+<td>VillageSteward</td>
+<td>NPC 표현, 상품 정의 제공, 상호작용 거리·시야 확인</td>
+<td>월드 Actor</td>
+</tr>
+<tr>
+<td>PlayerController</td>
+<td>상호작용 입력과 서버 RPC, 요청한 플레이어에게 대화 결과 전달</td>
+<td>플레이어 접속</td>
+</tr>
+<tr>
+<td>ExpeditionComponent</td>
+<td>상호작용 가능 여부, 개인 퀘스트 수락·수령 상태와 보상 조건 판단</td>
+<td>PlayerState</td>
+</tr>
+<tr>
+<td>AccountComponent</td>
+<td>계정 연결, 구매·금화 보상의 거래 실행, 소유자 전용 잔액 표시 값 복제</td>
+<td>PlayerState</td>
+</tr>
+<tr>
+<td>LifeSimulation의 Economy</td>
+<td>계정 잔액·상점 재고·거래 원장 보관</td>
+<td>AgentWorldSubsystem이 소유하는 월드 상태</td>
+</tr>
+<tr>
+<td>DialogueContext·DialogueScreen</td>
+<td>서버가 보낸 NPC 이름·본문을 로컬 대화 화면에 표시</td>
+<td>로컬 UI 문맥과 화면</td>
+</tr>
+<tr>
+<td>HUD 화면</td>
+<td>퀘스트·튜토리얼·현재 공격 패턴 안내</td>
+<td>로컬 플레이어</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-mermaid">classDiagram
+    PlayerState *-- ExpeditionComponent
+    PlayerState *-- AccountComponent
+    PlayerController --&gt; ExpeditionComponent : server interaction request
+    ExpeditionComponent --&gt; VillageSteward : validate reach and read offer
+    ExpeditionComponent --&gt; AccountComponent : purchase and currency reward
+    ExpeditionComponent --&gt; LoadoutComponent : training reward
+    ExpeditionComponent --&gt; CampaignState : victory condition
+    AccountComponent --&gt; InventoryComponent : validated delivery
+    AccountComponent --&gt; LifeSimulation : ledger transaction
+    AgentWorldSubsystem *-- LifeSimulation
+    PlayerController --&gt; DialogueContext : owning client response
+    DialogueScreen --&gt; DialogueContext : observe local text
+    EnemyCharacter --&gt; EnemyDefinition : select eligible pattern
+    EnemyDefinition --&gt; CombatDefinition : immutable attack data
+</code></pre>
+<p>콘텐츠 규칙은 <code>UCCLExpeditionComponent</code>가 판단하고, 금화·구매 실행은 <code>UCCLAccountComponent</code>에 맡긴다. <code>Talk</code>는 원정 승리와 수령 상태를 확인한 뒤 계정에 금화 보상을 요청하고, 성공하면 수령 상태와 훈련 포인트를 갱신한다. <code>Buy</code>는 상호작용과 상품을 확인한 뒤 계정의 <code>Purchase</code>를 호출한다. 서버의 잔액 원본은 <code>FCCLLifeSimulation::Economy</code>에 있고, AccountComponent의 <code>BalanceView</code>는 소유자에게 복제하는 표시 값이다. 근거는 <code>Source/CCL/Campaign/CCLExpeditionComponent.cpp</code>의 <code>Talk</code>·<code>Buy</code>·<code>GetCoins</code>, <code>Source/CCL/Agents/CCLAccountComponent.cpp</code>의 <code>Purchase</code>·<code>Resolve</code>·<code>GetBalance</code>다.</p>
+<p>계정의 구매 경로는 인벤토리 알림을 묶고 물건을 추가한 뒤 경제 거래를 실행한다. 거래가 실패하면 추가 전 인벤토리를 복원하고 성공 알림을 내보내지 않는다. 금화·재고·거래 원장의 검증과 확정은 경제 실행이 맡는다. 그래서 인벤토리는 마을의 가격이나 퀘스트 조건을 모른 채 물건을 보관한다.</p>
+<p>보관·성장 공통 컴포넌트에는 상점·퀘스트 조건을 넣지 않는다(<a href="decisions/0009-genre-independent-base-systems.html">결정 9</a>). 범용 퀘스트 그래프 대신 단일 원정 상태를 쓰면 구현·저장 검증 범위가 줄어든다. 퀘스트를 여럿 만들 때 정의 에셋과 개별 상태로 나눈다.</p>
+</main></body></html>

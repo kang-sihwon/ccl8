@@ -5,15 +5,15 @@ description: 레퍼런스 건물을 벽·지붕·기둥·문·창 같은 모듈 
 
 # ccl8 모듈 건물 조립
 
-레퍼런스 사례를 부재 목록으로 분해하고, 측정한 부재 치수로 조립 명세를 만들고, 스크립트로 전용 맵에 배치한 뒤 검사한다. 명세와 스크립트가 정본이라 같은 건물을 언제든 다시 조립할 수 있어야 한다. 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.md#ccl-산출물-위치와-승인)을 따른다. 여러 세션에 걸치면 [ccl8-work](../ccl8-work/SKILL.md)로 작업 지도를 둔다. 이미 조립한 건물을 고칠 때는 명세를 먼저 고치고 5단계부터 다시 실행한다.
+레퍼런스 사례를 부재 목록으로 분해하고, 측정한 부재 치수로 조립 명세를 만들고, 스크립트로 전용 맵에 배치한 뒤 검사한다. 명세와 스크립트가 정본이라 같은 건물을 언제든 다시 조립할 수 있어야 한다. 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인)을 따른다. 여러 세션에 걸치면 [ccl8-work](../ccl8-work/SKILL.md)로 작업 지도를 둔다. 이미 조립한 건물을 고칠 때는 명세를 먼저 고치고 5단계부터 다시 실행한다.
 
 ## 1. 대상과 자료
 
 건물마다 레퍼런스 사례, 쓸 부재 묶음, 놓을 위치를 정한다.
 
-- **양식:** [중세 주거 건축 도감](../../../Docs/ArtDirection/MedievalDwellings-2026-11-26/README.md)의 사례 번호로 출처를 남긴다. 도감에 없는 양식은 reference-research로 먼저 조사한다.
-- **부재:** [MedievalEnvironment 리소스](../../../Docs/ArtDirection/MedievalEnvironmentResourceSurvey-2026-11-24.md)의 `/Game/ExternalPackage/BuildingParts`와 [UE5_5 석조 부재](../../../Docs/ArtDirection/UE55ResourceSurvey-2026-11-24.md)에서 고른다. 벨레스 건물은 [결정 66](../../../Docs/decisions/0066-veles-b-art-direction.md)의 화풍과 [건축 키트 비교](../../../Docs/ArtDirection/VelesBuildingKits-2026-11-18.md)의 시험 순서를 따른다. K01을 먼저 시험하고 K02를 조립 대안으로 비교하며, K13 석벽은 석조 하부·화덕 주변에만 쓴다. [결정 67](../../../Docs/decisions/0067-veles-building-kit-exclusions.md)에서 남은 키트 안에서 고른다.
-- **위치:** [결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.md)대로 기존 좌표 도안을 배치 초안으로 쓴다. 좌표는 [벨레스 블록아웃](../../../Docs/Work/VelesBlockout.md)의 규칙(로컬 X는 동쪽, Y는 북쪽, 미터를 UE 센티미터로 변환)을 이어 쓴다. 문·창 크기는 같은 문서의 공방 기준(출입문 폭 2.08m·높이 2.70m)을 출발점으로 삼는다.
+- **양식:** [중세 주거 건축 도감](../../../Docs/ArtDirection/MedievalDwellings-2026-11-26/README.html)의 사례 번호로 출처를 남긴다. 도감에 없는 양식은 reference-research로 먼저 조사한다.
+- **부재:** [MedievalEnvironment 리소스](../../../Docs/ArtDirection/MedievalEnvironmentResourceSurvey-2026-11-24.html)의 `/Game/ExternalPackage/BuildingParts`와 [UE5_5 석조 부재](../../../Docs/ArtDirection/UE55ResourceSurvey-2026-11-24.html)에서 고른다. 벨레스 건물은 [결정 66](../../../Docs/decisions/0066-veles-b-art-direction.html)의 화풍과 [건축 키트 비교](../../../Docs/ArtDirection/VelesBuildingKits-2026-11-18.html)의 시험 순서를 따른다. K01을 먼저 시험하고 K02를 조립 대안으로 비교하며, K13 석벽은 석조 하부·화덕 주변에만 쓴다. [결정 67](../../../Docs/decisions/0067-veles-building-kit-exclusions.html)에서 남은 키트 안에서 고른다.
+- **위치:** [결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.html)대로 기존 좌표 도안을 배치 초안으로 쓴다. 좌표는 [벨레스 블록아웃](../../../Docs/Work/VelesBlockout.html)의 규칙(로컬 X는 동쪽, Y는 북쪽, 미터를 UE 센티미터로 변환)을 이어 쓴다. 문·창 크기는 같은 문서의 공방 기준(출입문 폭 2.08m·높이 2.70m)을 출발점으로 삼는다.
 
 완료 조건: 건물마다 사례 번호, 부재 경로 묶음, 배치 좌표와 방향이 정해져 있다.
 
@@ -59,7 +59,7 @@ description: 레퍼런스 건물을 벽·지붕·기둥·문·창 같은 모듈 
 - 전용 맵에 소유 메타데이터 태그(`BlockoutOwner`)를 달고, 그 맵에서만 액터를 만들거나 갱신한다.
 - 액터는 작업 접두사가 붙은 라벨로 찾고 갱신한다. 같은 스크립트를 다시 실행하면 같은 결과가 나와야 한다.
 - 건물마다 아웃라이너 폴더를 두고, 부재 수·누락·오류를 결과 JSON에 적은 뒤 맵을 저장한다.
-- 시작 전후에 다른 맵의 SHA-256을 비교한다([VelesBlockout](../../../Docs/Work/VelesBlockout.md) 기준). 월드 파티션 맵은 `.umap`과 그 맵의 `__ExternalActors__`·`__ExternalObjects__` 폴더를 함께 해싱한다.
+- 시작 전후에 다른 맵의 SHA-256을 비교한다([VelesBlockout](../../../Docs/Work/VelesBlockout.html) 기준). 월드 파티션 맵은 `.umap`과 그 맵의 `__ExternalActors__`·`__ExternalObjects__` 폴더를 함께 해싱한다.
 
 완료 조건: 명세의 모든 부재가 배치됐고, 결과 JSON의 부재 수가 명세와 같으며, 다른 맵의 해시가 같다.
 

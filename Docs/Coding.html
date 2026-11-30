@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ccl8 코딩 규칙</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="ccl8-코딩-규칙">ccl8 코딩 규칙</h1>
+<p>코드를 설계·작성·리뷰·검증할 때 따르는 규칙이다. 파일 수정과 실행의 경계, 설계 원칙, 사람이 판단할 배치 규칙, 작업 완료 절차를 소유한다. 기계로 판정할 수 있는 형식 규칙은 <code>Tools/Agent/cpp-rules.cjs</code>가 검사하고 이 문서에는 그 목록만 둔다.</p>
+<h2 id="하위-문서">하위 문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>읽는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Coding/Design.html">시스템 설계 규칙</a></td>
+<td>공용 시스템을 설계하거나 UE 기능을 고를 때</td>
+</tr>
+<tr>
+<td><a href="Coding/CppLayout.html">C++ 배치 규칙</a></td>
+<td>헤더와 CPP를 새로 쓰거나 <code>cpp-rules.cjs</code> 지적을 고칠 때</td>
+</tr>
+</tbody>
+</table>
+<h2 id="파일-경계와-실행-범위">파일 경계와 실행 범위</h2>
+<p>AI는 <a href="Direction.html">Direction</a>의 합의된 제작 범위에서 <code>Source/</code>, <code>Config/</code>, <code>Build.cs</code>, <code>Target.cs</code>, <code>.uproject</code>와 에셋을 작성·수정하고 검증한다. 매 파일의 재승인은 받지 않는다. 근거는 <a href="decisions/0002-ai-led-production.html">결정 2</a>다. 리뷰만 요청한 작업은 리뷰로 끝낸다.</p>
+<p>구현 전에 관련 기획·아트·사양 문서를 읽고 목표, 변경 범위, 검증 기준을 해당 문서에 적는다. 통상적인 구현 선택은 AI가 판단하고 기록한다. 장르·핵심 경험·콘텐츠 범위의 변경, Orbis 원본 수정, 유료 구매, 외부 공개는 사용자의 별도 지시를 따른다.</p>
+<p>기준 환경은 Windows와 UE 5.8.3 소스 빌드다. 실제 엔진 버전은 <code>&lt;Engine&gt;/Build/Build.version</code>에서 확인한다. 엔진 소스는 읽기 전용 참고 자료이고, 경로는 로컬 설정에 둔다(<a href="AgentContextTools.html">AgentContextTools</a>).</p>
+<p>빌드 타깃은 <code>CCL</code>, <code>CCLEditor</code>, <code>CCLServer</code>, <code>CCLClient</code>다. <code>CCLClient</code>는 서버 코드를 뺀 시연용 클라이언트 패키지에만 쓴다(<a href="Packaging.html">Packaging</a>). 분리 모듈의 목록·의존·독립 검사용 최소 프로젝트는 <a href="FrameworkPlan.html">FrameworkPlan</a>이 소유한다. 그 밖의 프로젝트 빌드 타깃은 실행하지 않는다. 엔진 전체 재빌드와 대형 인덱스 생성은 필요성과 비용을 먼저 사용자에게 제시한다.</p>
+<h2 id="코드-관례">코드 관례</h2>
+<ul>
+<li>Epic C++ Coding Standard의 <code>A</code>, <code>U</code>, <code>F</code>, <code>E</code>, <code>I</code> 타입 접두사와 불리언 변수의 <code>b</code> 접두사를 쓴다.</li>
+<li>헤더의 클래스·구조체 불리언 멤버는 <code>uint8 bDead = 0;</code>처럼 <code>uint8</code>로 선언하고 0 또는 1만 저장한다. 근거는 <a href="decisions/0004-header-bool-members.html">결정 4</a>다. 함수 반환값·매개변수와 <code>.cpp</code> 지역 변수는 <code>bool</code>을 쓸 수 있고, 엔진 오버라이드와 외부 인터페이스의 시그니처는 원래 타입을 유지한다.</li>
+<li>코드 주석의 설명은 한국어로 쓴다. 식별자, 엔진 API 이름, 영어가 더 정확한 용어는 영어로 쓰고, 클래스·인터페이스처럼 한국어로 써도 뜻이 같은 용어는 한국어로 쓸 수 있다. 새로 쓰거나 고치는 주석에만 적용하고 기존 주석을 일괄 번역하지 않는다. 식별자와 커밋 메시지는 영어다. 근거는 <a href="decisions/0071-code-comment-language.html">결정 71</a>이다.</li>
+<li><code>auto</code>는 람다를 담는 변수, 반복자, 이름이 긴 템플릿 타입, <code>Cast&lt;T&gt;</code>·<code>FindFragment&lt;T&gt;</code>처럼 오른쪽에 타입이 드러나는 결과에만 쓴다. 그 밖의 지역 변수는 타입을 적는다. 바꾸는 줄에만 적용하며 검사기는 보지 않으므로 리뷰가 확인한다. 근거는 <a href="decisions/0072-auto-usage.html">결정 72</a>다.</li>
+<li>UE의 문자열·컨테이너·오브젝트 참조 타입을 쓴다. 리플렉션과 에디터 노출은 필요한 범위에만 붙인다.</li>
+<li>전방 선언과 직접 필요한 헤더만 include한다. 모듈 의존은 해당 <code>Build.cs</code>에 적는다.</li>
+<li>책임, 수명, 상태 소유자, 네트워크 권위를 설계에서 설명한다. 멀티플레이 범위와 미정 요구는 <a href="GameDesign.html">GameDesign</a>을 따른다.</li>
+<li>폴더·모듈·성능 목표는 요구사항이 정해진 뒤 고른다.</li>
+</ul>
+<h2 id="코드-작업-완료-검증">코드 작업 완료 검증</h2>
+<p>코드 작업을 마칠 때 최종 변경 상태에서 다음을 순서대로 실행한다. 근거는 <a href="decisions/0012-generate-and-build-after-code.html">결정 12</a>와 <a href="decisions/0029-repository-rule-check-on-completion.html">결정 29</a>다. 문서만 바꾼 작업에는 적용하지 않는다.</p>
+<ol>
+<li>사용 중인 엔진의 <code>GenerateProjectFiles.bat</code>을 <code>CCL.uproject</code> 대상으로 실행한다. 새 파일이 없어도 실행한다.</li>
+<li>생성에 성공하면 <code>CCLEditor Win64 Development</code>를 빌드한다. 다른 타깃·플랫폼이 작업 대상이면 그 구성도 빌드한다.</li>
+<li><code>node Tools/Agent/cpp-rules.cjs check --summary</code>, <code>node Tools/Agent/cpp-rules.cjs format</code>, <code>node Tools/Agent/floor-guard.cjs</code>를 실행한다. 규칙 검사는 저장소 전체를 보고 0건이어야 한다. 세 검사의 종료 코드는 0 통과, 1 발견, 2 실행 불가다.</li>
+<li>실패하면 작업 범위의 원인을 고치고 그 단계부터 다시 실행한다. 해결하지 못한 오류가 남으면 코드 작성 상태와 검증 미완료를 나눠 보고한다.</li>
+<li>게임 동작을 바꿨으면 <code>ccl8-verify</code> 스킬로 실행 검증하고 증거 강도를 적는다.</li>
+</ol>
+<p>완료 보고에는 프로젝트 파일 생성, 빌드, 세 검사의 결과를 각각 적는다. Live Coding, 코드 검사, 일부 모듈의 컴파일은 프로젝트 빌드 통과가 아니다.</p>
+<h2 id="근거설계리뷰">근거·설계·리뷰</h2>
+<p>엔진 API와 실행 흐름은 <code>graft_ue58</code>로 찾고 현재 엔진 소스에서 확인한다. 그래프의 범위가 부족하면 소스를 직접 검색한다. 확인한 엔진 버전과 <code>path:line</code>을 남기고 UE4와 UE5의 차이를 구분한다.</p>
+<p>설계는 <code>ccl8-design</code> 스킬의 산출물 순서를 따른다. 샘플 프로젝트는 관련성과 트레이드오프를 설명한 뒤 참고한다.</p>
+<p>리뷰는 지적마다 위치, 원인, 영향, 검증 방법을 적고 결함, 설계 위험, 선택적 개선으로 나눈다. 수정 요청이 없으면 지적까지만 한다. 절차와 보고 형식은 <code>ccl8-review</code> 스킬, 버그 원인 찾기는 <code>ccl8-debug</code> 스킬이 맡는다. 성능 주장에는 빌드·장면·설정 조건과 실측값을 붙인다. 실행 전 예상과 실제 결과를 비교하고, 확인하지 못한 동작은 미확인으로 남긴다.</p>
+</main></body></html>

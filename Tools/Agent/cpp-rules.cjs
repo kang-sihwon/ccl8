@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 
-// Reports the mechanical C++ layout rules of Docs/Coding.md. It never edits sources.
+// Reports the mechanical C++ layout rules of Docs/Coding.html. It never edits sources.
 // Usage: node Tools/Agent/cpp-rules.cjs check [--summary] [paths...]
 //        node Tools/Agent/cpp-rules.cjs format [--base <rev>]   clang-format on lines changed since <rev> (default HEAD)
 

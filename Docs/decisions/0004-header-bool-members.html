@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+number: 4
+date: 2026-10-06
+title: "헤더의 불리언 멤버 타입"
+topic: "불리언 타입"
+status: "유효"
+summary: "헤더의 불리언 멤버 변수만 `uint8`을 사용한다. 함수 반환값·매개변수와 `.cpp` 지역 변수는 `bool`을 유지한다"
+owners: "[Coding](../Coding.html)"
+---
+-->
+<title>2026-10-06 — 결정 4: 헤더의 불리언 멤버 타입</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="2026-10-06--결정-4-헤더의-불리언-멤버-타입">2026-10-06 — 결정 4: 헤더의 불리언 멤버 타입</h1>
+<h3 id="배경">배경</h3>
+<p>사용자는 멀티플레이 기본 흐름 구현을 준비하면서 헤더의 불리언 선언에 <code>uint8</code>을 사용하고 문서에 명시하라고 지시했다. 이후 적용 범위를 멤버 변수로 한정했으며, <code>.cpp</code>의 지역 변수에는 <code>bool</code>을 허용했다.</p>
+<h3 id="결정">결정</h3>
+<p>헤더의 클래스·구조체 불리언 멤버 변수만 <code>uint8</code>을 사용한다. 함수 반환값·매개변수와 <code>.cpp</code> 지역 변수는 <code>bool</code>을 유지한다. 엔진 오버라이드와 외부 인터페이스의 함수 시그니처도 원래 타입을 유지한다. 규칙 정본은 <a href="../Coding.html">Coding</a>이다.</p>
+<h3 id="트레이드오프">트레이드오프</h3>
+<p>모든 위치에서 <code>bool</code>을 사용하는 대안보다 멤버 저장 타입과 함수 인터페이스를 구분한다. <code>uint8</code>은 정수 타입이므로 불리언 멤버에 저장하는 값을 0 또는 1로 제한해야 한다.</p>
+</main></body></html>

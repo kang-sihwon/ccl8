@@ -22,8 +22,8 @@ const MAX_TEXT_BYTES = 4e6;
 const CODE = /\.(html|js|mjs|css)$/;
 // 뷰어가 불러오는 자원이다. .html은 이동 링크라서 의존으로 세지 않는다.
 const RESOURCE = /["'`(]((?:\.{1,2}\/|[A-Za-z0-9_])[A-Za-z0-9_./ -]*\.(?:png|jpe?g|webp|svg|json|js|css|gif|txt|csv|bin|zip))(?=["'`)?#])/g;
-// 경로 이동 때 다시 쓸 문자열이다. 따옴표, 괄호, = 뒤에 오는 상대 경로를 찾는다.
-const PATH_TOKEN = /(["'`(=])((?:\.{1,2}\/|[A-Za-z0-9_])[A-Za-z0-9_./-]*\.(?:png|jpe?g|webp|svg|json|js|css|html|md))(?=["'`)?#\s])/g;
+// 경로 이동 때 다시 쓸 문자열이다. 따옴표, 괄호, =, 태그 끝(>) 뒤에 오는 경로를 찾는다.
+const PATH_TOKEN = /(["'`(=>])((?:\.{1,2}\/|[A-Za-z0-9_])[A-Za-z0-9_./-]*\.(?:png|jpe?g|webp|svg|json|js|css|html|md))(?=["'`)?#\s<])/g;
 
 const posix = file => file.split(path.sep).join('/');
 
@@ -94,9 +94,12 @@ function relink(root, moves, write) {
     const text = fs.readFileSync(path.join(root, file), 'utf8');
     let count = 0;
     const out = text.replace(PATH_TOKEN, (all, lead, token) => {
-      const resolved = resolveTarget(file, token);
+      // 저장소 루트 기준으로 쓴 `Docs/…` 경로는 루트 기준 그대로 고친다.
+      const rooted = token.startsWith('Docs/') && moves.has(path.posix.normalize(token));
+      const resolved = rooted ? path.posix.normalize(token) : resolveTarget(file, token);
       if (!resolved || !moves.has(resolved)) return all;
       count++;
+      if (rooted) return `${lead}${moves.get(resolved)}`;
       let next = path.posix.relative(path.posix.dirname(file), moves.get(resolved));
       if (token.startsWith('./') && !next.startsWith('.')) next = `./${next}`;
       return `${lead}${next}`;

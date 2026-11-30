@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>벨레스 첫 장 공간·운영·전투 검증 설계</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="벨레스-첫-장-공간운영전투-검증-설계">벨레스 첫 장 공간·운영·전투 검증 설계</h1>
+<p>2026-11-15 사용자 승인으로 VD01-VD06과 공통 경계를 <a href="../../../decisions/0062-veles-validation-design-adoption.html">결정 62</a>·<a href="../../Scenario.html#벨레스-첫-장의-공간운영전투-검증-기준">Scenario</a>에 반영했다. 이 채택 범위는 <code>CLOSED</code>다. <a href="../../Reviews/2026-11-16-adoption-summary.html#결정-62">반영 독립 검토</a>는 PASS이며 잔여 지적은 없다. VDA01-VDA02·VDH01-VDH06과 아래 원문·도안·좌표·수치는 보존한다. SP·GX·WC·OP 및 상세 표·실행용 가정 전체는 일괄 정본화하지 않았고 실제 GX·WC 검사는 모두 미실행이다. 아래 후보·미채택·다음 선택 표현은 작성 당시 기록이다.</p>
+<p><strong>첫 검증은 동쪽 진입·지하 작업실·수원 공동·같은 길 귀환·마을 인수·출항을 잇는 제한된 범위로 잡는다.</strong> 공간은 기존 참조에서 시작하고, 경로·무기·재고 조건을 바꾸며 PR01-PR07이 실제로 성립하는지 판정할 명세를 만든다. 같은 길 왕복은 첫 비교 사례이며 필수 귀환로가 아니다.</p>
+<p>2026-11-15 요청한 <a href="../../WorkGroups/next-workgroups.html">NG06</a>의 설계 묶음이다. 상태는 <code>DISCUSSION</code>이며 <a href="../../Reviews/2026-11-15-veles-validation-design-review.html">독립 검토</a>는 PASS, 잔여 지적 없음이다. <a href="../../../decisions/0061-veles-progression-resume-adoption.html">결정 61</a>의 PR01-PR07·공통 경계와 앞선 확정을 입력으로 쓴다. 새 검증 범위·순서·표현인 VD01-VD06은 미채택 후보다. 실제 UE 구현·실행, 이미지 생성, 지도·좌표·수치 변경은 하지 않았다.</p>
+<h2 id="읽는-순서">읽는 순서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>읽는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="2026-11-15-veles-validation-design/spatial.html">참조와 공간 제약</a></td>
+<td>도안별 역할·기준점·지상과 지하·측정할 치수·배치 변경의 필요를 구분할 때</td>
+</tr>
+<tr>
+<td><a href="2026-11-15-veles-validation-design/tests.html">통행·전투 검사 명세</a></td>
+<td>경로별 시작·행동·관찰·실패 기준과 무기별 도달성·공격 창을 검사할 때</td>
+</tr>
+<tr>
+<td><a href="2026-11-15-veles-validation-design/operations.html">운영·성장 입력</a></td>
+<td>현재 재고·소모·운반·시간·재작업·장비·경험치의 가정과 판정 불가를 찾을 때</td>
+</tr>
+<tr>
+<td><a href="2026-11-15-veles-validation-design/handoff.html">최소 제작과 실행 인계</a></td>
+<td>후속 제작에서 필요한 범위·계측·실행 순서·증거와 미결을 고를 때</td>
+</tr>
+<tr>
+<td><a href="2026-11-15-veles-validation-design/options.html">추천·대안·보류</a></td>
+<td>VD01-VD06·공통 경계와 VDA·VDH를 비교하고 NG04·NG07·별도 제작으로 넘길 때</td>
+</tr>
+</tbody>
+</table>
+<p>문서에서 정한 기대 결과는 실행 결과가 아니다. 이번에 수행한 것은 원문 대조, 기준점 일치·평면 참조 길이 계산, 검증 명세 작성과 독립 검토다. 실제 검사 GX01-GX12·WC01-WC06은 전부 <strong>미실행</strong>이다. 문서 검토 PASS를 개별 검사 통과란에 옮기지 않는다.</p>
+<p>원문·대안·보류·도안·좌표·수치는 보존한다. <a href="2026-11-15-veles-validation-design/source-audit.json">입력 대조 기록</a>은 읽은 원천의 해시와 제한된 계산을 남기며 새 지리 정본이나 새 원천 데이터가 아니다. 실제 무기 목록·치수·자원량이 비어 있으면 그 검사 결과도 미확인으로 남긴다. 질문 목록만 남기는 대신 각 미결이 어느 검사·판정을 막고 무엇을 측정해야 하는지 아래 명세에 연결했다.</p>
+</main></body></html>
