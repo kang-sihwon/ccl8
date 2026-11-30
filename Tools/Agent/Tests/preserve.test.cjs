@@ -72,3 +72,9 @@ test('an HTML rewrite still reports what it dropped', () => {
   const fresh = [{ path: 'Docs/A.html', text: '<p><a href="B.html#다른">B</a></p><script>"결정 12 120ms"</script>\n' }];
   assert.deepEqual(compare(old, fresh).map(item => `${item.category} ${item.token}`), ['decision 결정 12', 'number 120ms', 'link Docs/B.md#절']);
 });
+
+test('ordered list numbers count as kept in an HTML rewrite', () => {
+  const old = [{ path: 'Docs/A.md', text: '1. 첫째\n2. 둘째\n   1. 안쪽\n3. 셋째\n' }];
+  const fresh = [{ path: 'Docs/A.html', text: '<ol>\n<li>첫째</li>\n<li>둘째\n<ol>\n<li>안쪽</li>\n</ol>\n</li>\n<li>셋째</li>\n</ol>\n' }];
+  assert.deepEqual(compare(old, fresh), []);
+});

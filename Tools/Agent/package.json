@@ -1,0 +1,9 @@
+{
+  "name": "ccl8-agent-tools",
+  "private": true,
+  "description": "Node tools for ccl8 agent checks and the 결정 79 Docs HTML conversion",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "markdown-it": "15.0.3"
+  }
+}

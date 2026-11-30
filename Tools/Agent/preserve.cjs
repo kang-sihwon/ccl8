@@ -38,7 +38,16 @@ function linkKey(docPath, target, renames) {
 /** Rewrites an HTML document as Markdown-like lines so extract() compares the same tokens. */
 function htmlToText(text) {
   const attr = (tag, name) => decodeEntities(tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'))?.slice(1).find(value => value !== undefined) ?? '');
-  return decodeEntities(text
+  // 번호 목록의 번호는 Markdown에서 글자였으므로 <ol>의 항목에 번호를 다시 붙인다. 안쪽 목록부터 푼다.
+  let numbered = text;
+  for (let previous = null; previous !== numbered;) {
+    previous = numbered;
+    numbered = numbered.replace(/<ol\b([^>]*)>((?:(?!<ol\b)[\s\S])*?)<\/ol\s*>/i, (all, attrs, inner) => {
+      let number = Number(attr(attrs, 'start') || 1);
+      return `<ul>${inner.replace(/<li\b[^>]*>/gi, () => `<li>${number++}. `)}</ul>`;
+    });
+  }
+  return decodeEntities(numbered
     .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
     // 주석은 지우지 않는다. HTML 결정의 머리말이 주석 안에 있다.
     .replace(/<!--|-->/g, '\n')

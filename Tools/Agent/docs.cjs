@@ -72,19 +72,28 @@ function slug(heading) {
   return plain.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, '').replace(/ /g, '-');
 }
 
-/** Collects the anchors of a Markdown document: heading slugs and explicit `<a id>` targets. */
-function anchors(text) {
+/** Maps each ATX heading's zero-based line to the anchor GitHub gives it, numbering repeats. */
+function headingIds(text) {
   const seen = new Map();
-  const result = new Set();
-  for (const line of proseLines(text)) {
-    for (const [, id] of line.matchAll(/<a\s+(?:id|name)="([^"]+)"/g)) result.add(id);
+  const result = new Map();
+  proseLines(text).forEach((line, index) => {
     const match = line.match(HEADING);
-    if (!match) continue;
+    if (!match) return;
     const base = slug(match[1]);
     const count = seen.get(base) ?? 0;
     seen.set(base, count + 1);
-    result.add(count ? `${base}-${count}` : base);
+    result.set(index, count ? `${base}-${count}` : base);
+  });
+  return result;
+}
+
+/** Collects the anchors of a Markdown document: heading slugs and explicit `<a id>` targets. */
+function anchors(text) {
+  const result = new Set();
+  for (const line of proseLines(text)) {
+    for (const [, id] of line.matchAll(/<a\s+(?:id|name)="([^"]+)"/g)) result.add(id);
   }
+  for (const id of headingIds(text).values()) result.add(id);
   return result;
 }
 
@@ -219,4 +228,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2), ROOT);
 }
 
-module.exports = { anchors, htmlAnchors, linksOf, slug, checkRepository, main };
+module.exports = { anchors, headingIds, htmlAnchors, linksOf, slug, checkRepository, main };

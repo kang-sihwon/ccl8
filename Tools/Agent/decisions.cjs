@@ -73,7 +73,9 @@ function loadDecisions(root) {
     if (fields.status && !STATUSES.has(fields.status)) findings.push(`${file}: status "${fields.status}" is not one of ${[...STATUSES].join(', ')}`);
     const title = `${fields.date} — 결정 ${number}: ${fields.title}`;
     const heading = isHtml ? `<h1>${title}</h1>` : `# ${title}`;
-    if (!(isHtml ? text.includes(heading) : text.split(/\r?\n/).includes(heading))) findings.push(`${file}: heading "${heading}" is missing`);
+    // 변환한 결정의 <h1>에는 앵커 id가 붙는다. 속성은 허용하고 제목 글자만 맞춘다.
+    const htmlHeading = new RegExp(`<h1(?:\\s[^>]*)?>${escapeHtml(title).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`);
+    if (!(isHtml ? htmlHeading.test(text) : text.split(/\r?\n/).includes(heading))) findings.push(`${file}: heading "${heading}" is missing`);
     const relations = Object.fromEntries(RELATIONS.map(([key]) => [key, numberList(fields[key])]));
     decisions.push({ ...fields, number, file: name, relations });
   }
