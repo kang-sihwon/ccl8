@@ -2,7 +2,7 @@
   "date": "2026-11-09",
   "status": "approved_final_visual_reference",
   "approved_date": "2026-11-09",
-  "approval_decision": "Docs/decisions/0046-unified-map-v2-adoption.md",
+  "approval_decision": "Docs/decisions/0046-unified-map-v2-adoption.html",
   "artifacts": [
     {
       "source": "output/imagegen/map-unified-20261109/veles-map-ui-unified-v2.png",

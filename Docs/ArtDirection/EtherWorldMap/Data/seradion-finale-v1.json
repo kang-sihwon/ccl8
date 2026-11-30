@@ -3,14 +3,14 @@
   "coordinate_system": "SE-P01 metres north +Y; no world georeference",
   "sources_sha256": {
     "Docs/ArtDirection/EtherWorldMap/Data/seradion-return-g6-v1.json": "70db07dac1d448a5dae77be54ece0b71775f52848ed5295b27655d78c93802b5",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/story-and-handoffs.md": "5bdd7d76e9c69c18b7f54c7084a6301ef8a14fa23c81679b6e34c7e138b2d76e",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/supply-and-gates.md": "8a6e844b2c8c57dbbcd14a828694cd4c1bcb617e371e80287e3658d9891c8b75",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/spaces-and-approach.md": "9925f13a12e90259f1b7ede1ba7234cf3e3b21eec9a5c2411655f580e919b4de",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/continent-arcs.md": "0af6e0b3fc5bc48e397e4ce08004824aab3611f09ca4a2760458f4f5ababda17",
-    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.md": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
-    "Docs/Narrative/World.md": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
-    "Docs/Narrative/Scenario.md": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/story-and-handoffs.html": "5bdd7d76e9c69c18b7f54c7084a6301ef8a14fa23c81679b6e34c7e138b2d76e",
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/supply-and-gates.html": "8a6e844b2c8c57dbbcd14a828694cd4c1bcb617e371e80287e3658d9891c8b75",
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-12-seradion-return-g6/spaces-and-approach.html": "9925f13a12e90259f1b7ede1ba7234cf3e3b21eec9a5c2411655f580e919b4de",
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/continent-arcs.html": "0af6e0b3fc5bc48e397e4ce08004824aab3611f09ca4a2760458f4f5ababda17",
+    "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.html": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
+    "Docs/Narrative/World.html": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
+    "Docs/Narrative/Scenario.html": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
   },
   "inherited": {
     "status": "design_candidate_not_canon",
@@ -21,23 +21,23 @@
       "Docs/ArtDirection/EtherWorldMap/Data/seradion-polar-departure-v1.json": "4cd305f538e21c8d4281d730278fbd36a70b7171c7cfe3d0ae636e7af5b47dc9",
       "Docs/ArtDirection/EtherWorldMap/Data/seradion-arrival-v1.json": "6e4a80ea07053e5b90221e88f52a8605cc09bcec5bf515d85f6d818f58296448",
       "Docs/ArtDirection/EtherWorldMap/Data/seradion-forest-v1.json": "424f14cbfebcee13ee8d7efe498ab7103073d9d1c3a7c71aeff2dc42bfd6e6b9",
-      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
-      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.md": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
-      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.md": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
-      "Docs/Narrative/World.md": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
-      "Docs/Narrative/Scenario.md": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
+      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
+      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.html": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
+      "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.html": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
+      "Docs/Narrative/World.html": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
+      "Docs/Narrative/Scenario.html": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
     },
     "preserved_waterworks": {
       "status": "design_candidate_not_canon",
       "coordinate_system": "SE-P01 north +Y, metres, local candidate",
       "sources_sha256": {
         "Docs/ArtDirection/EtherWorldMap/Data/seradion-forest-v1.json": "424f14cbfebcee13ee8d7efe498ab7103073d9d1c3a7c71aeff2dc42bfd6e6b9",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.md": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/continent-arcs.md": "0af6e0b3fc5bc48e397e4ce08004824aab3611f09ca4a2760458f4f5ababda17",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.md": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
-        "Docs/Narrative/World.md": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
-        "Docs/Narrative/Scenario.md": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.html": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/continent-arcs.html": "0af6e0b3fc5bc48e397e4ce08004824aab3611f09ca4a2760458f4f5ababda17",
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.html": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
+        "Docs/Narrative/World.html": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
+        "Docs/Narrative/Scenario.html": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
       },
       "anchors": [
         {
@@ -904,11 +904,11 @@
       "sources_sha256": {
         "Docs/ArtDirection/EtherWorldMap/Data/seradion-waterworks-v1.json": "55f527398f31c3e26addec08beb18bb35773889007cf1c7e919d2eb358fff22c",
         "Docs/ArtDirection/EtherWorldMap/Data/seradion-arrival-v1.json": "6e4a80ea07053e5b90221e88f52a8605cc09bcec5bf515d85f6d818f58296448",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.md": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
-        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.md": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
-        "Docs/Narrative/World.md": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
-        "Docs/Narrative/Scenario.md": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-five-continent-mainline/routes-and-unlocks.html": "b209df5b3c6d131a886e3269340d072d044a022ee389daf1fbc88de8bf1c3d35",
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa",
+        "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/variant-distribution.html": "a4ccc8ac9fdb937b1d637251bb78ce55eccde0a201753189b238a36d116c64e9",
+        "Docs/Narrative/World.html": "020bed8d29fd25ac5c8a4346f6076426e52aff1335f52de4f1e6d7d7b38cde28",
+        "Docs/Narrative/Scenario.html": "55a8eb1da2a818d4c606d82e6d4fd2163458de96d22f27a340dda23b3c427e13"
       },
       "nodes": [
         {

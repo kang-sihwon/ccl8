@@ -4,23 +4,23 @@
   "date": "2026-11-15",
   "sources": [
     {
-      "path": "Docs/Narrative/Scenario.md",
+      "path": "Docs/Narrative/Scenario.html",
       "sha256": "96a9870ecc23c29232ab7cdad1e99c25350129ee48d9e5460236c23a22947723"
     },
     {
-      "path": "Docs/Narrative/World.md",
+      "path": "Docs/Narrative/World.html",
       "sha256": "711bf76ac7d417d51baadbd4a476e91367913944be35da83df86fe7af2392346"
     },
     {
-      "path": "Docs/decisions/0061-veles-progression-resume-adoption.md",
+      "path": "Docs/decisions/0061-veles-progression-resume-adoption.html",
       "sha256": "3e0967470b457bb3d87a1aab502d519fb7f804d57b0d7f6b38deeeea52d1c9f2"
     },
     {
-      "path": "Docs/decisions/0037-unrestricted-protagonist-weapons.md",
+      "path": "Docs/decisions/0037-unrestricted-protagonist-weapons.html",
       "sha256": "83f6fee7bc2cf691e1d30a3167222876390df42e1baaf123e3ad319b3070369b"
     },
     {
-      "path": "Docs/ArtDirection/EtherWorldMap/IgnisSharedTerrain.md",
+      "path": "Docs/ArtDirection/EtherWorldMap/IgnisSharedTerrain.html",
       "sha256": "c6e8b7bc0f5bc828bd063445d60595d4651b69aa9c9df4a4be9c3dad3061bcbd"
     },
     {
@@ -60,39 +60,39 @@
       "sha256": "d7b206c984525d17e001bf133372e3607995d93a7d2fd25e4d6d5b256025febc"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/conditions.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/conditions.html",
       "sha256": "df6055428e99456d8c463df59d73b2c09c37b50062fd51a08e0035919a209633"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/cases.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/cases.html",
       "sha256": "e85607c7d835b3458e2f8b5b96364bb9dbb7563ba83145507a6abcf57f838c0b"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/resume.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/resume.html",
       "sha256": "db6403071c2eaa4112165eacae06fbbff16741264855c58dcbee2e6a7465d010"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/options.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/options.html",
       "sha256": "1d5f07b57844378b6ee0211b84b401551331badc4fcceecf42ee938f88a7d4b3"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html",
       "sha256": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-09-ignis-journey-continuity/s1-variants.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-09-ignis-journey-continuity/s1-variants.html",
       "sha256": "fc1184c4cfb3cd01705ec7bee771444d5c6e746d963e033b35c402a0586d1865"
     },
     {
-      "path": "Docs/GameDesign.md",
+      "path": "Docs/GameDesign.html",
       "sha256": "95b1a12cd4dd3a26e06c4c3ce851133d42cb90704c3599f463d710b1ab3b1587"
     },
     {
-      "path": "Docs/CombatFoundation/Actions.md",
+      "path": "Docs/CombatFoundation/Actions.html",
       "sha256": "1e04e873ade1f00b29f67e1e98a17173f212fdc262dcb426f7746d756bd3ed52"
     },
     {
-      "path": "Docs/ProgressionFoundation/Equipment.md",
+      "path": "Docs/ProgressionFoundation/Equipment.html",
       "sha256": "631b1087b5a781a946936f478d554d41d9850573c5f411c8506c1481f34bd5b0"
     }
   ],

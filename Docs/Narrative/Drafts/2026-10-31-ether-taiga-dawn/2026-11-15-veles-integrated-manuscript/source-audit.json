@@ -5,22 +5,22 @@
   "scope": "NG07 manuscript, differences, information and voice review. Retained references are preservation checks, not renewed geography or code verification.",
   "sources": [
     {
-      "path": "Docs/Narrative/Scenario.md",
+      "path": "Docs/Narrative/Scenario.html",
       "role": "ng07_input",
       "sha256": "0b7e63cc29d975bbd47740c270077c278f19539a5d2c99d7373595f270ea140a"
     },
     {
-      "path": "Docs/Narrative/World.md",
+      "path": "Docs/Narrative/World.html",
       "role": "ng07_input",
       "sha256": "711bf76ac7d417d51baadbd4a476e91367913944be35da83df86fe7af2392346"
     },
     {
-      "path": "Docs/decisions/0061-veles-progression-resume-adoption.md",
+      "path": "Docs/decisions/0061-veles-progression-resume-adoption.html",
       "role": "ng07_input",
       "sha256": "3e0967470b457bb3d87a1aab502d519fb7f804d57b0d7f6b38deeeea52d1c9f2"
     },
     {
-      "path": "Docs/decisions/0062-veles-validation-design-adoption.md",
+      "path": "Docs/decisions/0062-veles-validation-design-adoption.html",
       "role": "ng07_input",
       "sha256": "ef4171c8abdcdc93f444b69c114e41ce9355bd992f36330223eaa0597976d7a1"
     },
@@ -30,12 +30,12 @@
       "sha256": "f4623d2ce19dc4f6627dd63a7f03eea9bb4a43fe5c9c2f6235055a9739fcfaac"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-14-veles-opening-scenes.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-14-veles-opening-scenes.html",
       "role": "ng07_input",
       "sha256": "a1c958b9e947fca6b1bbd1b5b25acc25db4792efb77c340f226bffd193f3efc8"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-14-veles-information-access.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-14-veles-information-access.html",
       "role": "ng07_input",
       "sha256": "bb83a455aa0851339badb46f6c16e8b067a3018e7985280682dd3557d6affa6a"
     },
@@ -50,37 +50,37 @@
       "sha256": "d7b206c984525d17e001bf133372e3607995d93a7d2fd25e4d6d5b256025febc"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/cases.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/cases.html",
       "role": "ng07_input",
       "sha256": "e85607c7d835b3458e2f8b5b96364bb9dbb7563ba83145507a6abcf57f838c0b"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/conditions.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/conditions.html",
       "role": "ng07_input",
       "sha256": "df6055428e99456d8c463df59d73b2c09c37b50062fd51a08e0035919a209633"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/spatial.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/spatial.html",
       "role": "ng07_input",
       "sha256": "c12cd9ce70b1983627d383cbee4291add3c91dcc7834216f49cccee9e610e5f3"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/operations.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/operations.html",
       "role": "ng07_input",
       "sha256": "c1ab2b228de168e9237ea3dae161e674f130baa3b8d3d7d340dbb0722fdc7d0d"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/options.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design/options.html",
       "role": "ng07_input",
       "sha256": "a0e5465cdafc636894328aea094cd536c65604ce616e7a57d0db2784431dafa1"
     },
     {
-      "path": "Docs/decisions/0037-unrestricted-protagonist-weapons.md",
+      "path": "Docs/decisions/0037-unrestricted-protagonist-weapons.html",
       "role": "retained_reference_from_ng06",
       "sha256": "83f6fee7bc2cf691e1d30a3167222876390df42e1baaf123e3ad319b3070369b"
     },
     {
-      "path": "Docs/ArtDirection/EtherWorldMap/IgnisSharedTerrain.md",
+      "path": "Docs/ArtDirection/EtherWorldMap/IgnisSharedTerrain.html",
       "role": "retained_reference_from_ng06",
       "sha256": "c6e8b7bc0f5bc828bd063445d60595d4651b69aa9c9df4a4be9c3dad3061bcbd"
     },
@@ -120,37 +120,37 @@
       "sha256": "da702bfa115887f94c510c66a49e458003070893aa32dd4397ae19247fa872c4"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/resume.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/resume.html",
       "role": "retained_reference_from_ng06",
       "sha256": "db6403071c2eaa4112165eacae06fbbff16741264855c58dcbee2e6a7465d010"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/options.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-progression-resume/options.html",
       "role": "retained_reference_from_ng06",
       "sha256": "1d5f07b57844378b6ee0211b84b401551331badc4fcceecf42ee938f88a7d4b3"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-08-world-distribution-and-leveling/progression.html",
       "role": "retained_reference_from_ng06",
       "sha256": "a847c8417b972d74f4672a22067206827025f666f5daf39896cb8a73007450aa"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-09-ignis-journey-continuity/s1-variants.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-09-ignis-journey-continuity/s1-variants.html",
       "role": "retained_reference_from_ng06",
       "sha256": "fc1184c4cfb3cd01705ec7bee771444d5c6e746d963e033b35c402a0586d1865"
     },
     {
-      "path": "Docs/GameDesign.md",
+      "path": "Docs/GameDesign.html",
       "role": "retained_reference_from_ng06",
       "sha256": "95b1a12cd4dd3a26e06c4c3ce851133d42cb90704c3599f463d710b1ab3b1587"
     },
     {
-      "path": "Docs/CombatFoundation/Actions.md",
+      "path": "Docs/CombatFoundation/Actions.html",
       "role": "retained_reference_from_ng06",
       "sha256": "1e04e873ade1f00b29f67e1e98a17173f212fdc262dcb426f7746d756bd3ed52"
     },
     {
-      "path": "Docs/ProgressionFoundation/Equipment.md",
+      "path": "Docs/ProgressionFoundation/Equipment.html",
       "role": "retained_reference_from_ng06",
       "sha256": "631b1087b5a781a946936f478d554d41d9850573c5f411c8506c1481f34bd5b0"
     },
@@ -160,7 +160,7 @@
       "sha256": "aeae0364146bb201fa106af98802c34e399e986bce689280a438f9e288006093"
     },
     {
-      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design.md",
+      "path": "Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-15-veles-validation-design.html",
       "role": "retained_reference_from_ng06",
       "sha256": "b9ef9f0988f029d2dc9ff9e8a1cedb6ed7bd421a39fd15992fb852368841a94a"
     }
