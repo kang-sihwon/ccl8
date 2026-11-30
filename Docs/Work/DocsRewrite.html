@@ -27,8 +27,8 @@
 <tr><td>도구</td><td><code>docs.cjs</code>, <code>decisions.cjs</code>, <code>preserve.cjs</code>, Graphify 수집의 HTML 대응과 정리 도구 <code>docs-cleanup.cjs</code></td><td>완료</td></tr>
 <tr><td>삭제</td><td>A 묶음, 지도 B 묶음, 서사 N1, 따로 확인한 C1·C2</td><td>완료. 2026-11-30 사용자가 확인한 파일을 지우고 <a href="../RemovedFiles.html">지운 파일 색인</a>에 적었다. 서사 채택 근거 101개는 결정 49~65의 보존 조항에 따라 남긴다</td></tr>
 <tr><td>1</td><td>옛 판 이름의 부품 폴더 6개를 쓰는 뷰어로 옮긴다</td><td>완료. 두 뷰어를 로컬 서버에서 다시 열어 확인했다</td></tr>
-<tr><td>4</td><td>변환기 <code>md2html.cjs</code>를 만들고 샘플 5개로 시험한다</td><td>미착수. markdown-it 설치는 2026-11-30 사용자가 승인했다</td></tr>
-<tr><td>5</td><td>영역별로 내용을 정리한다. md 상태로 하고 영역마다 커밋한다</td><td>미착수</td></tr>
+<tr><td>4</td><td>변환기 <code>md2html.cjs</code>를 만들고 샘플 5개로 시험한다</td><td>완료. 샘플 5개에서 내용·앵커 손실 0건</td></tr>
+<tr><td>5</td><td>영역별로 내용을 정리한다. md 상태로 하고 영역마다 커밋한다</td><td>완료. 대응표에 영역별 처리를 적었다</td></tr>
 <tr><td>6</td><td>남은 md를 HTML로 일괄 변환하고 Docs 안팎의 링크를 다시 쓴다. 한 커밋으로 한다</td><td>미착수</td></tr>
 <tr><td>7</td><td>검사, 뷰어 확인, push, 작업 지도 마감</td><td>미착수</td></tr>
 </table>
@@ -51,20 +51,22 @@
 <tr><td><code>VelesVillageOptions-2026-11-25</code>의 10안과 비교 페이지</td><td>삭제</td><td><a href="../RemovedFiles.html#c1-벨레스-마을-콘셉트-10안">지운 파일 색인 C1</a>. 채택한 파노라마·조감도는 남기고 <code>ArtDirection.md</code> 미정 절을 고쳤다</td></tr>
 <tr><td>Megascans 보류·제외 자산 이미지 1,362개</td><td>삭제</td><td><a href="../RemovedFiles.html#c2-megascans-보류와-제외-자산-이미지">지운 파일 색인 C2</a>. 검토 페이지의 썸네일 1,339개는 고정 링크로 바꿨다</td></tr>
 <tr><td><code>Work/VelesBlockout.md</code> 1~22행(범위·완료 조건·도로 통합 기준)</td><td>삭제</td><td>2026-11-24 리셋으로 지운 <code>/Game/Maps/VelesBlockout</code>의 기준이다. 문서 머리를 현재 레벨 안내로 바꾸고 리셋 전 기록의 고정 링크로 대신한다</td></tr>
-<tr><td><code>Work/MegascansReview.md</code></td><td>합침</td><td>끝난 조사의 지도다. 선별 기준, B안 묶음 구성, 검증 범위, 적용 경계를 <a href="../ArtDirection/QuixelMegascansReview.md#검증-범위와-이미지-보관">소유 문서</a>로 옮겼다. 파일 삭제는 확인을 받는다</td></tr>
-<tr><td><code>EtherWorldMap/WorldSectorPlan.md</code>, <code>EtherWorldMap/IgnisConnectedAtlas.md</code></td><td>합침</td><td><a href="../ArtDirection/EtherWorldMap/IgnisSettlementDetails.md">정착지 상세 도안</a>의 세계 격자·대륙 배경 L0·관리도시 M01·이전 지도집 v1 절로 옮겼다. 옛 뷰어와 미리보기·검사 기록으로 가는 고정 링크와 지도집 v1의 화면 크기 수치는 옮기지 않았다. 파일 삭제는 확인을 받는다</td></tr>
+<tr><td><code>Work/MegascansReview.md</code></td><td>합침</td><td>끝난 조사의 지도다. 선별 기준, B안 묶음 구성, 검증 범위, 적용 경계를 <a href="../ArtDirection/QuixelMegascansReview.md#검증-범위와-이미지-보관">소유 문서</a>로 옮겼다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
+<tr><td><code>EtherWorldMap/WorldSectorPlan.md</code>, <code>EtherWorldMap/IgnisConnectedAtlas.md</code></td><td>합침</td><td><a href="../ArtDirection/EtherWorldMap/IgnisSettlementDetails.md">정착지 상세 도안</a>의 세계 격자·대륙 배경 L0·관리도시 M01·이전 지도집 v1 절로 옮겼다. 옛 뷰어와 미리보기·검사 기록으로 가는 고정 링크와 지도집 v1의 화면 크기 수치는 옮기지 않았다. 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m1-다른-문서로-합친-문서">M1</a>)</td></tr>
 <tr><td><code>EtherWorldMap/MapPresentation.md</code>의 이전 v1 절</td><td>줄임</td><td>지금도 쓰는 사실(아핀 변환, 해안 꼭짓점 32,129개·오차 0)과 다음 지도 절차만 남기고 기준 커밋의 고정 링크로 대신한다</td></tr>
 <tr><td><code>EtherWorldMap/IgnisSharedTerrain.md</code>의 v2~v4 절</td><td>줄임</td><td>판마다 한 문장과 고정 링크로 줄였다. 현행 v5와 좌표 원본 v1 절은 유지한다</td></tr>
 <tr><td><code>ArtDirection/VelesResidents-2026-11-26</code></td><td>새 문서</td><td>루트 <code>index.html</code>을 만들어 세브린·15명·표정집·16인 시트를 잇고 <code>ArtDirection.md</code>에 등록했다</td></tr>
 <tr><td>MedievalDwellings·VelesVillageReferences의 <code>README.md</code>와 <code>index.html</code></td><td>유지</td><td>README 문장 가운데 갤러리에 같은 문장이 있는 비율이 6~7%다. README는 해설, index는 사진 비교라 역할이 다르다</td></tr>
 <tr><td>실험장·<code>Campaign</code> 맵을 말하는 상위 문서 10개</td><td>줄임</td><td>2026-11-30 사용자는 실험장을 필요할 때 다시 만들기로 했다. <a href="../EnvironmentPlan.md#맵-리셋-이후">맵 리셋 이후</a>가 지운 맵 21개와 코드가 남아 있다는 사실을 소유하고, 다른 상위 문서 9개는 한 줄로 가리킨다. 하위 문서의 맵 기반 검증 기록은 그때의 증거라 고치지 않는다</td></tr>
-<tr><td><code>Ecology/Behavior.md</code>, <code>Ecology/Food.md</code>, <code>SessionFoundation/PlayerRestore.md</code>, <code>EnvironmentPlan/Stages0to3.md</code>, <code>ConceptImageToolTest/Prompts.md</code></td><td>합침</td><td>표만 있던 안내 문서다. 표 행을 상위 문서 표로 옮겼다(결정 79의 결정 32 일부 대체). 파일 삭제는 확인을 받는다</td></tr>
+<tr><td><code>Ecology/Behavior.md</code>, <code>Ecology/Food.md</code>, <code>SessionFoundation/PlayerRestore.md</code>, <code>EnvironmentPlan/Stages0to3.md</code>, <code>ConceptImageToolTest/Prompts.md</code></td><td>합침</td><td>표만 있던 안내 문서다. 표 행을 상위 문서 표로 옮기고 2026-11-30 확인을 받아 지웠다(<a href="../RemovedFiles.html#m2-표만-있던-안내-문서">M2</a>)</td></tr>
 <tr><td>VelesNature·MedievalSettlementMapReferences의 README와 갤러리</td><td>유지</td><td>2026-11-30 사용자가 둘 다 남기기로 했다</td></tr>
 <tr><td><code>Learning/</code> 38개</td><td>유지</td><td>각 장은 Git의 특정 코드로 시스템을 읽는 학습 문서다. <code>Learning/README.md</code>에 맵 리셋 안내를 더했다</td></tr>
 <tr><td><code>FrameworkPlan/Stage1</code>~<code>Stage4</code>, <code>ProgressionFoundation/ItemRedesign-2026-11-19.md</code>, <code>AgentToolingResearch/</code>의 조사·평가</td><td>유지</td><td>날짜·단계가 붙은 구현·검토 기록이라 이력 문서다. 결정 79에 따라 원문 그대로 변환한다. 처음 계획의 "완료 기록으로 줄임"은 이력 규칙과 맞지 않아 하지 않았다</td></tr>
 <tr><td>몬스터 분포 문서 5개</td><td>유지</td><td>허브 문서와 각 후보가 모두 <code>2026-11-08-world-distribution-and-leveling.md</code>를 현행으로 가리킨다. <code>expanded-monster-roster.md</code> 39행의 "현행"은 작성 당시 표현이고, 후보 원문은 결정 49~65에 따라 고치지 않는다</td></tr>
 <tr><td><code>Narrative/Workflow.md</code> 기록 위치</td><td>줄임</td><td>새 파일 이름을 <code>.html</code>로 바꾸고, 초안·리뷰 삭제 규칙을 결정 49~65·79에 맞췄다</td></tr>
 <tr><td><code>WritingGuide.md</code> 새 문서의 파일 형식</td><td>보탬</td><td>HTML 문서의 틀, 제목 id, 링크, 결정 머리말, 검사 규칙을 더했다</td></tr>
+<tr><td><code>CodeStructurePlan</code></td><td>유지</td><td>2026-11-30 사용자가 남기기로 했다. 고치지 않은 결함·위험을 <code>Work/README.md</code>의 다음 작업 후보에 올렸다</td></tr>
+<tr><td><code>ConceptImageToolTest</code></td><td>유지</td><td>2026-11-30 사용자가 기록으로 남기기로 했다. 도구를 고르지 않고 끝났다는 상태를 적었다</td></tr>
 <tr><td><code>Work/ItemRedesign.md</code>, <code>Work/VelesBuildingKits.md</code></td><td>유지</td><td>진행 중인 작업의 지도다. 단계 1·2 결과와 미룬 항목은 단계 3·4에서 쓴다</td></tr>
 <tr><td>처음부터 없던 이미지 9개를 가리키던 링크</td><td>삭제</td><td>VelesNature README의 링크 8개와 FantasySettlementScaleReferences의 riverwood 그림 단추를 지우고 출처 문장은 남겼다</td></tr>
 </table>
@@ -72,7 +74,5 @@
 <h2 id="아직-모르는-것">아직 모르는 것</h2>
 <ul>
 <li>markdown-it으로 변환한 표와 목록이 GitHub와 로컬 브라우저에서 읽기 편한지. 샘플로 확인한다.</li>
-<li>Learning 문서 38개 가운데 지운 맵을 전제로 한 장을 갱신할지 그대로 둘지.</li>
-<li>CodeStructurePlan과 ConceptImageToolTest를 유지할지.</li>
 </ul>
 </main></body></html>
