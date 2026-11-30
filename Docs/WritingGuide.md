@@ -8,6 +8,14 @@
 
 `Docs/` 밖에 새로 만드는 문서는 해당 경로와 도구의 형식 규칙을 따른다. 기존 문서를 수정할 때는 현재 파일에서 작업한다.
 
+HTML 문서는 다음 형식을 지킨다. 형식 예는 [Docs 정리 작업 지도](Work/DocsRewrite.html)와 [결정 79](decisions/0079-docs-rewrite-and-cleanup.html)다.
+
+- `<!doctype html>`, `<html lang="ko">`, `<meta charset="utf-8">`, viewport, `<title>`을 두고 본문은 `<main>` 안에 쓴다. 스타일은 짧은 인라인 CSS 하나로 두고 외부 글꼴·스크립트를 불러오지 않는다.
+- 제목에는 GitHub가 Markdown 제목에 붙이는 것과 같은 한글 앵커를 `id`로 단다. 다른 문서가 `문서.html#제목-앵커`로 가리킬 수 있게 하기 위해서다. 기존 md 문서는 `node Tools/Agent/md2html.cjs`로 변환하면 같은 id가 붙는다.
+- 이웃 문서와 그림은 상대 경로로 잇는다. 그림에는 `alt`를 쓴다. 지운 파일은 [지운 파일 색인](RemovedFiles.html)의 기준 커밋 고정 링크로 가리킨다.
+- 결정 파일의 머리말은 HTML 주석 안에 둔다. 형식은 [결정 기록](WritingGuide/DecisionRecords.md)이 소유한다.
+- 작성 뒤 `node Tools/Agent/docs.cjs check`로 링크, 앵커, 문서 지도 도달을 확인한다. 이 검사는 HTML의 정적 링크와 id를 보며, 스크립트가 실행 중에 만드는 링크와 id는 보지 않는다.
+
 ## 모바일 원격 열람
 
 휴대폰에서 원격으로 열 HTML 문서를 안내할 때는 GitHub에 올라간 파일의 HTTPS 링크를 답변에 넣는다. 주소는 `https://github.com/kang-sihwon/ccl8/blob/<브랜치 또는 커밋>/<저장소 기준 경로>` 형식으로 만들고, 링크 이름에는 문서 제목과 ‘GitHub 원본’을 표시한다. 전달할 버전이 아직 로컬에만 있으면 원격 반영 전이라고 알린다.
