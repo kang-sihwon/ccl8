@@ -7,11 +7,11 @@
 | 문서·데이터 | 읽는 때 |
 |---|---|
 | [도구별 용도](2026-11-04-jenova-resources/tools.md) | 서로 다른 도구 433개의 이름·용도·출처를 비교할 때 |
-| [전체 목록 CSV](2026-11-04-jenova-resources/catalog.csv) | 글 2,947개를 제목·분야·용도·날짜로 검색하고 필터링할 때 |
+| [전체 목록 CSV](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 글 2,947개를 제목·분야·용도·날짜로 검색하고 필터링할 때 |
 | [열리지 않는 주소와 이전 주소](2026-11-04-jenova-resources/unavailable-links.md) | HTTP 404 주소 37개와 주소 이동 4개를 확인할 때 |
-| [목록 원자료](2026-11-04-jenova-resources/catalog-source.json) | 목록의 원래 순서·제목·날짜·URL과 종료 상태를 대조할 때 |
-| [글 조회·도구 연결 근거](2026-11-04-jenova-resources/article-links.json) | 글별 HTTP 상태·제목 일치·설명 유무·소제목 수·연결 도구를 확인할 때 |
-| [도구 페이지 조회 근거](2026-11-04-jenova-resources/agent-pages.json) | 도구 주소별 응답 상태·최종 URL·페이지 제목을 확인할 때 |
+| [목록 원자료](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog-source.json) | 목록의 원래 순서·제목·날짜·URL과 종료 상태를 대조할 때 |
+| [글 조회·도구 연결 근거](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/article-links.json) | 글별 HTTP 상태·제목 일치·설명 유무·소제목 수·연결 도구를 확인할 때 |
+| [도구 페이지 조회 근거](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/agent-pages.json) | 도구 주소별 응답 상태·최종 URL·페이지 제목을 확인할 때 |
 
 CSV는 UTF-8 BOM 형식이다. `id`는 공개 목록 순서의 식별자이고 기존 분야별 목록에서 사용한 ID와 같다. `all_agent_urls`에는 해당 글에 연결된 도구 주소 전체가 공백으로 구분되어 있다.
 
@@ -21,26 +21,26 @@ CSV는 UTF-8 BOM 형식이다. `id`는 공개 목록 순서의 식별자이고 �
 
 | 분야별 목록 | 글 수 | 도구 수 | 읽는 때 |
 |---|---:|---:|---|
-| [세계관·지도](2026-11-04-jenova-resources/catalog.csv) | 36 | 6 | 세계·지리·문화·역사·지도 설정을 구상할 때 |
-| [게임 설계·제작](2026-11-04-jenova-resources/catalog.csv) | 93 | 5 | 전투·퀘스트·규칙·카드·퍼즐을 설계할 때 |
-| [역할극·시뮬레이션](2026-11-04-jenova-resources/catalog.csv) | 422 | 10 | 대화형 모험·역할극·시뮬레이션을 찾을 때 |
-| [캐릭터·동반자](2026-11-04-jenova-resources/catalog.csv) | 60 | 2 | 인물 설정·대화·동반자 활용을 찾을 때 |
-| [소설·글쓰기·각본](2026-11-04-jenova-resources/catalog.csv) | 191 | 9 | 소설·대사·각본·시의 구상과 퇴고를 할 때 |
-| [만화·애니메이션](2026-11-04-jenova-resources/catalog.csv) | 165 | 4 | 만화·웹툰·스토리보드의 장면과 컷을 구성할 때 |
-| [이미지·그래픽·브랜드](2026-11-04-jenova-resources/catalog.csv) | 118 | 26 | 이미지·로고·포스터·시각 자료를 만들 때 |
-| [음악·공연](2026-11-04-jenova-resources/catalog.csv) | 38 | 9 | 작곡·가사·공연·음악 학습 자료를 찾을 때 |
-| [언어 학습·번역](2026-11-04-jenova-resources/catalog.csv) | 136 | 42 | 언어별 학습·회화·번역 도구를 비교할 때 |
-| [학습·교육·연구](2026-11-04-jenova-resources/catalog.csv) | 250 | 49 | 교과·시험·입시·학술 조사 자료를 찾을 때 |
-| [개발·데이터·AI 도구](2026-11-04-jenova-resources/catalog.csv) | 215 | 34 | 코딩·데이터·검색·MCP·AI 플랫폼을 다룰 때 |
-| [문서·업무 생산성](2026-11-04-jenova-resources/catalog.csv) | 116 | 12 | 문서·표·발표·메일·업무 정리를 할 때 |
-| [사업·마케팅·커리어](2026-11-04-jenova-resources/catalog.csv) | 186 | 41 | 사업·홍보·판매·인사·취업을 준비할 때 |
-| [재무·투자·시장](2026-11-04-jenova-resources/catalog.csv) | 203 | 25 | 재무·시장·투자 자료의 분석 용도를 찾을 때 |
-| [건강·운동·심리](2026-11-04-jenova-resources/catalog.csv) | 129 | 24 | 건강·운동·영양·심리 관련 정보 용도를 찾을 때 |
-| [관계·가정·자기계발](2026-11-04-jenova-resources/catalog.csv) | 91 | 14 | 관계·가정·대화·생활 습관을 정리할 때 |
-| [점술·종교·성찰](2026-11-04-jenova-resources/catalog.csv) | 207 | 33 | 점술·상징 해석·종교 문헌을 탐색할 때 |
-| [여행·음식·생활·취미](2026-11-04-jenova-resources/catalog.csv) | 245 | 79 | 여행·음식·패션·주거·스포츠·취미를 찾을 때 |
-| [법률·정책·시사](2026-11-04-jenova-resources/catalog.csv) | 45 | 9 | 법률·계약·이민·정치·국방 자료를 찾을 때 |
-| [플랫폼·기타](2026-11-04-jenova-resources/catalog.csv) | 1 | 0 | 위 분야에 포함되지 않는 글을 찾을 때 |
+| [세계관·지도](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 36 | 6 | 세계·지리·문화·역사·지도 설정을 구상할 때 |
+| [게임 설계·제작](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 93 | 5 | 전투·퀘스트·규칙·카드·퍼즐을 설계할 때 |
+| [역할극·시뮬레이션](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 422 | 10 | 대화형 모험·역할극·시뮬레이션을 찾을 때 |
+| [캐릭터·동반자](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 60 | 2 | 인물 설정·대화·동반자 활용을 찾을 때 |
+| [소설·글쓰기·각본](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 191 | 9 | 소설·대사·각본·시의 구상과 퇴고를 할 때 |
+| [만화·애니메이션](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 165 | 4 | 만화·웹툰·스토리보드의 장면과 컷을 구성할 때 |
+| [이미지·그래픽·브랜드](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 118 | 26 | 이미지·로고·포스터·시각 자료를 만들 때 |
+| [음악·공연](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 38 | 9 | 작곡·가사·공연·음악 학습 자료를 찾을 때 |
+| [언어 학습·번역](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 136 | 42 | 언어별 학습·회화·번역 도구를 비교할 때 |
+| [학습·교육·연구](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 250 | 49 | 교과·시험·입시·학술 조사 자료를 찾을 때 |
+| [개발·데이터·AI 도구](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 215 | 34 | 코딩·데이터·검색·MCP·AI 플랫폼을 다룰 때 |
+| [문서·업무 생산성](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 116 | 12 | 문서·표·발표·메일·업무 정리를 할 때 |
+| [사업·마케팅·커리어](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 186 | 41 | 사업·홍보·판매·인사·취업을 준비할 때 |
+| [재무·투자·시장](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 203 | 25 | 재무·시장·투자 자료의 분석 용도를 찾을 때 |
+| [건강·운동·심리](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 129 | 24 | 건강·운동·영양·심리 관련 정보 용도를 찾을 때 |
+| [관계·가정·자기계발](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 91 | 14 | 관계·가정·대화·생활 습관을 정리할 때 |
+| [점술·종교·성찰](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 207 | 33 | 점술·상징 해석·종교 문헌을 탐색할 때 |
+| [여행·음식·생활·취미](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 245 | 79 | 여행·음식·패션·주거·스포츠·취미를 찾을 때 |
+| [법률·정책·시사](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 45 | 9 | 법률·계약·이민·정치·국방 자료를 찾을 때 |
+| [플랫폼·기타](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv) | 1 | 0 | 위 분야에 포함되지 않는 글을 찾을 때 |
 
 합계는 글 2,947개, 도구 433개다. 글과 도구의 분야는 각각 분류했으므로 한 분야의 글에서 다른 분야 도구가 연결될 수 있다. CSV의 첫 연결 도구는 본문에서 추출한 링크 순서이며 공식 대표 도구라는 뜻은 아니다.
 
@@ -64,7 +64,7 @@ CSV는 UTF-8 BOM 형식이다. `id`는 공개 목록 순서의 식별자이고 �
 
 ## 수집 범위와 종료 근거
 
-2026-11-04 공개 목록에서 `Load More`를 반복 클릭했다. 첫 화면의 12개가 2,947개까지 늘어난 뒤 버튼과 다음 페이지 링크가 사라졌다. 마지막 상태는 [목록 원자료](2026-11-04-jenova-resources/catalog-source.json)의 `next: null`이다. 페이지당 12개 기준 246페이지 분량이며 마지막은 7개다. 이는 누적 개수의 환산이다.
+2026-11-04 공개 목록에서 `Load More`를 반복 클릭했다. 첫 화면의 12개가 2,947개까지 늘어난 뒤 버튼과 다음 페이지 링크가 사라졌다. 마지막 상태는 [목록 원자료](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog-source.json)의 `next: null`이다. 페이지당 12개 기준 246페이지 분량이며 마지막은 7개다. 이는 누적 개수의 환산이다.
 
 | 확인 항목 | 결과 | 근거 |
 |---|---|---|

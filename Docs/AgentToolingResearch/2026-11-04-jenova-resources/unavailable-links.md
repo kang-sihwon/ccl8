@@ -2,7 +2,7 @@
 
 2026-11-04 Resources 본문의 서로 다른 도구 주소 474개를 확인했다. 37개는 HTTP 404였고 437개는 HTTP 200이었다. 성공 주소 중 4개가 다른 성공 주소로 이동하므로 최종 소개 페이지는 433개다. 404는 확인 시점의 응답이며 서비스 전체의 중단을 뜻하지 않는다.
 
-[전체 조사](../2026-11-04-jenova-resources.md) · [도구별 용도](tools.md) · [주소별 조회 결과](agent-pages.json)
+[전체 조사](../2026-11-04-jenova-resources.md) · [도구별 용도](tools.md) · [주소별 조회 결과](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/AgentToolingResearch/2026-11-04-jenova-resources/agent-pages.json)
 
 ## HTTP 404 주소
 

@@ -44,6 +44,7 @@
 | 단계 하나를 생성·빌드·제출할 때 | [StudyRoadmap](StudyRoadmap.md) |
 | 초기 구성 범위를 확인할 때 | [Setup](https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Setup.md) |
 | 지난 실행 검증의 시점 기록을 찾을 때 | [QA 보고서](QA/README.md) |
+| 정리로 지운 파일을 찾을 때 | [지운 파일 색인](RemovedFiles.html) |
 
 ## 규칙
 
