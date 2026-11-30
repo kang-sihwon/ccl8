@@ -25,133 +25,133 @@
       "sha256": "5bb9ab9350af6466c065e413c684ce43d9536d94c2a75f33063ca4056639b284"
     },
     "region": {
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/../VelesDetailArt-v2/assets/region-refined.png",
+      "file": "assets/legacy-v2/region-refined.png",
       "width": 1024,
       "height": 1536,
       "sha256": "23516207820bff76ff49543c991fd703c25dd12dcbdeb49dd9ccfebab05b45d1"
     },
     "N0-0": {
-      "file": "../VelesDetailArt-v4/assets/N0-0.png",
+      "file": "assets/legacy-v4/N0-0.png",
       "width": 1341,
       "height": 1173,
       "sha256": "46d935f624f66d1d712d91baa02ebc5f1f0392c6c2f66efcf7e175854cbb4936"
     },
     "N0-1": {
-      "file": "../VelesDetailArt-v4/assets/N0-1.png",
+      "file": "assets/legacy-v4/N0-1.png",
       "width": 1382,
       "height": 1138,
       "sha256": "6f73241f9b96d10ae68932d43ddb50e9cd1faf176312eae8d70dbc3d97d044d0"
     },
     "N0-2": {
-      "file": "../VelesDetailArt-v4/assets/N0-2.png",
+      "file": "assets/legacy-v4/N0-2.png",
       "width": 1341,
       "height": 1173,
       "sha256": "1fe043161c54b668e25341693c8dc7954d1368c9a65871ce79a9b04181da8dea"
     },
     "N1-0": {
-      "file": "../VelesDetailArt-v4/assets/N1-0.png",
+      "file": "assets/legacy-v4/N1-0.png",
       "width": 1359,
       "height": 1157,
       "sha256": "c39ba179e226faf9406acd78e2c9b256287e86ec6e248161bdcdef824513a834"
     },
     "N1-1": {
-      "file": "../VelesDetailArt-v4/assets/N1-1.png",
+      "file": "assets/legacy-v4/N1-1.png",
       "width": 1402,
       "height": 1122,
       "sha256": "9a8f12531c8ff17472f21ef056ee8c21cd57b025f83a82eeedf70211300416e1"
     },
     "N1-2": {
-      "file": "../VelesDetailArt-v4/assets/N1-2.png",
+      "file": "assets/legacy-v4/N1-2.png",
       "width": 1359,
       "height": 1157,
       "sha256": "e78e6d0272a76672ba5f65cf77a5d841b73627350f966e5d1cfe41e629957be3"
     },
     "S0-0": {
-      "file": "../VelesDetailArt-v4/assets/S0-0.png",
+      "file": "assets/legacy-v4/S0-0.png",
       "width": 1455,
       "height": 1081,
       "sha256": "f270b3d522e89fe61049ccf228867763b6cfbaeb94b780e07bb9286d8cc98fb7"
     },
     "S0-1": {
-      "file": "../VelesDetailArt-v4/assets/S0-1.png",
+      "file": "assets/legacy-v4/S0-1.png",
       "width": 1500,
       "height": 1049,
       "sha256": "03acfb4c5db1a3a1ae1530c38bb7132acbf91816c18d00d53080a05c8b16ce4f"
     },
     "S0-2": {
-      "file": "../VelesDetailArt-v4/assets/S0-2.png",
+      "file": "assets/legacy-v4/S0-2.png",
       "width": 1455,
       "height": 1081,
       "sha256": "ab6aae4356ee088f3427a9b90dc8cfd2352d31ba6b40ab9e2f5c2c22557b5ae2"
     },
     "S1-0": {
-      "file": "../VelesDetailArt-v4/assets/S1-0.png",
+      "file": "assets/legacy-v4/S1-0.png",
       "width": 1442,
       "height": 1091,
       "sha256": "5a251bc7054606216a0c69a892f625dfea61c06100552c59051d83edc12f3699"
     },
     "S1-1": {
-      "file": "../VelesDetailArt-v4/assets/S1-1.png",
+      "file": "assets/legacy-v4/S1-1.png",
       "width": 1487,
       "height": 1058,
       "sha256": "58252f6f985903e12309411579ddc2f8677f9a2de8a544fc7f30e8cf7ea1f433"
     },
     "S1-2": {
-      "file": "../VelesDetailArt-v4/assets/S1-2-fixed.png",
+      "file": "assets/legacy-v4/S1-2-fixed.png",
       "width": 1442,
       "height": 1091,
       "sha256": "ed102af711852377bec313c65ad1fcb69d150aa24406741f04fe31725fc8c6ee"
     },
     "S2-0": {
-      "file": "../VelesDetailArt-v4/assets/S2-0.png",
+      "file": "assets/legacy-v4/S2-0.png",
       "width": 1442,
       "height": 1091,
       "sha256": "a6287e8238fb2479d7f1a2eb5d4ecfcc8a303177471c2d884dfe9cffb07cf2ae"
     },
     "S2-1": {
-      "file": "../VelesDetailArt-v4/assets/S2-1.png",
+      "file": "assets/legacy-v4/S2-1.png",
       "width": 1487,
       "height": 1058,
       "sha256": "d5f16bb1d9ab0946a44c002ae148267389e3d6fe152faf50aef726fdda9f07fd"
     },
     "S2-2": {
-      "file": "../VelesDetailArt-v4/assets/S2-2.png",
+      "file": "assets/legacy-v4/S2-2.png",
       "width": 1442,
       "height": 1091,
       "sha256": "dd8b0ff7dbdd8cc34c4c8643fdce1b560564b25f80c806c2f62ed52e6b9ff284"
     },
     "west": {
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/west.png",
+      "file": "assets/legacy-v3/west.png",
       "width": 1161,
       "height": 1355,
       "sha256": "0e5fce3c591533f3cb1bb6aace3dc775d3d3e5b7c7b289b68de179378b5080e0"
     },
     "east": {
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/east.png",
+      "file": "assets/legacy-v3/east.png",
       "width": 1161,
       "height": 1355,
       "sha256": "8b32d8c0717168d18d6ba1cbda84cecb166e717f0d90f6d25fd6a273797579f2"
     },
     "forest": {
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/../VelesDetailArt-v2/assets/forest.png",
+      "file": "assets/legacy-v2/forest.png",
       "width": 1254,
       "height": 1254,
       "sha256": "ecfe309c574d16133dda19b5c1fa0e7e6b82aabe0a519f75f19d699c5e69c627"
     },
     "core": {
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/core.png",
+      "file": "assets/legacy-v3/core.png",
       "width": 1573,
       "height": 1000,
       "sha256": "5c3648c8981c6c4d82387a18d5688b6ae5eafa7b04abcb2c52f22ad3ba592b1a"
     },
     "forest-roads": {
-      "file": "../VelesDetailArt-v4/assets/forest-roads.png",
+      "file": "assets/legacy-v4/forest-roads.png",
       "width": 1254,
       "height": 1254,
       "sha256": "81c57d314c8eda67891c09ff32363867e8a67a44713a891379379477730bd4f7"
     },
     "roads": {
-      "file": "../VelesDetailArt-v4/assets/roads.png",
+      "file": "assets/legacy-v4/roads.png",
       "width": 1572,
       "height": 1001,
       "sha256": "6314f1ea9e16f1078af1311ebd28a48be09843e9b37d0979a2d06506e1b0b909"
@@ -202,7 +202,7 @@
     },
     {
       "id": "region",
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/../VelesDetailArt-v2/assets/region-refined.png",
+      "file": "assets/legacy-v2/region-refined.png",
       "bounds": [
         -2048,
         -2560,
@@ -228,7 +228,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N0-0.png",
+      "file": "assets/legacy-v4/N0-0.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1341,
@@ -248,7 +248,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N0-1.png",
+      "file": "assets/legacy-v4/N0-1.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1382,
@@ -268,7 +268,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N0-2.png",
+      "file": "assets/legacy-v4/N0-2.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1341,
@@ -288,7 +288,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N1-0.png",
+      "file": "assets/legacy-v4/N1-0.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1359,
@@ -308,7 +308,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N1-1.png",
+      "file": "assets/legacy-v4/N1-1.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1402,
@@ -328,7 +328,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/N1-2.png",
+      "file": "assets/legacy-v4/N1-2.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1359,
@@ -348,7 +348,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S0-0.png",
+      "file": "assets/legacy-v4/S0-0.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1455,
@@ -368,7 +368,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S0-1.png",
+      "file": "assets/legacy-v4/S0-1.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1500,
@@ -388,7 +388,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S0-2.png",
+      "file": "assets/legacy-v4/S0-2.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1455,
@@ -408,7 +408,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S1-0.png",
+      "file": "assets/legacy-v4/S1-0.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1442,
@@ -428,7 +428,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S1-1.png",
+      "file": "assets/legacy-v4/S1-1.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1487,
@@ -448,7 +448,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S1-2-fixed.png",
+      "file": "assets/legacy-v4/S1-2-fixed.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1442,
@@ -468,7 +468,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S2-0.png",
+      "file": "assets/legacy-v4/S2-0.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1442,
@@ -488,7 +488,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S2-1.png",
+      "file": "assets/legacy-v4/S2-1.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1487,
@@ -508,7 +508,7 @@
       ],
       "fade": 100,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/S2-2.png",
+      "file": "assets/legacy-v4/S2-2.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1442,
@@ -520,7 +520,7 @@
     },
     {
       "id": "west",
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/west.png",
+      "file": "assets/legacy-v3/west.png",
       "bounds": [
         -1500,
         150,
@@ -538,7 +538,7 @@
     },
     {
       "id": "east",
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/east.png",
+      "file": "assets/legacy-v3/east.png",
       "bounds": [
         300,
         150,
@@ -556,7 +556,7 @@
     },
     {
       "id": "forest",
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/../VelesDetailArt-v2/assets/forest.png",
+      "file": "assets/legacy-v2/forest.png",
       "bounds": [
         -600,
         350,
@@ -574,7 +574,7 @@
     },
     {
       "id": "core",
-      "file": "../VelesDetailArt-v4/../VelesDetailArt-v3/assets/core.png",
+      "file": "assets/legacy-v3/core.png",
       "bounds": [
         -800,
         -250,
@@ -592,7 +592,7 @@
     },
     {
       "id": "forest-roads",
-      "file": "../VelesDetailArt-v4/assets/forest-roads.png",
+      "file": "assets/legacy-v4/forest-roads.png",
       "bounds": [
         -600,
         350,
@@ -618,7 +618,7 @@
       ],
       "fade": 60,
       "lock": 0,
-      "file": "../VelesDetailArt-v4/assets/roads.png",
+      "file": "assets/legacy-v4/roads.png",
       "global_border_lock_m": 12,
       "global_border_fade_m": 32,
       "width": 1572,
