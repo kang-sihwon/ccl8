@@ -39,7 +39,7 @@
 벨레스 지리·아트 안내 세 곳이 보류된 옛 공간 배치를 현재 참조처럼 가리켜 최신 지역 설계와 혼용될 수 있다.
 
 - 위치: [벨레스 지리](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-geography.md) 9행의 “현재 지역 좌표·평면도·동선”, [벨레스 공간 참조](../../ArtDirection/EtherFirstChapter/VelesReferences.md) 34행의 “현재 평면 배치 후보”, [첫 장 시안 안내](../../ArtDirection/EtherFirstChapter.md) 16행의 “세계지도 v3에 연결한” 안내.
-- 상충 근거: 세 링크의 대상인 [옛 공간 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md) 3행은 보류 자료임을 명시하고, 25행은 공동 급수대를 원점 `(58.5°N, 4.8°E)`으로 둔다. 최신 [벨레스 지역 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-region-layout.md)는 나루를 원점으로 쓰며 세계지도 위경도에 아직 고정하지 않았다.
+- 상충 근거: 세 링크의 대상인 [옛 공간 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md) 3행은 보류 자료임을 명시하고, 25행은 공동 급수대를 원점 `(58.5°N, 4.8°E)`으로 둔다. 최신 [벨레스 지역 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-veles-region-layout.md)는 나루를 원점으로 쓰며 세계지도 위경도에 아직 고정하지 않았다.
 - 영향: 이후 아트 작업에서 오래된 원점·방위·세계지도 연결을 재사용할 수 있다. 파일 링크가 열리므로 일반 링크 검사만으로는 발견되지 않는다.
 - 수정 제안: 현행 참조를 최신 지역 배치로 연결하고, 옛 문서는 비교 자료라는 설명과 함께 유지한다. 세계지도와 정합됐다는 표현도 현재 검증 범위에 맞춘다. 옛 파일을 지우는 방식은 쓰지 않는다.
 - 확신도: 높음. 이번 검토에서는 대상 문서를 수정하지 않았다.

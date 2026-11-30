@@ -102,4 +102,4 @@ K01-K09는 위 문서의 기존 후보를 선택 단위로 요약한 추천이�
 
 [독립 검토](../../../Reviews/2026-11-07-core-setting-options-review.md)는 `PASS`다. 기존 후보와의 일치, 대안의 장단점·변경 영향, 보류와 승인 범위, 문장과 링크를 확인했고 지적은 없다. 실제 전투·설비·원경의 실행 검증은 포함하지 않는다.
 
-후속 [첫 장 공간 연결](2026-11-07-opening-spatial-connections.md)은 채택한 조건에 따라 공방·숲·동굴·보스·귀환·출항을 잇는 새 후보다. 대안·보류 항목·원문 전체와 새 공간 배치를 함께 승인한 것으로 보지 않는다.
+후속 [첫 장 공간 연결](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-opening-spatial-connections.md)은 채택한 조건에 따라 공방·숲·동굴·보스·귀환·출항을 잇는 새 후보다. 대안·보류 항목·원문 전체와 새 공간 배치를 함께 승인한 것으로 보지 않는다.

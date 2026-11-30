@@ -72,7 +72,7 @@
 | 세계수 규모에 맞춘 대도시 조정과 일반 도시·마을을 볼 때 | [이그니스 정착망](2026-10-31-ether-taiga-dawn/2026-11-01-ignis-settlement-network.md) |
 | 현재 벨레스 생활권과 첫 장의 거리·고도·출항 가림을 볼 때 | [벨레스 지역 배치](2026-10-31-ether-taiga-dawn/2026-11-01-veles-region-layout.md) |
 | 마을·수원·큰 강·출항 원경을 같은 지형에 놓을 때 | [벨레스 주변 지리와 시각 배치](2026-10-31-ether-taiga-dawn/2026-11-01-veles-geography.md) |
-| 보류한 벨레스·숲·동굴·출항 좌표안을 비교할 때 | [이전 첫 장 공간 배치](2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md) |
+| 보류한 벨레스·숲·동굴·출항 좌표안을 비교할 때 | [이전 첫 장 공간 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md) |
 | 첫 장 이후의 이야기 방향을 확인할 때 | [첫 대륙의 전체 이야기](#8-첫-대륙의-전체-이야기), [여러 대륙으로의 확장](#9-여러-대륙으로의-확장) |
 | 지역 사건·몬스터·동료·성장의 새 플롯과 이전안을 비교할 때 | [모험 플롯 후보와 보존 지도](2026-10-31-ether-taiga-dawn/2026-11-03-adventure-plot.md) |
 | 제작할 공간과 연출, 남은 판단을 확인할 때 | [제작 범위](https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter.md#10-실제-첫-게임의-제작-범위), [검토할 사항](#10-정본-반영-전에-검토할-사항) |

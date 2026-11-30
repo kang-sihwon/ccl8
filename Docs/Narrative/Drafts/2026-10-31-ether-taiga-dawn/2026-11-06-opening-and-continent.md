@@ -19,9 +19,9 @@
 | 현재 몬스터·생태 분포 | [고블린 거점과 숲의 일반 동물](2026-11-06-opening-and-continent/2026-11-07-goblin-territories-and-wildlife.md) | 고블린 거점·생활·약탈·운반과 일반 동물을 구분한 v2 지도와 수치를 볼 때 |
 | 현재 공간 상세 | [작업장 연결로·동굴 출구](2026-11-06-opening-and-continent/2026-11-07-forest-sightlines-and-clearance.md) | 길의 폭·작업 단·시야를 가리는 바위와 관찰 위치를 확대 지도에서 볼 때 |
 | 현재 탐색 흐름 | [동쪽 진입·서쪽 귀환 모의 탐색](2026-11-06-opening-and-continent/2026-11-07-forest-roundtrip-walkthrough.md) | 탐색·보스·복구·다른 길 귀환과 생활권 공백·추격 중첩의 비교를 볼 때 |
-| 이전 숲 배치 | [벨레스 숲 탐색 구역·몬스터 분포 v1](2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md) | 다람쥐 전투 무리와 25개체를 포함했던 이전 분포·계산을 비교할 때 |
+| 이전 숲 배치 | [벨레스 숲 탐색 구역·몬스터 분포 v1](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md) | 다람쥐 전투 무리와 25개체를 포함했던 이전 분포·계산을 비교할 때 |
 | 설정 선택 | [핵심 설정의 채택 추천·대안·보류](2026-11-06-opening-and-continent/2026-11-07-core-setting-options.md) | 첫 장의 핵심 후보를 선택하고 대안의 영향과 보류 시점을 비교할 때 |
-| 이전 공간 연결 | [공방부터 출항까지의 연결 후보](2026-11-06-opening-and-continent/2026-11-07-opening-spatial-connections.md) | 이전 순차 전투안과 장소·퇴로·물길·출항의 좌표 참조를 비교할 때 |
+| 이전 공간 연결 | [공방부터 출항까지의 연결 후보](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-opening-spatial-connections.md) | 이전 순차 전투안과 장소·퇴로·물길·출항의 좌표 참조를 비교할 때 |
 | 1 | [첫 장 연결 점검](https://github.com/kang-sihwon/ccl8/blob/2a95af4c674f816fdc3f55796714def2936abfd8/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/opening-audit.md) | 기존 장면의 빈틈과 이번 상세안의 대응 |
 | 2 | [지형과 36개 정착지](2026-11-06-opening-and-continent/geography.md) | 다섯 대륙의 외형 기준, 이그니스 유역·고개·정착 위치와 공급 관계 |
 | 3 | [국가·세력·몬스터의 현재 상황](2026-11-06-opening-and-continent/present-world.md) | 첫날 아침에 이미 진행 중인 선택·압력·협력과 충돌 조건 |

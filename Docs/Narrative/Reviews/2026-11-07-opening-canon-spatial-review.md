@@ -10,7 +10,7 @@ PASS. 읽기 전용 독립 검토에서 지적 없음.
 |---|---|---|
 | [선택표](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-core-setting-options.md)와 [결정 40](../../decisions/0040-opening-core-settings.md) | 사용자의 K01-K09 채택과 H01-H07 유지 지시를 기록했다. 비교 대안과 기존 원문을 보존했다. | PASS |
 | [World](../World.md)·[Scenario](../Scenario.md) | 승인된 세계 법칙, 주인공 동기, 다섯 전투, 바르툴 생존·해방, 무기 선택, 주민 역할, 복구·출항 조건만 반영했다. 린의 최종 이름과 수치를 확정하지 않았다. | PASS |
-| [공간 연결 후보](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-opening-spatial-connections.md) | 도입·다섯 전투·조작부 접근·사람과 곰의 퇴로·복구·귀환·출항의 인과가 연결된다. 새 시설과 지형은 후보로 구분했다. | PASS |
+| [공간 연결 후보](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-opening-spatial-connections.md) | 도입·다섯 전투·조작부 접근·사람과 곰의 퇴로·복구·귀환·출항의 인과가 연결된다. 새 시설과 지형은 후보로 구분했다. | PASS |
 | [도면 PNG](../../ArtDirection/EtherWorldMap/Images/veles-opening-connections-v1.png)와 [SVG](../../ArtDirection/EtherWorldMap/Images/veles-opening-connections-v1.svg) | PNG를 직접 열어 표기·전투 순서·물길 구분을 확인했다. 40×32m 전투 바닥과 별도 샘 공간은 기존 설명을 구체화하는 새 후보로 표시했다. | PASS |
 | [연결 데이터](../../ArtDirection/EtherWorldMap/Data/veles-opening-connections-v1.json)와 [기존 기준](../../ArtDirection/EtherWorldMap/Data/worldtree-settlement-basis-v1.json) | 기존 15개 장소 좌표·도보선·샘물길·본류가 일치한다. 보행선·출항선 길이의 재계산도 일치한다. | PASS |
 

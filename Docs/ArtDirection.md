@@ -62,4 +62,4 @@ Orbis의 그래픽 스타일을 ccl8의 마을, 전투 구간, 보스 공간에 
 - 성별, 얼굴, 의상, 건축 문화, 몬스터 외형.
 - 하드웨어, 프레임 목표, 렌더링 기능. ccl8 장면에서 측정하기 전까지 정하지 않으며 Orbis의 수치를 그대로 쓰지 않는다.
 - 벨레스 마을의 창·골목·작업 마당·강변 형태는 [시각 자료집](ArtDirection/VelesVillageReferences-2026-11-25/README.md)에서 레퍼런스를 고른 뒤 콘셉트 시안으로 검토한다.
-- [벨레스 마을 콘셉트 10안](ArtDirection/VelesVillageOptions-2026-11-25/index.html)에서 골목형 주거지, 공방 마당, 나루, 경작지 등 공간 구성에 따른 차이를 비교한다. 레벨에 적용할 안은 사용자 검토 뒤에 정한다.
+- 벨레스 마을의 공간 구성은 [강변 파노라마](ArtDirection/VelesVillageOptions-2026-11-25/Veles-riverside-panorama.png)와 그 [조감도](ArtDirection/VelesVillageOptions-2026-11-25/Veles-village-aerial.png)를 따라 [VelesRiverside](Work/VelesBlockout.md#11월-25일-조감도-기반-강변-마을)에 적용했다. 비교한 [마을 콘셉트 10안](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/VelesVillageOptions-2026-11-25/index.html)은 2026-11-30 정리에서 지웠다. 건물 형태와 재질의 최종 채택은 정하지 않았다.

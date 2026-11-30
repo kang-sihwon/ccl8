@@ -1,6 +1,6 @@
 # 타르넬·로덴 상세 스토리라인 집필 태스크
 
-[장면 원고 01~12 읽기](2026-11-26-veles-tarnel-roden-scenes.md). 체크 표시는 초고 집필 완료를 뜻한다.
+[장면 원고 01~12 읽기](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-26-veles-tarnel-roden-scenes.md). 체크 표시는 초고 집필 완료를 뜻한다.
 
 [큰 이야기 흐름](2026-11-26-veles-tarnel-roden-outline.md)을 장면 원고로 옮길 때 쓰는 작업 목록이다. 체크박스 하나는 집필할 장면 하나다. 장면마다 플레이어가 무엇을 보고 행동할 수 있는지, 다음 장면에 들어갈 때 인물들이 무엇을 아는지 남긴다. 분기 처리와 도시 생활 장면의 채택 상태는 [정본과 집필 후보](2026-11-26-veles-tarnel-roden-outline.md#정본과-집필-후보)를 따른다.
 

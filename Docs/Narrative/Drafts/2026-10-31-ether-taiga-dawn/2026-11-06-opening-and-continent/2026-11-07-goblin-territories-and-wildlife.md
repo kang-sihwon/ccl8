@@ -4,7 +4,7 @@
 
 벨레스 숲의 일반 몬스터 분포를 고블린의 두 거점과 생활·약탈·운반 활동으로 다시 구성한다. 다람쥐·새·토끼·사슴은 숲에서 먹이를 찾고 숨으며 이동하는 일반 동물이다. 기존 늑대의 야생 위험, 파수꾼의 설비 경계와 바르툴의 보스 사건은 유지한다.
 
-사용자가 승인한 구분과 분포 방향은 [결정 42](../../../../decisions/0042-goblin-territories-and-forest-wildlife.md)에 기록했다. 아래 거점 위치·수량·동선·행동은 새 상세 후보다. 이전 [분포 v1](2026-11-07-veles-forest-population.md)과 지도·계산·검토를 보존하며 H01-H07은 유지한다. 새 지도는 기존 네 다람쥐 무리를 같은 위치의 고블린으로 치환한 결과가 아니다.
+사용자가 승인한 구분과 분포 방향은 [결정 42](../../../../decisions/0042-goblin-territories-and-forest-wildlife.md)에 기록했다. 아래 거점 위치·수량·동선·행동은 새 상세 후보다. 이전 [분포 v1](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md)과 지도·계산·검토를 보존하며 H01-H07은 유지한다. 새 지도는 기존 네 다람쥐 무리를 같은 위치의 고블린으로 치환한 결과가 아니다.
 
 ## 지도와 기준
 

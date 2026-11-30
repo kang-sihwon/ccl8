@@ -6,7 +6,7 @@ BLOCKER는 작업을 막는 결함, WARNING은 수정이 필요한 불일치, OB
 
 ## 범위와 근거
 
-2026-11-01 작성자와 별개인 읽기 전용 검토 에이전트 `review_ignis_layout`이 [이그니스 내부 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-spatial-layout.md)와 [첫 장 공간 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md)를 검토했다. 기존 첫 장 상세 시나리오, 이그니스 지리, 벨레스 지리의 전체 본문과 신규 문서 두 편을 대조하고 배치 PNG 세 장을 직접 확인했다. 계산 근거는 [공통 좌표 JSON](../../ArtDirection/EtherWorldMap/Data/ignis-spatial-layout-v1.json)이다. 작성자인 Codex가 검토 결과를 이 문서로 옮겼다.
+2026-11-01 작성자와 별개인 읽기 전용 검토 에이전트 `review_ignis_layout`이 [이그니스 내부 배치](../Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-spatial-layout.md)와 [첫 장 공간 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md)를 검토했다. 기존 첫 장 상세 시나리오, 이그니스 지리, 벨레스 지리의 전체 본문과 신규 문서 두 편을 대조하고 배치 PNG 세 장을 직접 확인했다. 계산 근거는 [공통 좌표 JSON](../../ArtDirection/EtherWorldMap/Data/ignis-spatial-layout-v1.json)이다. 작성자인 Codex가 검토 결과를 이 문서로 옮겼다.
 
 ## 확인 결과
 

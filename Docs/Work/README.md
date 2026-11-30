@@ -8,7 +8,7 @@
 | 벨레스 건축 키트 | [조사 결과와 다음 시험](VelesBuildingKits.md) | 16개 상세·이미지 비교 후 결정 67로 9개 제외, 검토 대상 7개 유지. K01 우선 시험·K02 대안 제안. 임포트와 최종 채택은 미실행이다. |
 | Megascans 상세·이미지 선별 | [우선 후보 전수 검토](MegascansReview.md) | 조사 종료. 2,386개 판정과 사용자 승인 미확인 예외 1개, 공방·나루·숲 우선 배치 30개를 작업 지도에서 확인한다. |
 | 벨레스 레벨 | [제작·검증](VelesBlockout.md) | [벨레스에서 수원 공동까지](VelesBlockout.md#벨레스에서-수원-공동까지)의 통합 검토본은 `WP_VelesDeparture`다. [숲문과 첫 갈림길](VelesBlockout.md#숲문과-황금안개숲-첫-갈림길)과 [출항 전 독립 맵 시안 16장](VelesBlockout/DepartureRegions/index.html)도 따로 열 수 있다. |
-| Docs 전면 정리와 HTML 전환 | [단계와 대응표](DocsRewrite.html) | 결정 79 확정, 기준 커밋 `26b20a58`(태그 `docs-tree-v1`). 검사 도구 HTML 대응, A 묶음(195개)과 지도 B 묶음(330개) 삭제 완료. Narrative 삭제는 결정 49~65와의 충돌로 보류했다. 변환기와 일괄 변환은 미착수다. |
+| Docs 전면 정리와 HTML 전환 | [단계와 대응표](DocsRewrite.html) | 결정 79 확정, 기준 커밋 `26b20a58`(태그 `docs-tree-v1`). 검사 도구 HTML 대응, 파일 삭제(A·지도 B·서사 8·C1·C2), 부품 폴더 이동 완료. 다음은 변환기, 영역별 내용 정리, HTML 일괄 변환 순서다. |
 | 시나리오·세계관 | [현재 상태](../Narrative/CurrentWork.md) | NG01-NG08의 채택 범위는 완료했다. HO01-HO06·공통 경계는 결정 64·정본 반영과 NG04 검토 PASS·잔여 지적 0으로 CLOSED다. [후속 작업군](../Narrative/WorkGroups/next-workgroups.md)의 우선순위·완료 기준을 정리하고 독립 검토 PASS로 마쳤다. NG09 상호작용·작업 기록 상세는 작성·검토 PASS·잔여 지적 0이며 IR01-IR06·공통 경계는 결정 65·정본 반영과 NG04 검토 PASS·잔여 지적 0으로 CLOSED다. NG10-NG12는 미착수다. 서사 통합 GX·WC는 미실행이다. |
 
 ## 다음 작업 후보

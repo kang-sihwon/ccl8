@@ -105,7 +105,7 @@
 
 ## 계산 보정본
 
-벨레스 숲의 현행 전투·생태 분포는 [고블린 거점과 일반 동물 v2](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-goblin-territories-and-wildlife.md)에서 본다. [분포 v1](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md)은 이전안이다. 작업장 연결로와 동굴 출구의 폭·엄폐·관찰 위치는 [두 확대 도면](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-forest-sightlines-and-clearance.md)을 참조하며, 이 확대도는 새 고블린의 시야·전투를 검증한 자료가 아니다.
+벨레스 숲의 현행 전투·생태 분포는 [고블린 거점과 일반 동물 v2](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-goblin-territories-and-wildlife.md)에서 본다. [분포 v1](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md)은 이전안이다. 작업장 연결로와 동굴 출구의 폭·엄폐·관찰 위치는 [두 확대 도면](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-forest-sightlines-and-clearance.md)을 참조하며, 이 확대도는 새 고블린의 시야·전투를 검증한 자료가 아니다.
 
 2026-11-01 사용자가 생성 도구의 재시도 대신 계산으로 보정한 SVG와 PNG 제작을 승인했다. 해안선의 좌표가 계산 기준이며 PNG는 같은 좌표를 그린 3,600×1,800 미리보기다.
 
@@ -136,7 +136,7 @@
 
 도시와 정치 관계를 지도에서 함께 볼 때는 [통치·생산·교역 배치안](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-governance-layout.md)을 읽는다. [통합 PNG](EtherWorldMap/Images/ignis-governance-production-trade-v2.png)에 정치권 4곳과 생산·공급 거점 8곳, 수운·육로·연안 해로를 표시했다. 입력·출력·프롬프트와 화면 확인 범위는 [제작 기록](EtherWorldMap.md#이전-생성-시안)이 소유한다. 정밀 국경·면적·항행 조건을 검증한 지도는 아니다.
 
-앞서 만든 [이그니스 거점 배치](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-spatial-layout.md)와 [벨레스·첫 장 동선](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md)은 비교 자료로 보존한다. 대륙 전체 지형을 고른 뒤 다시 검토하며 기존 좌표를 확정 조건으로 사용하지 않는다.
+앞서 만든 [이그니스 거점 배치](../Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-ignis-spatial-layout.md)와 [벨레스·첫 장 동선](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md)은 비교 자료로 보존한다. 대륙 전체 지형을 고른 뒤 다시 검토하며 기존 좌표를 확정 조건으로 사용하지 않는다.
 
 ## 이전 생성 시안
 

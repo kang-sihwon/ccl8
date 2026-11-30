@@ -16,7 +16,7 @@
 |---|---|
 | [연결로 SVG](../../../../ArtDirection/EtherWorldMap/Images/veles-workshop-link-detail-v1.svg)·[출구 SVG](../../../../ArtDirection/EtherWorldMap/Images/veles-cave-exit-detail-v1.svg) | 통로·장애물과 관찰선을 확대해 볼 때 |
 | [상세 좌표·검사 JSON](../../../../ArtDirection/EtherWorldMap/Data/veles-forest-detail-v1.json) | 길의 절점·구간별 폭·장애물 외곽과 높이·작업 단·시야 표본·귀환 거리의 계산 근거를 볼 때 |
-| [상위 숲 배치](2026-11-07-veles-forest-population.md) | 전체 구역·다른 길·몬스터의 평소 및 추격 범위를 함께 볼 때 |
+| [상위 숲 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-06-opening-and-continent/2026-11-07-veles-forest-population.md) | 전체 구역·다른 길·몬스터의 평소 및 추격 범위를 함께 볼 때 |
 
 나루 `(0,0)`m 기준 동쪽 +X, 북쪽 +Y의 상위 좌표를 그대로 쓴다. W2/O2 `(-250,730)`, G01 기준점 `(80,740)`, 동굴 `(260,1250)`, W4/O5 `(-40,1140)`은 이동하지 않았다. 회색 점선은 기존 연결 기준선, 갈색은 새 상세 보행선이다. 색면은 기존 평소 생활권이고, 무리 기준점은 실제 개체의 현재 위치가 아니다.
 

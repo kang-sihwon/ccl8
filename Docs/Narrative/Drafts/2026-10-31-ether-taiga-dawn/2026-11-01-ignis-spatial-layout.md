@@ -14,7 +14,7 @@
 |---|---|
 | [대륙 배치 SVG](../../../ArtDirection/EtherWorldMap/Images/ignis-terrain-layout-v1.svg) | 지형 구역·강·거점의 배치를 편집할 때 |
 | [좌표와 검산 JSON](../../../ArtDirection/EtherWorldMap/Data/ignis-spatial-layout-v1.json) | 위경도·높이·지역 좌표·검산값을 확인할 때 |
-| [벨레스와 첫 장 배치](2026-11-01-first-chapter-spatial-layout.md) | 마을·숲·동굴·귀환·출항을 제작 규모로 볼 때 |
+| [벨레스와 첫 장 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md) | 마을·숲·동굴·귀환·출항을 제작 규모로 볼 때 |
 
 지도는 위경도 공간의 정거원통도법이다. 지형 색의 경계는 생활권과 경관의 배치 범위이며 실제 등고선이나 기후 계산 결과가 아니다. 대륙 강선은 넓은 구간을 대표하는 선이다. 벨레스 주변 수백 m의 굽이와 강변 위치는 지역 확대도와 지역 좌표가 우선한다.
 
@@ -80,4 +80,4 @@
 - 세르나에서 하르덴·북부 분지·세계수로 이어지는 육로가 바다를 건너지 않는지 검사했다.
 - 세계수 거리·방위·구면 곡률과 지역 능선의 평면 가림을 계산했다.
 
-이는 좌표·연결 검증이다. 실제 지형 생성, 수문·기후 해석, 선박 운항, UE 충돌·카메라 검증은 수행하지 않았다. 다음 작업은 [첫 장 지역 배치](2026-11-01-first-chapter-spatial-layout.md)를 기준으로 낮은 해상도의 지형과 카메라를 놓아 보는 것이다.
+이는 좌표·연결 검증이다. 실제 지형 생성, 수문·기후 해석, 선박 운항, UE 충돌·카메라 검증은 수행하지 않았다. 다음 작업은 [첫 장 지역 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-01-first-chapter-spatial-layout.md)를 기준으로 낮은 해상도의 지형과 카메라를 놓아 보는 것이다.

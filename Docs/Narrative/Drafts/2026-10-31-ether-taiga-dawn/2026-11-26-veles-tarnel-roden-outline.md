@@ -1,6 +1,6 @@
 # 벨레스 출항부터 로덴 귀환까지의 이야기
 
-[타르넬의 목재, 로덴의 들것 — 장면 원고 01~12](2026-11-26-veles-tarnel-roden-scenes.md)
+[타르넬의 목재, 로덴의 들것 — 장면 원고 01~12](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/Narrative/Drafts/2026-10-31-ether-taiga-dawn/2026-11-26-veles-tarnel-roden-scenes.md)
 
 상세 원고는 [01~05 타르넬에서 받은 짐](2026-11-26-tarnel-timber.md), [06~08 짐 사이로 보이는 손](2026-11-26-roden-first-day.md), [09~12 들것이 지나간 자리](2026-11-26-roden-return.md) 순서로 읽는다.
 
