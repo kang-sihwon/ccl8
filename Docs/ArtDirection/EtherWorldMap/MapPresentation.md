@@ -39,7 +39,7 @@
 
 위 표는 사용자 요구를 제작 시 확인할 항목으로 풀어 쓴 것이다. 참고 화면은 1,672×941px이며, 출력 픽셀 수보다 실제 작업 화면에서의 식별 여부를 우선한다. 작은 원본을 확대하거나 선명화한 것만으로 통과 처리하지 않는다. 필요한 세부를 가진 상세 원본을 제작하고 원본 크기와 출력 크기를 구분해 기록한다.
 
-대륙 합본은 배치와 연결을 보는 용도다. 상세 도안을 대신하지 않으며 작업할 범위는 공통 좌표를 유지해 상세화한다. M01의 개별 건물·골목은 시각 후보이고, 이번 기준 지정으로 실거리나 실제 게임의 최대 확대 배율이 확정되는 것은 아니다. 현재 대륙 50개 타일과 기존 정착지 36장의 연결·검증 범위는 [고정 픽셀 섹터](WorldSectorPlan.md)와 [연속 지역 지도](IgnisConnectedAtlas.md)에서 구분한다.
+대륙 합본은 배치와 연결을 보는 용도다. 상세 도안을 대신하지 않으며 작업할 범위는 공통 좌표를 유지해 상세화한다. M01의 개별 건물·골목은 시각 후보이고, 이번 기준 지정으로 실거리나 실제 게임의 최대 확대 배율이 확정되는 것은 아니다. 현재 대륙 50개 타일과 기존 정착지 36장의 연결·검증 범위는 [정착지 상세 도안](IgnisSettlementDetails.md)의 [대륙 배경 L0](IgnisSettlementDetails.md#대륙-배경-l0)와 [이전 지도집 v1](IgnisSettlementDetails.md#이전-지도집-v1)에서 구분한다.
 
 ## 공통 UI
 
@@ -99,57 +99,11 @@
 
 ## 이전 v1 비교 자료
 
-아래 세 PNG는 앞서 채택한 v1 보관본이다. 최종 시안 v2와 비교할 때만 사용하며 이후 제작의 기준 파일을 대신하지 않는다. 이그니스는 첫 생성물의 화풍을 유지한 도시 표기 보정본이며 v2의 화풍 기준이기도 하다. 에테르는 기존 해안선에 지표 질감과 공통 UI를 합성한 당시 완성본이다. 중간 생성물은 제작 자료로 보존한다.
+최종 시안 v2 전에 채택했던 벨레스·이그니스·에테르의 v1 보관본과 그 입력문·배치·검사 자료는 2026-11-30 [결정 79](../../decisions/0079-docs-rewrite-and-cleanup.html)의 정리에서 지웠다. [기준 커밋의 이 문서](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/MapPresentation.md#이전-v1-비교-자료)와 [지운 파일 색인](../../RemovedFiles.html#b2-지도-그림과-자료의-옛-판)에서 찾는다.
 
-| 범위 | 이전 v1 파일 | 함께 읽을 자료 |
-|---|---|---|
-| 벨레스 | [수직 항공 시점·간결한 UI PNG](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/veles-map-ui-approved-v1.png) | [수정 입력문](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/veles-map-ui-approved-v1-prompt.json) |
-| 이그니스 | [도시 표기 보정 PNG](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ignis-map-ui-approved-v1.png) | [편집 가능한 SVG](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ignis-map-ui-approved-v1.svg), [화풍을 선택한 원본](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ignis-map-ui-selected-terrain-v1.png) |
-| 에테르 월드맵 | [다섯 대륙·공통 UI PNG](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ether-world-map-ui-approved-v1.png) | [지표 이미지를 포함한 SVG](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ether-world-map-ui-approved-v1.svg), [해안선 보존 검사](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ether-world-map-ui-approved-v1-verification.json) |
+당시 확인한 내용 가운데 지금도 쓰는 사실은 다음과 같다.
 
-### 벨레스
-
-![벨레스의 채택된 지도 화풍과 UI](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/veles-map-ui-approved-v1.png?raw=true)
-
-나무의 수관과 지붕을 위에서 읽고 동굴 정면 대신 위치 표식을 사용한다. 지형과 글자가 함께 들어 있는 래스터 시안이다. 기존 벨레스 배치와의 픽셀 정합, 실제 지형 고도와 게임 내 조작은 검증하지 않았다.
-
-### 이그니스
-
-![이그니스의 채택된 지도 화풍과 도시 표기](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ignis-map-ui-approved-v1.png?raw=true)
-
-기존 좌표도의 서안항·동안항·세르나를 선택한 그림의 세 항구에 맞추는 아핀 변환으로 표시 좌표를 계산했다. 원본의 낡은 표식 자리는 이미지 도구로 보정한 부분만 사용하고, 새 이름과 점은 SVG 레이어로 배치했다. 전체 지형을 다시 생성한 결과를 최종 바탕으로 사용하지 않았다.
-
-화면의 이름은 주요 도시인 세계수 관리도시·로덴·세르나·하르덴·서안항·동안항·북부 관문도시·남동 평야도시와 벨레스·세계수다. 일반 도시의 이름과 대부분의 마을 표식은 이 축척에서 생략했다. 세계수는 대륙 크기의 나무 모형 대신 작은 위치 기호로 표시한다.
-
-### 에테르 월드맵
-
-![에테르의 채택된 다섯 대륙 월드맵과 공통 UI](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Images/ether-world-map-ui-approved-v1.png?raw=true)
-
-기존 [세계지도 v3 해안 좌표](Data/ether-world-map-land35-precise-v3.json)를 그대로 사용해 이그니스 타이가·아르베나·오르다스·세라디온·니베르를 배치했다. 지표 질감은 각 대륙의 해안 내부에만 적용하고 바다와 지명·공통 UI를 별도 레이어로 구성했다. 하단 전체에 이어지는 니베르와 오르다스의 내해·해협도 기존 해안 형상을 따른다.
-
-최종 PNG는 3,200×1,800이며, 상·하단 UI 사이의 지도 영역은 3,200×1,600으로 기존 2:1 비율을 유지한다. SVG는 지표 이미지를 내부에 포함하므로 별도 질감 파일 없이 열 수 있다. 세계 축척에서는 도시 표식을 생략하고 다섯 대륙 이름과 벨레스 좌표에 놓은 현재 위치 예시를 표시한다. 현재 위치는 게임에서 읽은 값이 아니다.
-
-제작 중 생성한 `terrain-plate.png`는 해안 안을 채우기 위한 중간 질감 이미지다. 바다·다섯 대륙의 외곽·UI를 합성하기 전의 자료이며 최종 월드맵으로 사용하지 않는다. 생성된 산맥·식생·설원 등의 내부 표현은 시각 제안으로, 기존 세부 지형이나 기후 자료와 정합을 검증한 결과가 아니다.
-
-## v1 제작 자료와 확인 범위
-
-v1 시안 보관본은 원본 작업 파일과 SHA-256이 같다. 파일 대응과 해시는 [벨레스·이그니스 보관 목록](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/approved-map-assets-v1.json)과 [에테르 월드맵 보관 목록](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ether-world-map-ui-approved-v1-assets.json)에 둔다. 원래 생성 입력문은 제작 당시 표현을 그대로 보존하므로 현재 기준과 다른 미채택 보정 지시가 포함될 수 있다. 후속 제작의 기준은 이 문서의 최종 시안 v2다.
-
-| 자료 | 확인할 내용 |
-|---|---|
-| [이그니스 생성 입력문](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ignis-map-ui-generation-v1-prompts.json) | 첫 화풍과 후속 평탄화 후보를 만들 때 사용한 입력 |
-| [도시 표기·바탕 보정 입력문](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ignis-map-ui-approved-v1-prompts.json) | 기본 제공 `image_gen`의 표기 수정과 원래 표식 제거 요청 |
-| [표시 좌표와 레이어 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ignis-map-ui-approved-v1-layout.json) | 세 기준점, 변환 행렬, 표식·글자 좌표, 원래 표식 제거 범위 |
-| [SVG·PNG 검사 결과](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ignis-map-ui-approved-v1-verification.json) | 표식 21개, 이름 10개, 상·하단 UI와 원본 픽셀 비교 |
-| [기존 지리 좌표](Data/ignis-continent-georeference-v1.json) | 도시·마을 이름과 지리 위치의 원자료 |
-| [에테르 지표 질감 생성 입력문](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ether-world-map-ui-approved-v1-prompt.json) | 해안 내부에 적용할 질감의 생성 조건과 원자료 |
-| [에테르 지도·UI 배치](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ether-world-map-ui-approved-v1-layout.json) | 화면과 지도 영역, 대륙별 범위, 이름과 현재 위치 예시 |
-| [에테르 해안선·출력 검사](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Data/ether-world-map-ui-approved-v1-verification.json) | 원본 해안 꼭짓점 32,129개, 다섯 대륙의 클립 참조·이름, 지도 비율과 PNG 크기 |
-
-2026-11-09 작업 파일 검사에서 주요 도시 8곳·일반 도시 12곳·벨레스의 표식 21개와 이름 10개가 표시 좌표 자료에 일치했다. 세계수 기호는 정착지 21개와 별도다. 상·하단 UI는 화풍을 선택한 원본과 픽셀이 같고, 전체 픽셀의 약 97.09%가 원본과 같았다. 수치의 근거는 위 검사 결과이며, 정본 좌표나 실제 게임에서 실행한 검증으로 해석하지 않는다.
-
-표시 좌표의 일치는 아핀 변환 뒤의 SVG 좌표를 확인한 결과다. 그림의 해안·물길·고도와 지리 좌표가 모두 정합한다는 뜻은 아니다. 작은 지역의 위치점이 가까이 보이는 것은 대륙 축척의 결과이며, 상세 배치는 기존 좌표 자료를 따른다.
-
-에테르 월드맵은 원본 해안 꼭짓점 32,129개를 모두 유지했고, 정규화 좌표의 최대 오차는 0이었다. 다섯 대륙의 해안 클립 참조와 이름, 지도 영역 비율, 출력 PNG 크기도 검사했다. 이 결과는 해안 외곽의 보존을 확인한 것이며 생성된 내부 지형의 정확도를 보장하지 않는다.
+- 이그니스 v1의 표시 좌표는 기존 좌표도의 서안항·동안항·세르나를 그림의 세 항구에 맞추는 아핀 변환으로 계산했다. 표시 좌표의 일치는 그림의 해안·물길·고도와 지리 좌표가 모두 정합한다는 뜻이 아니다.
+- 에테르 월드맵 v1은 [세계지도 v3 해안 좌표](Data/ether-world-map-land35-precise-v3.json)의 원본 해안 꼭짓점 32,129개를 모두 유지했고, 정규화 좌표의 최대 오차는 0이었다. 원자료는 [기존 지리 좌표](Data/ignis-continent-georeference-v1.json)와 함께 남아 있다.
 
 새 시안을 만들 때는 채택 이미지로 화풍과 UI를 맞춘 뒤 지명·위치점을 기존 좌표에서 배치한다. 편집 후에는 이름, 점의 위치, 글자 겹침과 수정 영역 밖의 변화를 대조한다. 실제 고도 자료 연결, 탐색 공개, 확대 단계, 입력 동작과 UE 화면 검증은 후속 작업이다.

@@ -17,7 +17,7 @@ refines: [43]
 
 ### 결정
 
-기존 세계지도 v3의 해안 좌표에 사실적인 지표 질감과 결정 43의 공통 UI를 적용한 완성본을 채택한다. 최종 PNG·SVG와 제작·검사 자료는 [에테르 월드맵](../ArtDirection/EtherWorldMap/MapPresentation.md#에테르-월드맵)에서 식별하고 벨레스·이그니스와 함께 관리한다.
+기존 세계지도 v3의 해안 좌표에 사실적인 지표 질감과 결정 43의 공통 UI를 적용한 완성본을 채택한다. 최종 PNG·SVG와 제작·검사 자료는 [에테르 월드맵](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/MapPresentation.md#에테르-월드맵)에서 식별하고 벨레스·이그니스와 함께 관리한다.
 
 다섯 대륙의 배치와 해안선을 유지한다. 지도 영역은 기존 2:1 비율을 따르며 UI를 포함한 전체 화면은 3,200×1,800이다. 세계 축척에서는 다섯 대륙 이름과 현재 위치 예시를 표시한다. 제작 중간의 지표 질감 이미지는 최종 지도에 포함되는 재료이며 채택 파일을 대신하지 않는다.
 
