@@ -2,6 +2,8 @@
 
 Windows Development의 Game·Client·실제 Server 패키지를 만들고 에디터를 거치지 않는 실행 파일에서 기능을 검사한다. 가장 최근 결과는 2026-10-28 UE 5.8.3의 [시연용 Client·Server 패키지](Packaging/Records.md#시연용-clientserver-패키지)이고, Game 패키지는 2026-10-12 [세계 모듈 분리 후 패키지](Packaging/Records.md#세계-모듈-분리-후-패키지)가 마지막이다. 전투·투사체·UI 검사는 같은 날의 [전투 모듈 분리 후 패키지](Packaging/Records.md#전투-모듈-분리-후-패키지)가 마지막이다. 이 문서는 패키지 구성, 생성·실행 방법, 패키지별 검증 기록을 소유한다. [StudyRoadmap](StudyRoadmap.md)의 단계 7 사양이며, 산출물은 기능 검토용이라 최종 아트·밸런스와 Shipping 배포본을 대신하지 않는다.
 
+이 문서가 말하는 실험장 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 [맵 리셋 이후](EnvironmentPlan.md#맵-리셋-이후)에 있다.
+
 ## 하위 문서
 
 | 문서 | 읽는 때 |

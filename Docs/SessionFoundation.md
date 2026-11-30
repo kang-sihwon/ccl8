@@ -2,12 +2,16 @@
 
 시작 화면에서 혼자 시작, 방 생성, 주소로 접속, 저장 불러오기, 종료를 제공하고, 호스트의 개인 체크포인트와 세계 저장의 플레이어 프로필, 원격 플레이어의 서버 발급 신원을 구현했다. 이 문서는 세션의 현재 계약과 메뉴, 접속 규칙을 소유하고 하위 문서로 안내한다. [StudyRoadmap](StudyRoadmap.md)의 단계 6 사양이다. 게임 중 Esc는 같은 메뉴를 열어 저장, 설정, 시작 화면 복귀를 제공한다. 전투 중에도 월드는 계속 실행되며 메뉴는 해당 플레이어의 입력만 막는다.
 
+이 문서가 말하는 `Campaign` 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 [맵 리셋 이후](EnvironmentPlan.md#맵-리셋-이후)에 있다.
+
 ## 하위 문서
 
 | 문서 | 읽는 때 |
 |---|---|
 | [개인 체크포인트](SessionFoundation/Checkpoint.md) | 저장 파일의 범위, 형식, 검증, 변환을 바꿀 때 |
-| [플레이어 복원](SessionFoundation/PlayerRestore.md) | 플레이어 프로필, 장비·인벤토리 복원, 다중 플레이어 준비, 원격 신원을 바꿀 때 |
+| [세계 플레이어 프로필](SessionFoundation/PlayerRestore/Profile.md) | 프로필 본문, 세계 참가자, 호스트 계정과 퀘스트의 확정 순서를 바꿀 때 |
+| [Loadout 복원 경계](SessionFoundation/PlayerRestore/Loadout.md) | 장비, 스킬, GAS 효과의 준비와 다중 플레이어 복원을 바꿀 때 |
+| [플레이어 신원과 계정](SessionFoundation/PlayerRestore/Identity.md) | 접속 키, 재접속, 복원 때의 접속자 유지, 계좌 생성을 바꿀 때 |
 | [세션 검증](SessionFoundation/Verification.md) | 메뉴, 접속, 저장의 실행 결과와 미확인 범위를 볼 때 |
 
 ## 현재 계약

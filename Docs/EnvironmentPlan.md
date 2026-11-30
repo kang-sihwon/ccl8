@@ -2,6 +2,12 @@
 
 천체·공통 시간, 날씨, 영구 지형 변경, 눈·물·불·공간 차폐, 생태계와 실험장을 단계 0-9로 나눠 구현하고 있다. 단계 0-7은 검증을 마쳤고 단계 8의 생태·생애와 단계 9의 통합·규모 검증이 진행 중이다. 이 문서는 자연 환경 전체의 확정 범위, 소유권과 실행 계약, 단계별 통과 기준을 소유한다. 사용자 확정 범위는 [결정 19](decisions/0019-natural-environment-and-labs.md)에 근거한다.
 
+## 맵 리셋 이후
+
+2026-11-24 리셋(`79b1d175`)에서 `Content/Maps`의 맵 21개를 지웠다. 이 문서들이 말하는 실험장 13개(`Tests/Celestial`, `Cycle`, `Decay`, `Ecology`, `Fire`, `Life`, `Persistence`, `Shelter`, `Snow`, `Terrain`, `Vegetation`, `Water`, `Weather`), `EnvironmentPlayground`, `EnvironmentScenario`, `CombatPlayground`, `MultiplayerPlayground`, `Campaign`, `FrontEnd`가 여기에 든다. 나머지 둘은 벨레스 시험 맵이다. 현재 기본 맵은 `Content/Level/Empty.umap`이다.
+
+C++ 시스템과 설정은 그대로 남아 있다. 각 문서의 맵 기반 검증 기록은 그때의 증거이며, 지금 같은 맵에서 다시 돌릴 수 있다는 뜻은 아니다. 2026-11-30 사용자는 실험장을 필요할 때 다시 만들기로 했다([결정 79](decisions/0079-docs-rewrite-and-cleanup.html)의 정리 중 확인). 다시 만들 때 이 문서와 하위 문서의 맵 배치를 기준으로 삼는다.
+
 ## 하위 문서
 
 | 문서 | 읽는 때 |
@@ -11,7 +17,9 @@
 | [검증 기준과 설계 검토](EnvironmentPlan/Criteria.md) | 실험 수치, 검증 방식, 추가 자연 현상, 설계 위험을 확인할 때 |
 | [통합 실험장](EnvironmentPlan/IntegratedLab.md) | 구역별 실험 메뉴, 입력 경로, 통합 맵 배치를 바꾸거나 확인할 때 |
 | [통합 검증](EnvironmentPlan/Integration.md) | 시간 분할, 프레임 계측, 통합 패키지 등 단계 9의 결과를 확인할 때 |
-| [단계 0-3 구현 기록](EnvironmentPlan/Stages0to3.md) | 시간·천체·지형 코어의 설계 근거와 당시 검증을 찾을 때 |
+| [시간과 실험장](EnvironmentPlan/Stages0to3/TimeAndLabs.md) | 공통 시계, 시간 트랜잭션, 통합 저장, 실험장 서버 계약의 근거가 필요할 때 |
+| [천체와 차폐](EnvironmentPlan/Stages0to3/Celestial.md) | 궤도, 일조, 표면 질의, 차폐, 환경 입력 저장의 근거가 필요할 때 |
+| [지형 코어](EnvironmentPlan/Stages0to3/TerrainCore.md) | 밀도 저장, 표면 추출, 후보 충돌과 확정 경계의 근거가 필요할 때 |
 
 ## 단계별 현황
 

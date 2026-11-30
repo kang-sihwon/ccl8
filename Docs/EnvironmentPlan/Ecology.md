@@ -11,8 +11,13 @@
 | [값 모델과 월드 진행](Ecology/Core.md) | 개체군, 시간순 생애 계산, 월드 진행과 저장을 바꿀 때 |
 | [Actor와 Mass 표현](Ecology/Representation.md) | 실제 표현과 실행권 전환을 바꿀 때 |
 | [식생](Ecology/Vegetation.md) | 식물 성장·연소·재생, 토양 결합, 구역 07 식생 표현을 바꿀 때 |
-| [음식](Ecology/Food.md) | 음식 부패, 보관 조건, 픽업, 컨테이너와 세계 저장을 바꿀 때 |
-| [생물 행동](Ecology/Behavior.md) | 이동 후보, 먹이 수지, 실제 공간 경로, 구역 06을 바꿀 때 |
+| [음식 상태와 인벤토리](Ecology/Food/State.md) | 부패와 곰팡이 모델, 묶음 합치기와 분할, 세션 저장을 바꿀 때 |
+| [컨테이너의 세계 저장](Ecology/Food/Containers.md) | 지속 ID, 언로드 기록, 복원 순서, 세션 저장과의 경계를 바꿀 때 |
+| [보관 환경과 구역 07](Ecology/Food/Storage.md) | 보관 조건, 날씨와 실내 연동, 위치 선택, 음식 비교 실험을 바꿀 때 |
+| [음식 픽업](Ecology/Food/Pickup.md) | 바닥 음식의 이력, 드롭, 회수, 세계 저장을 바꿀 때 |
+| [행동과 먹이 수지](Ecology/Behavior/Model.md) | 이동, 섭취, 기아, 무리, 먹이 원장을 바꿀 때 |
+| [실제 공간 경로](Ecology/Behavior/Space.md) | 충돌, 내비게이션, 수중과 공중 경로, 재개와 접속 검증을 바꿀 때 |
+| [구역 06 실험](Ecology/Behavior/Zone06.md) | 상시 배치, 메뉴, 공개 관측, 표현 전환을 바꿀 때 |
 | [Agent 생애](Ecology/AgentLife.md) | 나이, 수명, 노화 보호, GAS 치명 피해와 Actor 제거를 바꿀 때 |
 
 ## 구현 현황

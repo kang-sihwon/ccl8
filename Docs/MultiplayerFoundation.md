@@ -2,6 +2,8 @@
 
 `Source/CCL/`에 스폰, 이동과 카메라, 사망 후 개별 재스폰을 구현했고 Standalone, Dedicated Server, Listen Server에서 자동 검사로 확인했다. 이 문서는 이 기본 흐름의 책임 배치, 인터페이스, 조작을 소유한다. 근거는 [결정 5](decisions/0005-run-modes-and-respawn.md)다. 테스트 맵은 `Content/Maps/MultiplayerPlayground.umap`이다.
 
+이 문서가 말하는 `MultiplayerPlayground` 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 [맵 리셋 이후](EnvironmentPlan.md#맵-리셋-이후)에 있다.
+
 ## 하위 문서
 
 | 문서 | 읽는 때 |

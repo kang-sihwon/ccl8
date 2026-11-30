@@ -2,6 +2,8 @@
 
 마을 출발, 일반 적 구간, 보스 전투, 승리 표시를 하나의 플레이 가능한 흐름으로 연결했고 Standalone, Dedicated, Listen에서 진행과 늦은 접속을 검증했다. 이 문서는 진행 맵의 구성, 진행 상태의 책임과 권위, 인터페이스와 검증 기록을 소유한다. [StudyRoadmap](StudyRoadmap.md)의 단계 3 구현 사양이다. 제작 범위는 [Direction](Direction.md), 최소 전투 규칙은 [CombatFoundation](CombatFoundation.md), 적 유형과 보급품의 데이터는 [ContentFoundation](ContentFoundation.md)이 소유한다.
 
+이 문서가 말하는 `Campaign` 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 [맵 리셋 이후](EnvironmentPlan.md#맵-리셋-이후)에 있다.
+
 ## 목표와 제약
 
 플레이어 대 적 전투를 유지하고 월드 진행은 서버가 결정한다. 접속자는 같은 진행 상태를 보고, 각자의 사망·재스폰은 독립적으로 처리한다. 협동·대전의 최종 규칙과 게스트 성장 저장은 이 단계에서 정하지 않았다.

@@ -8,7 +8,8 @@
 
 | 문서 | 읽는 때 |
 |---|---|
-| [테스트 프롬프트](ConceptImageToolTest/Prompts.md) | 시험에 쓴 프롬프트 원문이 필요할 때 |
+| [1라운드 프롬프트](ConceptImageToolTest/Prompts/Round1.md) | T1-T7과 이미지→3D 단계의 입력을 볼 때. 원문은 측정 입력이므로 고치지 않는다 |
+| [2라운드 프롬프트](ConceptImageToolTest/Prompts/Round2.md) | T0 시안과 T8-T12의 입력을 볼 때. 원문은 측정 입력이므로 고치지 않는다 |
 | [시험 결과](ConceptImageToolTest/Results.md) | 도구별 결과, 채점, 사용자 순위를 확인할 때 |
 
 ## 피사체의 지위
