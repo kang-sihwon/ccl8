@@ -94,3 +94,29 @@ test('links to the retired log or to the wrong decision file are reported', t =>
   assert.match(output, /retired Docs\/DesignLog\.md/);
   assert.match(output, /missing decision file/);
 });
+
+test('the HTML index turns owner links into anchors and escapes text', t => {
+  const root = repository(t, {
+    'Docs/decisions/0001-first.md': decision(1).replace('요약 1', '`A<B` 요약'),
+    'Docs/decisions/0002-second.md': decision(2, 'refines: [1]\n'),
+  });
+  const { decisions } = loadDecisions(root);
+  const page = render(decisions, 'Docs/Decisions.html');
+  assert.match(page, /<td><a href="decisions\/0001-first\.md">결정 1<\/a><\/td><td>주제<\/td><td><code>A&lt;B<\/code> 요약<\/td><td>유효<\/td><td>결정 2에서 구체화<\/td><td><a href="Coding\.md">Coding<\/a><\/td>/);
+  assert.match(page, /^<!doctype html>/);
+});
+
+test('decision links inside HTML documents are checked, script text is not', t => {
+  const root = repository(t, {
+    'Docs/decisions/0001-first.md': decision(1),
+    'Docs/decisions/0002-second.md': decision(2),
+    'Docs/Page.html': '<p><a href="decisions/0001-first.md">결정 2</a></p>\n<script>"<a href=\\"decisions/0001-first.md\\">결정 9</a>"</script>\n<a href="DesignLog.md">옛</a>\n',
+  });
+  const { decisions } = loadDecisions(root);
+  fs.writeFileSync(path.join(root, 'Docs/Decisions.md'), render(decisions));
+  const { code, output } = check(root);
+  assert.equal(code, 1);
+  assert.match(output, /Docs\/Page\.html:1: "결정 2" links to decision 1/);
+  assert.match(output, /Docs\/Page\.html:3: links to the retired Docs\/DesignLog\.md/);
+  assert.doesNotMatch(output, /결정 9/);
+});

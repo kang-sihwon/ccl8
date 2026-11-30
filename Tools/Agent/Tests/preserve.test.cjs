@@ -60,3 +60,15 @@ test('allowed removals are not reported', () => {
   const allowed = new Set(['decision\t결정 5', 'number\t60']);
   assert.deepEqual(missing(old, fresh, { allowed }), []);
 });
+
+test('an HTML rewrite of a Markdown document keeps its tokens and renamed links', () => {
+  const old = [{ path: 'Docs/A.md', text: '---\nnumber: 7\ndate: 2026-10-01\n---\n\n# 제목\n\n근거는 결정 12다. 폭은 120ms, `Tools/Agent/docs.cjs`를 쓴다. [B](B.md#절) [C](Sub/C.md)\n\n```text\n크기 1280x720\n```\n' }];
+  const fresh = [{ path: 'Docs/A.html', text: '<!doctype html><html><head>\n<!--\n---\nnumber: 7\ndate: 2026-10-01\n---\n-->\n<style>.x{width:999px}</style></head><body><main><h1 id="제목">제목</h1>\n<p>근거는 결정 12다. 폭은 120ms, <code>Tools/Agent/docs.cjs</code>를 쓴다. <a href="B.html#절">B</a> <a href="Sub/C.html">C</a></p>\n<pre><code>크기 1280x720</code></pre>\n</main></body></html>\n' }];
+  assert.deepEqual(compare(old, fresh), []);
+});
+
+test('an HTML rewrite still reports what it dropped', () => {
+  const old = [{ path: 'Docs/A.md', text: '근거는 결정 12다. 폭은 120ms다. [B](B.md#절)\n' }];
+  const fresh = [{ path: 'Docs/A.html', text: '<p><a href="B.html#다른">B</a></p><script>"결정 12 120ms"</script>\n' }];
+  assert.deepEqual(compare(old, fresh).map(item => `${item.category} ${item.token}`), ['decision 결정 12', 'number 120ms', 'link Docs/B.md#절']);
+});

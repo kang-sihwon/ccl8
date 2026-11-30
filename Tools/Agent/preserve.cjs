@@ -19,8 +19,12 @@ const NUMBER = /\d{4}-\d{2}-\d{2}|(?<![\w.])\d+x\d+(?![\w])|(?<![\w.])\d+(?:[.,]
 const PATH_LIKE = /[\\/]|\.[A-Za-z][A-Za-z0-9]{0,5}$/;
 
 const posix = file => file.split(path.sep).join('/');
+// 결정 79의 HTML 전환에서 x.md는 같은 자리의 x.html이 된다. 두 확장자를 같은 문서로 비교한다.
+const sameDocument = file => file.replace(/\.md$/, '.html');
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'", nbsp: ' ' };
+const decodeEntities = text => text.replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (_, name) => ENTITIES[name]);
 
-// Link targets resolve against the document so a moved document keeps comparable targets.
+/** Link targets resolve against the document so a moved document keeps comparable targets. */
 function linkKey(docPath, target, renames) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return target;
   const [file, anchor] = target.split('#');
@@ -31,7 +35,28 @@ function linkKey(docPath, target, renames) {
   return anchor === undefined ? resolved : `${resolved}#${anchor}`;
 }
 
+/** Rewrites an HTML document as Markdown-like lines so extract() compares the same tokens. */
+function htmlToText(text) {
+  const attr = (tag, name) => decodeEntities(tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'))?.slice(1).find(value => value !== undefined) ?? '');
+  return decodeEntities(text
+    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '')
+    // 주석은 지우지 않는다. HTML 결정의 머리말이 주석 안에 있다.
+    .replace(/<!--|-->/g, '\n')
+    .replace(/<pre\b[^>]*>([\s\S]*?)<\/pre\s*>/gi, (_, code) => `\n\`\`\`\n${code.replace(/<[^>]+>/g, '')}\n\`\`\`\n`)
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code\s*>/gi, (_, code) => `\`${code.replace(/<[^>]+>/g, '')}\``)
+    .replace(/<img\b[^>]*>/gi, tag => `![${attr(tag, 'alt')}](${attr(tag, 'src')})`)
+    .replace(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi, (all, attrs, inner) => {
+      const href = attr(attrs, 'href');
+      return href ? `[${inner.replace(/<[^>]+>/g, '')}](${href})` : inner;
+    })
+    .replace(/<\/?(p|div|li|ul|ol|tr|table|thead|tbody|h[1-6]|blockquote|section|main|br|hr|title|head|body|html)\b[^>]*>/gi, '\n')
+    .replace(/<\/?(td|th)\b[^>]*>/gi, ' | ')
+    .replace(/<[^>]+>/g, ''));
+}
+
+/** Collects the decision, number, path, and link tokens of one document with their first line. */
 function extract(docPath, text, renames) {
+  if (docPath.endsWith('.html')) text = htmlToText(text);
   const tokens = new Map(CATEGORIES.map(category => [category, new Map()]));
   const add = (category, token, line) => {
     if (!tokens.get(category).has(token)) tokens.get(category).set(token, line);
@@ -69,10 +94,12 @@ function extract(docPath, text, renames) {
   return tokens;
 }
 
+/** Reads a file as it was at the given revision. */
 function readOld(base, file) {
   return execFileSync('git', ['show', `${base}:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 
+/** Reads the allow file: one "<category> <token>" per line, "#" starts a comment. */
 function readAllow(file) {
   const allowed = new Set();
   if (!file) return allowed;
@@ -86,7 +113,7 @@ function readAllow(file) {
   return allowed;
 }
 
-// old: [{ path, text }], fresh: [{ path, text }]. Returns missing tokens with their first old location.
+/** old: [{ path, text }], fresh: [{ path, text }]. Returns missing tokens with their first old location. */
 function compare(old, fresh, { renames = [], allowed = new Set() } = {}) {
   const have = new Map(CATEGORIES.map(category => [category, new Set()]));
   for (const doc of fresh) {
@@ -98,11 +125,18 @@ function compare(old, fresh, { renames = [], allowed = new Set() } = {}) {
   // as a longer path ending in it (`helpers/` kept as `.claude/helpers/`).
   // A link to one of the new documents themselves needs no link: its target is part of the set.
   // A relative path (`../VersionControl.md`) is also compared by the repository path it resolves to.
+  // 링크는 .md와 .html을 같은 문서로 맞춘 형태로도 비교한다. 보고하는 토큰은 원래 모양을 쓴다.
+  const linkDocument = token => {
+    const [file, ...anchor] = token.split('#');
+    return [sameDocument(file), ...anchor].join('#');
+  };
+  const sameLinks = new Set([...have.get('link')].map(linkDocument));
   const linkedFiles = new Set([...have.get('link')].map(token => token.split('#')[0]).concat(fresh.map(doc => doc.path)));
+  const sameFiles = new Set([...linkedFiles].map(sameDocument));
   const paths = [...have.get('path'), ...linkedFiles];
   const kept = (category, token, docPath) => {
     if (have.get(category).has(token)) return true;
-    if (category === 'link') return !token.includes('#') && linkedFiles.has(token);
+    if (category === 'link') return sameLinks.has(linkDocument(token)) || (!token.includes('#') && sameFiles.has(sameDocument(token)));
     if (category === 'path') {
       const resolved = /^\.\.?\//.test(token) ? linkKey(docPath, token, renames) : token;
       return paths.some(candidate => candidate === token || candidate === resolved || candidate.endsWith(`/${token}`));
@@ -124,6 +158,7 @@ function compare(old, fresh, { renames = [], allowed = new Set() } = {}) {
   return missing;
 }
 
+/** Parses the command line into old and new paths, base revision, renames, and the allow file. */
 function parseArgs(argv) {
   const options = { old: [], fresh: [], base: 'HEAD', renames: [], allow: null };
   let list = null;
@@ -146,6 +181,7 @@ function parseArgs(argv) {
   return options;
 }
 
+/** Runs the command line and returns the exit code. */
 function main(argv) {
   let options;
   try {
@@ -173,4 +209,4 @@ if (require.main === module) {
   process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { extract, compare, linkKey, main };
+module.exports = { extract, compare, linkKey, htmlToText, main };

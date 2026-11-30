@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { anchors, slug, checkRepository, main } = require('../docs.cjs');
+const { anchors, htmlAnchors, slug, checkRepository, main } = require('../docs.cjs');
 
 function repository(t, files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ccl8-docs-'));
@@ -73,6 +73,52 @@ test('known broken links pass until they resolve', t => {
   assert.deepEqual(checkRepository(root, known).findings, []);
   fs.writeFileSync(path.join(root, 'Docs/Gone.md'), '# 있음\n');
   assert.deepEqual(checkRepository(root, known).findings.map(finding => finding.kind), ['known']);
+});
+
+test('HTML documents are checked for links, ids, and reachability', t => {
+  const root = repository(t, {
+    'Docs/README.md': '# 지도\n\n[가이드](Guide.html#모바일-원격-열람)\n',
+    'Docs/Guide.html': '<main><h2 id="모바일-원격-열람">열람</h2><a href="Leaf.md#절">잎</a> <a href="Gone.html">없음</a> <a href="#없는-앵커">자기</a></main>\n',
+    'Docs/Leaf.md': '# 잎\n\n## 절\n',
+    'Docs/Orphan.html': '<main></main>\n',
+  });
+  assert.deepEqual(kinds(root).sort(), ['anchor', 'file', 'map']);
+});
+
+test('HTML scripts, styles, comments, and assembled URLs are not static links', t => {
+  const root = repository(t, {
+    'Docs/README.html': [
+      '<!-- <a href="Gone1.html"> -->',
+      '<style>.a{background:url("Gone2.png")}</style>',
+      '<script>const x = "<a href=\\"Gone3.html\\">";</script>',
+      '<img src="data:image/png;base64,AAAA"> <a href="https://example.com/x">외부</a>',
+      '<a href="${base}/Gone4.html">조립</a> <a href="Sub/?v=2">하위</a>',
+    ].join('\n'),
+    'Docs/Sub/index.html': '<main>하위</main>\n',
+  });
+  assert.deepEqual(kinds(root), []);
+});
+
+test('anchors into scripted HTML are not judged statically', t => {
+  const root = repository(t, {
+    'Docs/README.md': '# 지도\n\n[사례](App.html#case-x) [정적](Static.html#case-x)\n',
+    'Docs/App.html': '<main id="app"></main><script>app.id = "case-x";</script>\n',
+    'Docs/Static.html': '<main></main>\n',
+  });
+  assert.deepEqual(checkRepository(root).findings.map(finding => finding.text), ['Docs/README.md:3: missing anchor Static.html#case-x']);
+});
+
+test('the HTML map wins over the Markdown map once it exists', t => {
+  const root = repository(t, {
+    'Docs/README.md': '# 옛 지도\n',
+    'Docs/README.html': '<main><a href="Leaf.html">잎</a></main>\n',
+    'Docs/Leaf.html': '<main>잎</main>\n',
+  });
+  assert.deepEqual(checkRepository(root).findings.map(finding => finding.text), ['Docs/README.md: not reachable from Docs/README.html']);
+});
+
+test('HTML anchors are read from id and name attributes', () => {
+  assert.deepEqual([...htmlAnchors('<h2 id="절-A">x</h2><a name=\'b&amp;c\'></a><script>x.id="dyn"</script>')], ['절-a', 'b&c']);
 });
 
 test('the command exits by outcome and rejects unknown modes', t => {

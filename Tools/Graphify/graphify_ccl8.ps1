@@ -324,8 +324,11 @@ function Get-CorpusFiles {
         [string]$Kind
     )
 
-    $allMarkdown = Get-ChildItem -LiteralPath $DocsRoot -Recurse -File -Filter "*.md"
-    foreach ($file in $allMarkdown) {
+    # 결정 79 이후 문서는 HTML이다. 큰 HTML은 이미지·데이터를 품은 뷰어라서 문서 그래프에서 뺀다.
+    $maxHtmlBytes = 512KB
+    $allDocuments = Get-ChildItem -LiteralPath $DocsRoot -Recurse -File |
+        Where-Object { $_.Extension -eq ".md" -or ($_.Extension -eq ".html" -and $_.Length -le $maxHtmlBytes) }
+    foreach ($file in $allDocuments) {
         $relativePath = Get-ProjectRelativePath -Path $file.FullName
         $normalized = $relativePath.Replace("/", "\")
         $isImages = $normalized -match "^Docs\\Images(\\|$)"
