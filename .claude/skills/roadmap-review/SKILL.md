@@ -18,6 +18,6 @@ disable-model-invocation: true
 
 ## 출력
 
-대상 파일명에 버전 번호가 있으면 같은 번호로 `review_log_v<N>.md`를 새로 만든다. 예를 들어 `StudyRoadmap_v2.md`를 검토하면 `review_log_v2.md`를 만든다. 버전 번호가 없으면 같은 폴더에 `review_log.md`를 만든다.
+대상과 같은 폴더에 검토 기록을 HTML로 새로 만든다. 틀은 `../../../Docs/WritingGuide.html`의 HTML 형식을 따른다. 대상 파일명에 버전 번호가 있으면 같은 번호로 `review_log_v<N>.html`을 만든다. 예를 들어 `StudyRoadmap_v2.html`을 검토하면 `review_log_v2.html`을 만든다. 버전 번호가 없으면 `review_log.html`을 만든다.
 
-각 지적은 `파일:섹션 - 문제 - 수정 방향` 형식의 한 줄로 적는다. 지적할 내용이 없으면 파일 본문에 정확히 `지적 0건` 한 줄만 적는다.
+각 지적은 `파일:섹션 - 문제 - 수정 방향` 형식으로 목록의 `<li>` 하나에 적는다. 지적할 내용이 없으면 본문에 정확히 `지적 0건` 한 문장만 적는다.
