@@ -3,8 +3,8 @@ number: 56
 date: 2026-11-14
 title: "지도 제작 자료의 도안 중심 정리"
 topic: "지도 아트"
-status: "유효"
-summary: "지도 도안·원본 좌표·열람에 필요한 참조를 보존하고 임시 이미지·중복 출력·실험 스크립트를 제거한다"
+status: "유효(부분)"
+summary: "지도 도안·원본 좌표·열람에 필요한 참조를 보존하고 임시 이미지·중복 출력·실험 스크립트를 제거한다. 비교 그림과 검사 결과의 보존은 결정 79에서 현행 뷰어와 유효 결정이 가리키는 파일만 남기는 기준으로 대체했다"
 owners: "[제작 도안 보관과 사용](../ArtDirection/EtherWorldMap/IgnisSharedTerrain.md#제작-도안-보관과-사용)"
 supersedes_part: [55]
 ---

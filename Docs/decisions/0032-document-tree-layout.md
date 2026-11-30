@@ -3,8 +3,8 @@ number: 32
 date: 2026-10-31
 title: "문서 트리의 폴더 배치"
 topic: "문서 구조"
-status: "유효"
-summary: "나뉜 문서의 부모는 원래 경로에 두고 하위는 같은 이름의 폴더에 둔다. 환경 문서 군은 `Docs/EnvironmentPlan/` 아래로 모은다. 큰 기록의 추가 정리는 해당 시스템을 다룰 때 한다"
+status: "유효(부분)"
+summary: "나뉜 문서의 부모는 원래 경로에 두고 하위는 같은 이름의 폴더에 둔다. 환경 문서 군은 `Docs/EnvironmentPlan/` 아래로 모은다. 큰 기록의 추가 정리는 해당 시스템을 다룰 때 한다. 하위 없이 안내만 하는 문서는 결정 79에 따라 상위 문서에 합칠 수 있다"
 owners: "[WritingGuide](../WritingGuide.md#문서-구조)"
 refines: [30]
 ---
