@@ -13,7 +13,7 @@ refines: [46]
 
 ### 배경
 
-사용자는 현재 지도 작업을 실제 게임에 적용할 도안을 만드는 단계로 이해했다. 이어 세계수 관리도시 일대 이미지를 제시하며 적어도 해당 화면처럼 보여야 보고 작업할 수 있다고 요구했다. 첨부 이미지와 보관 중인 [M01 시안](../ArtDirection/EtherWorldMap/Atlas/Ignis-v1/M01.png)은 1,672×941px RGB 픽셀이 동일함을 확인했다.
+사용자는 현재 지도 작업을 실제 게임에 적용할 도안을 만드는 단계로 이해했다. 이어 세계수 관리도시 일대 이미지를 제시하며 적어도 해당 화면처럼 보여야 보고 작업할 수 있다고 요구했다. 첨부 이미지와 보관 중인 [M01 시안](https://github.com/kang-sihwon/ccl8/blob/26b20a58d0b2385b83cae9cd6f4babe950d3a949/Docs/ArtDirection/EtherWorldMap/Atlas/Ignis-v1/M01.png)은 1,672×941px RGB 픽셀이 동일함을 확인했다.
 
 ### 결정
 
