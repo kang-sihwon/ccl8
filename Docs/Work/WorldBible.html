@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계관·게임 방향 재정립</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="세계관게임-방향-재정립">세계관·게임 방향 재정립</h1>
+<p>상위 문서는 <a href="README.html">진행 중인 작업</a>이고 근거는 <a href="../decisions/0081-lift-game-content-constraints.html">결정 81</a>이다. 초안 파일은 <a href="../Narrative/Drafts/2026-12-01-world-bible.html">재정립 초안</a>이 묶는다.</p>
+
+<h2 id="목표">목표</h2>
+<ul>
+<li><strong>게임:</strong> 위처·GTA6급 오픈월드 판타지 RPG. 현실에 가까운 상호작용과 시뮬레이션을 합친다.</li>
+<li><strong>이야기:</strong> 더 넓고 깊고 전투적인 이야기로 다시 세운다.</li>
+<li><strong>깊이:</strong> 세계 전체는 골격, 시작 지역은 정밀층으로 만든다. 종교, 종족, 몬스터, NPC, 시뮬레이션 기반 설정을 포함한다.</li>
+<li><strong>범위 밖:</strong> 코드, UE 콘텐츠, 생성 도구, 지도집, 아트의 수정. 영향은 영향표로 모아 P14의 나중 결정에서 다룬다.</li>
+</ul>
+
+<h2 id="운영">운영</h2>
+<ul>
+<li><strong>단계 시작:</strong> 스킬·역할·산출물을 먼저 보여 주고 확인받는다(<a href="../decisions/0038-skill-selection-and-creation-suite.html">결정 38</a>).</li>
+<li><strong>절차:</strong> <a href="../Narrative/Workflow.html">서사 작업 절차</a>를 따른다. 작성자, 읽기 전용 독립 검토자, 승인자(사용자)를 나누고 검토 PASS를 승인으로 읽지 않는다.</li>
+<li><strong>현재안:</strong> 단계마다 관련 현재안을 대조표(현재안 항목, 근거 결정, 재사용·수정·교체 후보, 하류 영향)로 붙이고, 교체는 새 결정의 <code>supersedes_part</code>로 남긴다.</li>
+<li><strong>다른 작품:</strong> 문서 구조와 로어 전달 방식만 분석한다. 고유 이름, 문장, 설정 조합은 가져오지 않는다.</li>
+<li><strong>결정 번호:</strong> 81은 제약 해제, 82는 스킬 보강, 그 뒤는 단계 순서대로 쓴다.</li>
+</ul>
+
+<h2 id="단계">단계</h2>
+<table>
+<thead>
+<tr><th>단계</th><th>다룰 것</th><th>주 스킬</th><th>상태</th></tr>
+</thead>
+<tbody>
+<tr><td>P1 제약 해제</td><td>범위·금지·고정·설계 규칙·제작 중단 문장의 효력 해제, 원장과 설계 원칙 목록, 범위 문서 수정</td><td>ccl8-docs, writing-for-agents</td><td>완료. 2026-12-01 결정 81, <a href="../Narrative/Drafts/2026-12-01-world-bible/2026-12-01-constraint-ledger.html">제약 원장</a>, <a href="../Narrative/Drafts/2026-12-01-world-bible/2026-12-01-first-chapter-design-principles.html">첫 장 설계 원칙</a></td></tr>
+<tr><td>PS 스킬 보강</td><td>전용 스킬 <code>peoples-creator</code>, <code>creature-creator</code>, <code>quest-designer</code>, <code>lore-writer</code>와 worldbuilding-studio 참조 <code>history.md</code>, <code>polities.md</code>. <code>systems-designer</code>를 둘지 grilling. 결정 82</td><td>writing-for-agents, ccl8-docs</td><td>대기</td></tr>
+<tr><td>P0 재활용 후보</td><td>현재안을 다시 쓸 후보로 목록화(세계 전제, 벨레스 첫 장, 인물 24명, 세력·계급, 여정, 몬스터 후보, 이그니스 36곳, 관직). 바이블 주제 점검표</td><td>ccl8-narrative</td><td>대기</td></tr>
+<tr><td>P0.5 방향·기둥</td><td>장르, 플레이어 판타지, 전투 기둥, 시뮬레이션 깊이, 멀티플레이, 아트 방향, 경험 원칙 재채택, 시작 지역</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>P2 조사</td><td>중세 제도, 오픈월드 바이블 구조, 시스템 시뮬레이션 관행, 로어 전달, 한국어 속어 충돌</td><td>reference-research</td><td>대기</td></tr>
+<tr><td>P3 구조·장치</td><td>장 문서 구조, ID 체계, 사실 층 태그, 시뮬레이션 칸 형식, 검사 도구</td><td>ccl8-narrative, ccl8-docs</td><td>대기</td></tr>
+<tr><td>P4-P11</td><td>우주론·신화·마법, 연표, 민족·종족·언어, 종교, 정치체·신분, 문화, 생태·크리처, 지리·중첩도</td><td>단계별 제작 스킬</td><td>대기</td></tr>
+<tr><td>P12 시작 지역</td><td>지역·정착지 기능, 가계, 가구 사건 풀, 명부 생성 규칙, 주요 NPC</td><td>character-creator</td><td>대기</td></tr>
+<tr><td>P13 본편</td><td>본편 플롯, 인물, 여정, 첫 장, 퀘스트</td><td>quest-designer, creative-fiction-writer</td><td>대기</td></tr>
+<tr><td>P14 통합</td><td>연속성 검토, 용어 사전, 로어 전달, 나중 결정 표(제작 범위 포함)</td><td>lore-writer, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>PSIM</td><td>NPC 일과, 경제, 법·치안, 평판, 소유, 생태, 시간·날씨, 상호작용 규칙, 정보 전파, 인구 3층, 상속, 제작을 각 장의 시뮬레이션 절로 채운다</td><td>game-designer-assistant</td><td>P4-P12와 함께</td></tr>
+</tbody>
+</table>
+
+<h2 id="다음-행동">다음 행동</h2>
+<p>PS와 P0을 시작한다. 각 단계 전에 스킬·역할·산출물을 사용자에게 확인받는다.</p>
+
+<h2 id="아직-모르는-것">아직 모르는 것</h2>
+<ul>
+<li>제작 범위와 일정. P14에서 정한다.</li>
+<li>세계 전제(에테르, 거목, 검은 결정, 무휴기관)와 벨레스 첫 장을 재채택할지. P0.5에서 정한다.</li>
+<li>시뮬레이션 설계를 game-designer-assistant로 감당할지 전용 스킬을 둘지. PS에서 정한다.</li>
+<li>벨레스 UE 프로토타입과 아트를 새 방향에서 어떻게 쓸지. P14의 나중 결정이다.</li>
+</ul>
+</main></body></html>
