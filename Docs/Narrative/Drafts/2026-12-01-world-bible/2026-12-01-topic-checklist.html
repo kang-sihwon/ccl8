@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이블 주제 점검표</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="바이블-주제-점검표">바이블 주제 점검표</h1>
+<p>각 ID는 한 행에만 넣었다. J0127은 신화와 도감 두 부분으로 나눠 적었다. 세계관·게임 방향 재정립(<a href="../../../Work/WorldBible.html">작업 지도</a>)의 P0 산출물이다. 세계 바이블이 다뤄야 할 주제를 빠짐없이 단계에 배정하려는 점검표다. P14 통합 때 모든 행이 "다룸" 또는 "제외(이유)"가 되어야 한다.</p>
+<p><strong>원천:</strong> Jenova 공개 글 2,947개 중 분류가 "세계관·지도"인 36개와 "게임 설계·제작"인 93개, 합계 129개의 제목과 목적이다(<code>git show 26b20a58:Docs/AgentToolingResearch/2026-11-04-jenova-resources/catalog.csv</code>, 2026-12-01 파싱). 글의 문장과 설정은 가져오지 않고 주제 이름만 썼다. 카드 게임, 비주얼 노벨, 보드게임, 퍼즐 게임 제작 글 26개는 장르가 달라 묶음으로 제외했다. Jenova가 다루지 않지만 재정립 계획에 있는 주제는 "계획" 출처로 더했다.</p>
+
+<h2 id="세계의-바탕">세계의 바탕</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>창세, 신계, 신화, 예언</td><td>J0126, J0127(신화 부분), J0447, J0448, J0637</td><td>P4</td><td>mythology-creator</td><td>대기</td></tr>
+<tr><td>마법 체계(규칙, 비용, 한계, 위계)</td><td>J0103, J0044(주문 설계), J0087(수련 단계 구조만 참고)</td><td>P4</td><td>mythology-creator, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>시대 구분, 전쟁사, 왕조, 연표</td><td>J0003, J0282</td><td>P5</td><td>worldbuilding-studio(history.md)</td><td>대기</td></tr>
+<tr><td>역사의 분기점과 다른 결과(대체 역사식 인과 점검)</td><td>J0517, J0846, J0847, J1683, J2599</td><td>P5</td><td>worldbuilding-studio(history.md)</td><td>대기</td></tr>
+<tr><td>민족, 지성 종족, 집단 관계사</td><td>계획</td><td>P6</td><td>peoples-creator</td><td>대기</td></tr>
+<tr><td>가상 언어, 명명 규칙, 문자</td><td>J0158, J0159</td><td>P6</td><td>conlang-creator</td><td>대기</td></tr>
+<tr><td>종교의 교리, 경전, 의례, 교단</td><td>J0116, J0117</td><td>P7</td><td>religion-creator</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="사회와-제도">사회와 제도</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>법, 재판, 처벌</td><td>J0004</td><td>P8, PSIM</td><td>worldbuilding-studio(polities.md), simulation-designer</td><td>대기</td></tr>
+<tr><td>화폐, 환전, 가치</td><td>J0008</td><td>P8</td><td>worldbuilding-studio(polities.md)</td><td>대기</td></tr>
+<tr><td>세력과 그 세력이 만드는 플레이</td><td>J0454</td><td>P8</td><td>worldbuilding-studio</td><td>대기</td></tr>
+<tr><td>세력 평판의 단계와 NPC 반응</td><td>J0025</td><td>PSIM(P8)</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>신분, 승계, 가문</td><td>계획</td><td>P8</td><td>worldbuilding-studio(polities.md)</td><td>대기</td></tr>
+<tr><td>군사 동원과 전쟁 수행</td><td>계획</td><td>P8</td><td>worldbuilding-studio(polities.md)</td><td>대기</td></tr>
+<tr><td>시장, 가격, 교역 시뮬레이션</td><td>J0283, J0276</td><td>PSIM(P8)</td><td>simulation-designer, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>문화, 관습, 생활 방식</td><td>J0009</td><td>P9</td><td>peoples-creator, worldbuilding-studio</td><td>대기</td></tr>
+<tr><td>음식, 식재료, 식문화</td><td>J0006</td><td>P9</td><td>worldbuilding-studio</td><td>대기</td></tr>
+<tr><td>축제와 공동체 의례</td><td>J0007</td><td>P9</td><td>worldbuilding-studio, religion-creator</td><td>대기</td></tr>
+<tr><td>건축, 재료, 도시 경관</td><td>J0010</td><td>P9, P11</td><td>worldbuilding-studio, map-maker</td><td>대기</td></tr>
+<tr><td>문장(紋章), 휘장, 상징</td><td>J0005</td><td>P9(연결만 기록)</td><td>graphic-designer</td><td>대기</td></tr>
+<tr><td>여관·주점 같은 정착지의 모이는 곳</td><td>J0459</td><td>P12</td><td>worldbuilding-studio</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="생태와-공간">생태와 공간</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>크리처 생태와 도감</td><td>J0127(도감 부분), 계획</td><td>P10</td><td>creature-creator</td><td>대기</td></tr>
+<tr><td>세계·지역 지도, 대륙과 왕국</td><td>J0130, J0131, J0248, J0279</td><td>P11</td><td>map-maker</td><td>대기</td></tr>
+<tr><td>육각 칸 탐험식 지역 구성(오픈월드 탐험 구역)</td><td>J0461</td><td>P11</td><td>map-maker</td><td>대기</td></tr>
+<tr><td>던전 지도, 전투 지도</td><td>J0464, J0467</td><td>P14 나중 결정(레벨 설계)</td><td>map-maker, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>정착지 기능과 주민 층</td><td>계획</td><td>P12</td><td>worldbuilding-studio, character-creator</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="인물과-이야기">인물과 이야기</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>NPC 생성, 인물 배경</td><td>J1540, J0359</td><td>P12</td><td>character-creator</td><td>대기</td></tr>
+<tr><td>악역과 보스의 동기</td><td>J0365, J0466</td><td>P13</td><td>character-creator, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>퀘스트 체계, 분기 임무, 사이드 퀘스트, 퀘스트 계기</td><td>J0274, J0314, J0403, J0408, J1538</td><td>P13</td><td>quest-designer</td><td>대기</td></tr>
+<tr><td>선택과 결과의 대응</td><td>J0340</td><td>P13</td><td>quest-designer</td><td>대기</td></tr>
+<tr><td>퀘스트 실패와 깨진 갈래</td><td>J0022</td><td>P13</td><td>quest-designer</td><td>대기</td></tr>
+<tr><td>분기 서사와 대화 나무</td><td>J0280, J0357, J0361, J1542</td><td>P13</td><td>creative-fiction-writer, quest-designer</td><td>대기</td></tr>
+<tr><td>반전과 갈등의 판돈</td><td>J0258, J0261</td><td>P13</td><td>creative-fiction-writer</td><td>대기</td></tr>
+<tr><td>추리형 단서 배치</td><td>J0042, J0074</td><td>P13</td><td>quest-designer</td><td>대기</td></tr>
+<tr><td>기술 도전의 판돈과 결과</td><td>J0045</td><td>P13</td><td>quest-designer, game-designer-assistant</td><td>대기</td></tr>
+<tr><td>함정과 탐험 퍼즐</td><td>J0389, J0446, J0303</td><td>P14 나중 결정(레벨 설계)</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>세계 안의 편지, 신문, 게시물</td><td>J0002</td><td>P14</td><td>lore-writer</td><td>대기</td></tr>
+<tr><td>아이템, 전리품, 마법 유물, 저주의 설명</td><td>J0450, J0451, J0048</td><td>P14</td><td>lore-writer, game-designer-assistant</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="npc-시뮬레이션">NPC와 세계 시뮬레이션</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>NPC 일과</td><td>J0287</td><td>PSIM(P12)</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>NPC 관계 변화</td><td>J0288</td><td>PSIM, 결정 82</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>NPC 행동 적응</td><td>J0289</td><td>PSIM, 결정 82</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>NPC 대화와 짧은 대사</td><td>J0290</td><td>P13, P14</td><td>creative-fiction-writer</td><td>대기</td></tr>
+<tr><td>목격, 신고, 치안, 소문 전파</td><td>계획</td><td>PSIM(P8)</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>생태 동역학, 개체군</td><td>계획</td><td>PSIM(P10)</td><td>simulation-designer, creature-creator</td><td>대기</td></tr>
+<tr><td>시간, 날씨, 계절</td><td>계획</td><td>PSIM</td><td>simulation-designer</td><td>대기</td></tr>
+<tr><td>소유와 절도, 죽음과 상속, 교통, 제작</td><td>계획</td><td>PSIM</td><td>simulation-designer</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="게임-체계">게임 체계</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>핵심 반복 구조</td><td>J0281</td><td>P0.5</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>휴식과 안전한 거점</td><td>J0021</td><td>P0.5</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>이야기 체크포인트와 저장</td><td>J0301</td><td>P0.5</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>성장 트리, 빌드, 직업</td><td>J0277, J0278, J0406, J0046</td><td>P0.5 방향, 세부는 P14 나중 결정</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>조우 난도, 무작위 조우, 전투 공정성</td><td>J0047, J0407, J0292</td><td>P10, P14 나중 결정</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>소지 무게와 인벤토리</td><td>J0027</td><td>P14 나중 결정</td><td>game-designer-assistant</td><td>대기</td></tr>
+<tr><td>게임 설계 문서(GDD)</td><td>J1104, J1105</td><td>P14</td><td>game-designer-assistant</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="일관성-장치">일관성 장치</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>맡을 단계</th><th>주 스킬</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>로어북·설정 사전, 규칙 기억</td><td>J0259, J1507, J1513, J1515, J2046</td><td>P3</td><td>ccl8-narrative, ccl8-docs</td><td>대기</td></tr>
+<tr><td>연속성 감사(플롯, 목소리, 연표)</td><td>J0260, J0442</td><td>P3, P14</td><td>worldbuilding-studio(continuity.md)</td><td>대기</td></tr>
+<tr><td>세계관 질문 목록으로 빠진 주제 점검</td><td>J2049</td><td>P3(이 점검표 보완)</td><td>worldbuilding-studio</td><td>대기</td></tr>
+</tbody>
+</table>
+
+<h2 id="제외">제외</h2>
+<table>
+<thead><tr><th>주제</th><th>출처</th><th>이유</th></tr></thead>
+<tbody>
+<tr><td>카드 게임, 비주얼 노벨, 보드게임, 퍼즐 게임 제작</td><td>J0011-J0019, J0106, J0107, J0118, J0119, J0164, J0165, J0198, J0199, J0244, J0245, J0247, J0249, J1226, J1556, J1852, J2073, J2568 (26개)</td><td>장르가 다르다</td></tr>
+<tr><td>탁상 RPG 운영(세션 준비, 진행 규칙, 혼자 하기, 요약, 단편 모험, 캠페인 생성)</td><td>J0041, J0254, J0310, J1216, J0298, J0457, J0458</td><td>진행자 운영 도구라 세계 설정이 아니다. 연속성 부분은 일관성 장치로 옮겼다</td></tr>
+<tr><td>우주·SF 식민지, 첫 접촉</td><td>J0085, J0491, J0511</td><td>장르가 다르다</td></tr>
+<tr><td>토큰 그림, 아이템 아이콘</td><td>J0001, J0251</td><td>아트 제작이다. P14 아트 방향 시트에서 다룬다</td></tr>
+<tr><td>AI 도구 비교 글(세계관·신화·종교·지도·언어 도구 추천)</td><td>J0102</td><td>주제는 같은 분야의 다른 행으로 덮인다. 같은 성격의 J0116, J0126, J0130, J0158은 해당 주제 행에 넣었다</td></tr>
+</tbody>
+</table>
+</main></body></html>

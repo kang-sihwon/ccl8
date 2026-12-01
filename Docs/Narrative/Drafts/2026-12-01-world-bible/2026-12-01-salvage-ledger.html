@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재활용 후보 목록</title>
+<style>body{font-family:system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="재활용-후보-목록">재활용 후보 목록</h1>
+<p>세계관·게임 방향 재정립(<a href="../../../Work/WorldBible.html">작업 지도</a>)의 P0 산출물이다. <a href="../../../decisions/0081-lift-game-content-constraints.html">결정 81</a> 뒤 현재안으로 남은 설정 가운데 새 세계에 다시 쓸 수 있는 것을 모으고, 무엇에 기대고 있는지 적었다. 여기서는 채택하지 않는다. 다시 쓸지, 고칠지, 바꿀지는 "정할 단계" 열의 단계에서 사용자 승인과 새 결정으로 정한다.</p>
+<ul>
+<li><strong>상태:</strong> 서사 절차의 근거 상태를 쓴다. 현재안은 World·Scenario·결정이 채택한 내용이다(아트 결정 포함). 초안은 Drafts·ArtDirection에만 있는 내용이고, UE 프로토타입·조사 문서·생성 도구도 채택 전 작업 결과물이라 초안으로 본다. "사용자 논의 단계"와 "제작 후보"는 원문의 표시를 옮겼다.</li>
+<li><strong>의존:</strong> 바꾸면 함께 고쳐야 하는 UE 에셋, 아트, 지도 데이터, 생성 스크립트다. 의존은 P14 나중 결정 표로 모은다.</li>
+<li><strong>조사:</strong> 2026-12-01 읽기 전용 탐색 에이전트 세 개가 저장소를 조사한 결과를 작성자가 대조해 묶었다. 수량은 각 원문의 표기를 따랐다.</li>
+</ul>
+
+<h2 id="세계-전제">1. 세계 전제</h2>
+<p>첫 줄 후보다. P0.5에서 재채택 여부를 정하고, 재채택하면 P4에서 기원과 원리를 설명한다.</p>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>후보 이유</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>에테르</td><td>등불·보온·설비에 쓰는 유한한 생활 자원. 거목의 성장과 휴식이 공급을 지탱하고 무리한 채취는 손상을 낸다</td><td><a href="../../World.html#에테르의-생활-규칙">World</a>, 결정 40 K02</td><td>현재안</td><td>경제·정치·갈등의 공통 원인이 되어 시뮬레이션의 자원 축으로 바로 쓸 수 있다</td><td>첫 장 전체, UE 설비 연출</td><td>P0.5, P4</td></tr>
+<tr><td>거목과 세계수</td><td>세계수 뿌리와 이어진 거목이 성장·휴식으로 에테르를 낸다. 세계수의 규모와 위치는 보류</td><td>World(언급), <a href="../2026-10-31-ether-taiga-dawn.html">초안 묶음</a>, 세계수 규모 초안</td><td>언급은 현재안, 정의는 초안</td><td>세계의 상징이자 첫 장의 끝(세계수 위 수관)이다</td><td>첫 장의 끝 장면, 세계수 기준 지도 데이터</td><td>P0.5, P4, P11</td></tr>
+<tr><td>검은 결정</td><td>거목 손상과 과채취에서 생겨 온기를 빼앗고, 설비에 붙으면 힘을 불규칙하게 방출한다. 분리 파편에도 냉각 위험</td><td><a href="../../World.html#검은-결정과-분리-파편">World</a>, 결정 40 K03</td><td>현재안</td><td>위협·크리처 변이·마법 비용의 근원으로 확장할 수 있다</td><td>바르툴 결박, 첫 장 보스전</td><td>P0.5, P4, P10</td></tr>
+<tr><td>무휴기관과 사업단</td><td>사업단이 유한한 저장·분배 설비에 붙인 홍보명. 지역별 의존·이권 갈등</td><td><a href="../../World.html#무휴기관과-지역-갈등">World</a>, 결정 48 WP09, 신화와 진상 초안</td><td>현재안(상세는 초안)</td><td>대륙을 잇는 큰 갈등과 배후 세력의 축이다</td><td>5대륙 여정, 세라디온 결말</td><td>P0.5, P8, P13</td></tr>
+</tbody>
+</table>
+
+<h2 id="첫-장">2. 벨레스 첫 장</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>주인공의 동기와 첫 변화</td><td>책임감이 앞서는 젊은 에테르 장인. 출항이 처음으로 남을 믿는 행동이다</td><td><a href="../../Scenario.html#주인공의-동기와-첫-변화">Scenario</a>, 결정 40</td><td>현재안</td><td>아트 D01</td><td>P13</td></tr>
+<tr><td>수원 사고와 현장 지식</td><td>우회 연결과 돌아가던 채취부는 확인, 누가·왜·공모 여부는 모름</td><td><a href="../../Scenario.html#수원-사고와-현장에서-아는-것">Scenario</a>, 결정 40</td><td>현재안</td><td>없음</td><td>P13</td></tr>
+<tr><td>필드 탐색 전투, 바르툴</td><td>자유 탐색 중 전투. 고블린 거점·동선 중심, 일반 동물은 생태, 파수꾼 오작동, 늑대, 결박된 곰 바르툴은 살아남는다</td><td><a href="../../Scenario.html#필드-탐색과-바르툴의-생존">Scenario</a>, 결정 41·42</td><td>현재안</td><td>UE 바르툴 정적 메시(<code>SM_Bartul</code>, <code>SM_BartulCoat</code>)와 재질 13개(이름 9종). 골격·애니메이션·AI는 없다</td><td>P10, P13</td></tr>
+<tr><td>복구·출항과 첫 장의 끝</td><td>강제 채취 중지, 손상 연결 분리, 보온·송수 복구. 다음 아침 점검 뒤 예정 배로 출항, 세계수 위 수관에서 끝</td><td><a href="../../Scenario.html#복구와-마을의-역할">Scenario</a>, 결정 40 K07-K09</td><td>현재안</td><td>UE 출항 장면 없음</td><td>P13</td></tr>
+<tr><td>장면과 운영 묶음</td><td>VS01-VS12 장면 행동(결정 54), VB01-VB06 정보 전달(57), NC01-NC04·VR01-VR10 통합 흐름(58), PR01-PR07 진행·재개(61), VD01-VD06 검증 기준(62), IW01-IW06 표현·기록(63), IR01-IR06 상호작용 기록(65)</td><td><a href="../../Scenario.html#벨레스-첫-장의-행동과-장면-강조">Scenario</a> 첫 장 절들</td><td>현재안(부분)</td><td>VD는 UE 검증 기준. GX·WC 통합 검증은 미실행</td><td>P13, P14</td></tr>
+<tr><td>UE 프로토타입</td><td><code>Content/Level/VelesDeparture/</code> 312개 파일(WP_VelesDeparture, WP_VelesGateFork_Valley, StoryRegions L01-L03), 북쪽 숲·강가 레벨과 에셋 폴더. 동굴까지 동·서 경로 PIE 3,416m 순환</td><td><a href="../../../Work/VelesBlockout.html">벨레스 레벨</a></td><td>프로토타입</td><td><code>Tools/WorldBuilding/</code> 전체 47개 중 벨레스 생성·검증 스크립트 약 40개</td><td>P0.5(시작 지역), P14</td></tr>
+<tr><td>건축 키트</td><td>결정 67 뒤 후보 7개. 구매·임포트·채택은 미실행</td><td><a href="../../../Work/VelesBuildingKits.html">벨레스 건축 키트</a></td><td>조사</td><td>UE 임포트 예정</td><td>P0.5, P9</td></tr>
+</tbody>
+</table>
+
+<h2 id="인물">3. 인물</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>린, 마렌, 이르, 하겐</td><td>린(나루지기 친구, 첫 장 잔류 뒤 운항), 마렌(로덴 현장 기술자, 장기 동행), 이르(북부 길잡이), 하겐(타르넬 운송선 선장). 이름은 "역할을 식별하는 후보 이름"이고 린의 최종 이름은 보류</td><td><a href="../../Scenario.html#장기-여정의-인물과-전투">Scenario</a></td><td>현재안(이름은 후보)</td><td>아트: 린 D03·벨레스·타르넬, 하겐 벨레스·타르넬. 마렌·이르 아트 없음</td><td>P6(이름), P13</td></tr>
+<tr><td>세력별 주요 인물 24명</td><td>오르벨, 베딕, 레바트, 아벤느, 두레안, 마이젤, 오르텐, 라비네, 테브라, 헬문, 세비크, 아델모, 메이샤, 코르딘, 유에나, 다르실, 아마루, 사메트, 이로아, 테발, 마이로, 누에트, 발쿠, 로엔티</td><td><a href="../../World.html#세력별-주요-인물과-위임">World</a>, 결정 74, 인물 배경 초안</td><td>현재안</td><td>오르벨(타르넬 주민 아트, 타르넬 평면)과 베딕(로덴 평면·좌표, <code>build_city_plans.py:445</code>)이 아트·지도 자료에 들어 있다. 나머지는 의존 없음</td><td>P6, P8, P13</td></tr>
+<tr><td>타르넬 시의회와 로덴 시장</td><td>집정관 마르테(49), 시의원 델마·베니크·팔도, 로덴 시장 레니카</td><td><a href="../../World.html#타르넬의-시의회와-집정관">World</a>, <a href="../../World.html#로덴의-시장">World</a>, 결정 76-78</td><td>현재안</td><td>아트: 마르테·델마·베니크·팔도. <code>build_city_plans.py</code>에 마르테·레니카 장면과 집 하드코딩</td><td>P8, P12</td></tr>
+<tr><td>벨레스 주민</td><td>등장 16명(세브린, 린, 오델, 미라, 하겐, 베사, 라우트, 타비, 에다, 울모, 디나, 켈, 피아, 니모, 사엘, 토르마), 16가구 60명, 가구원 44명과 개인사</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-26-veles-residents.html">주민 초안</a> 외 2편</td><td>초안(사용자 논의 단계)</td><td>아트 PNG 100여 개(<code>ArtDirection/VelesResidents-2026-11-26/</code>)</td><td>P12</td></tr>
+<tr><td>타르넬 주민</td><td>NPC 23명, 967가구 3,200명, 새 가구원 3,178명</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-28-tarnel-residents.html">타르넬 초안</a>, 가구 명부 36파일</td><td>초안(제작 후보)</td><td>아트 PNG 116개. 명부 생성 스크립트는 찾지 못했다. <code>build_city_plans.py:1024-1037</code>이 가구 명부 앵커를 하드코딩으로 링크한다</td><td>P12</td></tr>
+<tr><td>로덴 주민</td><td>상주 46명과 방문자 린의 생애, 6,663가구 23,954명 명부</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-28-roden-lives.html">로덴 생애 초안</a>, 가구 명부 115파일</td><td>초안(제작 후보)</td><td><code>build_roden_households.py</code>(인구·구역·47명·시드 하드코딩). 아트 없음</td><td>P12</td></tr>
+</tbody>
+</table>
+
+<h2 id="세력과-제도">4. 세력과 제도</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>네 정치권과 연맹</td><td>테른 도시연합(대표·소환·호선 의장), 서부 계곡동맹, 동부 평야왕국(세습 왕실·지주, 임명 곡창관), 북부 계곡자치회, 에테르 연맹(검사인·배정관)</td><td><a href="../../World.html#세력과-계급">World</a>, 결정 73</td><td>현재안. 벨레스 가입·과세와 마렌 등급은 미정</td><td>없음</td><td>P8</td></tr>
+<tr><td>도시별 직위</td><td>벨레스 촌장·스승, 타르넬 검수 인부·나루 관리인, 로덴 견습·직인·보증장인·조합 대표, 해외 네 대륙의 선주회·수로청·관리회·원정대</td><td>같음</td><td>현재안</td><td>없음</td><td>P8, P12</td></tr>
+</tbody>
+</table>
+
+<h2 id="여정과-대륙">5. 여정과 대륙</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>다섯 대륙</td><td>이그니스(타이가), 아르베나, 오르다스, 세라디온, 니베르. 면적과 교역선은 지도 데이터</td><td>Scenario 5대륙 절, 결정 44·48</td><td>현재안</td><td><code>ether-world-map-land35-precise-v3.json</code>(참조 24곳)</td><td>P11</td></tr>
+<tr><td>본편 구간</td><td>WP01-WP07: 이그니스 → 아르베나 수색 → 오르다스 봉쇄 → 동안항 환승 → 세라디온 전반 → 니베르 구조 → 세라디온 결말</td><td>결정 48</td><td>현재안</td><td>구간별 지도 JSON(원본과 검증 JSON 21쌍)과 초안 묶음(spaces·populations·story)</td><td>P13</td></tr>
+<tr><td>해금과 연결</td><td>G1-G6 해금, SC01-SC13 장면 연결(13개), JC01-JC06 여정 연결, HO01-HO06 로덴·세르나·하르덴 인계</td><td>결정 48, 53, 60, 64</td><td>현재안(부분)</td><td>구간별 지도 JSON</td><td>P13</td></tr>
+<tr><td>이그니스 정착지</td><td>대도시 M01-M08, 도시 T01-T12, 마을 V01-V16 36곳과 수계·고개·호수·항구</td><td><code>ignis-continent-georeference-v1.json</code>(상태 <code>design_candidate_not_canon</code>), 정착망 초안</td><td>초안. 결정 80으로 World가 36곳을 묶지 않는다</td><td><code>build_tern_basin.py</code> 등 생성기, 참조 28곳</td><td>P11, P12</td></tr>
+</tbody>
+</table>
+
+<h2 id="크리처">6. 크리처</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>확장 몬스터 명부</td><td>64항목(MN01-MN14, MN16-MN65), 인공 생명 8계열, 신화급 보류 7항목</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-08-expanded-monster-roster.html">확장 명부</a></td><td>초안</td><td>없음</td><td>P10</td></tr>
+<tr><td>파생형과 분포</td><td>5대륙 199형태(이그니스 135, 해외 64), 분포 28지점, Lv 1-60, 배치 189건</td><td>파생형·분포 초안 묶음</td><td>초안</td><td>없음</td><td>P10</td></tr>
+<tr><td>첫 장 생태</td><td>고블린 거점·동선, 일반 동물, 늑대</td><td>결정 42, 고블린·야생동물 초안, <code>veles-forest-ecology-v2.json</code></td><td>현재안(핵심), 배치는 초안</td><td>UE 레벨 생성 스크립트가 생태 JSON을 읽는다</td><td>P6(고블린의 지성 여부), P10</td></tr>
+<tr><td>테른 강 유역 조우</td><td>권역 6개, Lv 1-10, 13형태와 서리발 늑대</td><td><code>ArtDirection/EtherWorldMap/Atlas/VelesTarnelRoden-v1/EncounterAtlas/</code></td><td>초안(검토 PASS)</td><td>TernBasin377, TernPassage 데이터</td><td>P10</td></tr>
+</tbody>
+</table>
+
+<h2 id="지도와-생성기">7. 지도와 생성기</h2>
+<table>
+<thead><tr><th>항목</th><th>요약</th><th>출처</th><th>상태</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>지도 데이터</td><td>세계 지도, 이그니스 좌표, 세계수 기준, 구간 지도. <code>Data/</code>의 JSON은 57개(검증 22개 포함)</td><td><code>ArtDirection/EtherWorldMap/Data/</code></td><td>결정 44·50 현재안과 초안. 대륙 지도를 다시 만드는 생성기는 결정 56으로 지웠다</td><td>P11, P14</td></tr>
+<tr><td>지도 표현과 도안</td><td>화풍·UI·최소 상세, 공통 지형과 도안 보관</td><td>결정 43·45·46·47·50·55·56</td><td>현재안(아트 결정)</td><td>P11, P14</td></tr>
+<tr><td>Atlas와 생성 스크립트</td><td>이그니스 지형, 벨레스 상세, 테른 유역·회랑·도시 평면, <code>Tools/WorldBuilding/</code> 스크립트 47개(벨레스 약 40개, 도시 평면·로덴 명부·테른 유역 포함)</td><td><code>ArtDirection/EtherWorldMap/Atlas/</code>, <code>Tools/WorldBuilding/</code></td><td>초안</td><td>P14</td></tr>
+</tbody>
+</table>
+
+<h2 id="원고와-방향-자료">8. 원고와 방향 자료</h2>
+<table>
+<thead><tr><th>항목</th><th>현재안 요약</th><th>출처</th><th>상태</th><th>의존</th><th>정할 단계</th></tr></thead>
+<tbody>
+<tr><td>첫 장 제작 대본</td><td>벨레스의 아침부터 출항까지 대본, 장면표, 생활 대화, 미완료 경로. 검토 PASS, 대사·연출은 승인 대기</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-26-veles-departure-script/index.html">벨레스 출발 대본</a></td><td>초안</td><td>없음</td><td>P13</td></tr>
+<tr><td>타르넬·로덴 원고</td><td>상세 스토리 12장면 세 편(<a href="../2026-10-31-ether-taiga-dawn/2026-11-26-tarnel-timber.html">타르넬에서 받은 짐</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-26-roden-first-day.html">짐 사이로 보이는 손</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-26-roden-return.html">들것이 지나간 자리</a>)과 본편 12장면·생활 대화 12편 대본</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-27-tarnel-roden-script/index.html">타르넬·로덴 대본</a></td><td>초안</td><td>없음</td><td>P13</td></tr>
+<tr><td>핵심 인물 동기와 관계 변화</td><td>CP01-CP12</td><td><a href="../../../decisions/0051-core-character-motivations-adoption.html">결정 51</a>, Scenario</td><td>현재안</td><td>없음</td><td>P13</td></tr>
+<tr><td>지역 갈등</td><td>대륙별 지역 갈등의 채택 핵심</td><td><a href="../../../decisions/0052-regional-conflict-adoption.html">결정 52</a>, Scenario</td><td>현재안</td><td>없음</td><td>P8, P13</td></tr>
+<tr><td>이그니스 배경 관계</td><td>IB01-IB06과 공통 경계(공급·근교 교역·지역 권한·생태)</td><td><a href="../../World.html#이그니스의-공급권한생활권">World</a>, <a href="../../../decisions/0059-ignis-background-relations-adoption.html">결정 59</a></td><td>현재안</td><td>지도 데이터</td><td>P8, P11</td></tr>
+<tr><td>이그니스 도시 초안</td><td>도시 기원, 통치 배치, 정치 관계, 공간 배치, 타이가 지리</td><td><a href="../2026-10-31-ether-taiga-dawn/2026-11-01-ignis-city-origins.html">도시 기원</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-01-ignis-governance-layout.html">통치 배치</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-01-ignis-political-relations.html">정치 관계</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-01-ignis-spatial-layout.html">공간 배치</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-01-ignis-taiga-geography.html">타이가 지리</a></td><td>초안</td><td>없음</td><td>P5, P8, P11</td></tr>
+<tr><td>전투 연결과 보스 아크</td><td>전투 연결 채택, 수호자·포식자와 얼음·공중 사냥·바다 짐승 전투 아크 네 편</td><td><a href="../../../decisions/0049-combat-connection-adoption.html">결정 49</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-13-guardian-combat-arcs.html">수호자</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-13-predator-and-ice-combat-arcs.html">포식자와 얼음</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-13-aerial-hunt-combat-arcs.html">공중 사냥</a>, <a href="../2026-10-31-ether-taiga-dawn/2026-11-13-sea-beast-combat-arcs.html">바다 짐승</a></td><td>현재안(채택 핵심), 아크는 초안</td><td>없음</td><td>P0.5, P10, P13</td></tr>
+<tr><td>게임 기획과 무기</td><td>플레이 흐름·전투·NPC 제안, 주인공 무기 자유</td><td><a href="../../../GameDesign.html#플레이-흐름제안">GameDesign</a>, <a href="../../../decisions/0037-unrestricted-protagonist-weapons.html">결정 37</a></td><td>제안과 현재안</td><td>전투·아이템 기반 코드</td><td>P0.5</td></tr>
+<tr><td>아트 방향</td><td>시각 기준, 벨레스 B 화풍, 라우트의 목수집</td><td><a href="../../../ArtDirection.html">ArtDirection</a>, <a href="../../../decisions/0066-veles-b-art-direction.html">결정 66</a>, <a href="../../../decisions/0075-raut-carpenter-home.html">결정 75</a></td><td>현재안(아트 결정)</td><td>아트 시안, UE 재질</td><td>P0.5</td></tr>
+<tr><td>Orbis와의 관계</td><td>그래픽 스타일과 관계 설명</td><td><a href="../../../Direction.html#orbis와의-관계">Direction</a></td><td>현재안</td><td>없음</td><td>P0.5</td></tr>
+</tbody>
+</table>
+<p>음악 문서는 저장소에 없다.</p>
+
+<h2 id="보류-재개-조건">9. 보류와 재개 조건</h2>
+<p><a href="../../WorkGroups/remaining-holds.html#계속-보류할-것과-재개-조건">남은 서사 보류</a>의 재개 조건을 새 단계로 옮겼다. 결정 81로 보류 자체는 남고, 재개 조건의 "제작 범위" 부분은 해제됐다.</p>
+<table>
+<thead><tr><th>보류한 범위</th><th>원래 재개 조건</th><th>다시 볼 단계</th></tr></thead>
+<tbody>
+<tr><td>최종 이름·나이·외모·가족사·연애·생사·완전한 화해</td><td>현재 역할만으로 장면을 쓸 수 없거나 사용자가 개인 서사를 요청할 때</td><td>P6(이름), P12, P13</td></tr>
+<tr><td>전역 국경·인구·세율·군역·헌정·국가사</td><td>권한·공급 능력을 설명할 질문이 생겼을 때</td><td>P5, P8</td></tr>
+<tr><td>신들의 실재·창세·대혹한 연대·최초 연결 책임자·공통 배후</td><td>본편이 밝힐 질문을 먼저 고른 뒤</td><td>P4, P5</td></tr>
+<tr><td>귀향·새 동료·재합류·후속 대륙·G7</td><td>본편 뒤 이야기를 요청할 때</td><td>P13</td></tr>
+<tr><td>지도 이미지 추가 제작·전역 좌표 교체·5대륙 전체 제작</td><td>도안 사용 경계와 제작 범위를 따르는 별도 요청. 제작 중단과 범위 부분은 결정 81로 해제</td><td>P11, P14</td></tr>
+</tbody>
+</table>
+
+<h2 id="옛-서사-대기열">10. 옛 서사 대기열</h2>
+<table>
+<thead><tr><th>작업군</th><th>내용</th><th>흡수처</th></tr></thead>
+<tbody>
+<tr><td>NG10</td><td>첫 장 운영·성장 계산 입력 후보. NG10으로 보내 두었던 보류 PRH03·VDH03·IWH04(운영·시각·배편), VDH04·IH04·JH04(성장·무기 준비)도 함께 옮긴다(<a href="../../WorkGroups/remaining-holds.html">남은 서사 보류</a>)</td><td>P0.5</td></tr>
+<tr><td>NG11, NG12</td><td>G4 연안·원양 환승, G5 극지 준비·구조·귀환</td><td>P13</td></tr>
+<tr><td>GX·WC</td><td>첫 장 서사 통합 UE 검증</td><td>P14 나중 결정 표</td></tr>
+</tbody>
+</table>
+
+<h2 id="충돌과-확인">11. 문서 충돌과 확인할 것</h2>
+<table>
+<thead><tr><th>항목</th><th>내용</th><th>다룰 단계</th></tr></thead>
+<tbody>
+<tr><td>해방된 바르툴의 물 마시기</td><td>Scenes S28은 복구된 샘에서 물을 마시는 장면, Scenario VS08은 물 마시기·먹이 주기·길들이기를 채택하지 않음, 지역 배치 초안은 공동 안에 샘물 마실 자리를 둠</td><td>P10, P13</td></tr>
+<tr><td>경첩 두 짝</td><td>벨레스 주민 초안에서 "아침에 피아가 에다에게 건넨 경첩"과 "타비가 맡은 경첩"이 같은 물건인지 어긋남</td><td>P12</td></tr>
+<tr><td>정착지 36곳의 지위</td><td>좌표 JSON은 <code>design_candidate_not_canon</code>이고 World는 36곳을 묶지 않는다. 이름은 여러 정본 문장에 쓰였다</td><td>P6(이름 감사), P11</td></tr>
+<tr><td>후보 이름</td><td>주요 인물 이름은 후보 표시가 있다. 린의 최종 이름은 보류, 이르의 나이·신상은 정본에서 보류</td><td>P6</td></tr>
+<tr><td>세계 용어 사전</td><td>거목·사업단 같은 세계 용어의 정의 표가 없다. Glossary는 상태 용어만 다룬다</td><td>P3, P14(Lexicon)</td></tr>
+<tr><td>해제한 설계 규칙</td><td>원장의 P0 보완 절에 설계 규칙 36개가 더 있다. <a href="2026-12-01-first-chapter-design-principles.html">첫 장 설계 원칙</a>에는 아직 원칙별로 배정하지 않고 미배정으로 적었다</td><td>P0.5</td></tr>
+</tbody>
+</table>
+</main></body></html>
