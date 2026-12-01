@@ -5,7 +5,7 @@ description: 게임의 캐릭터·괴물·환경·건축·장비 콘셉트를 �
 
 # Concept Art Creator
 
-CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬-15개)의 스킬 표를 따른다.
+CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬)의 스킬 표를 따른다.
 
 ## 시각 설계
 

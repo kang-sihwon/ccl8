@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quest Designer"
+  short_description: "퀘스트의 계기·인물·갈래·실패·보이는 결과와 세계 변화 설계"
+  default_prompt: "$quest-designer 계기·관련 인물·도전·갈래·실패·결과를 갖춘 퀘스트 구조표와 갈래도를 만들어줘."

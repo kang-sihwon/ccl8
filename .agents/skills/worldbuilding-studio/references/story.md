@@ -1,6 +1,6 @@
 # 배경과 이야기
 
-설정에서 배경 서술·역사 기록·세계 안의 문서를 쓰거나 세계의 변화에서 사건의 계기를 찾을 때 읽는다. 사용자가 서술을 요청하면 관계표를 분석 재료로 쓰고 최종 결과에는 서술문을 제공한다. 인물 시트는 [character-creator](../../character-creator/SKILL.md), 플롯·장면·대사는 [creative-fiction-writer](../../creative-fiction-writer/SKILL.md)가 맡는다.
+설정에서 배경 서술·역사 기록·긴 세계 안 문서를 쓰거나 세계의 변화에서 사건의 계기를 찾을 때 읽는다. 사용자가 서술을 요청하면 관계표를 분석 재료로 쓰고 최종 결과에는 서술문을 제공한다. 인물 시트는 [character-creator](../../character-creator/SKILL.md), 플롯·장면·대사는 [creative-fiction-writer](../../creative-fiction-writer/SKILL.md), 아이템 설명·편지·비문 같은 짧은 로어 조각은 [lore-writer](../../lore-writer/SKILL.md)가 맡는다.
 
 ## 배경 서술
 

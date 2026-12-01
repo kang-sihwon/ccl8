@@ -25,8 +25,8 @@
 <p>일반 문장으로 작업을 요청해도 된다. 직접 고르려면 Codex에서는 <code>$스킬이름</code>, Claude Code에서는 <code>/스킬이름</code>을 붙인다. 예: <code>$game-designer-assistant 모든 무기 선택을 유지하면서 보스전의 관찰·대응·성장 흐름을 짜줘.</code></p>
 <p>스킬은 자동 발견 가능한 상태로 유지한다. 선택 확인은 협업 지침으로 수행하며 <code>allow_implicit_invocation: false</code>로 목록에서 숨기는 방식이 아니다. 현재 세션 목록에 새 스킬이 아직 표시되지 않으면 아래 정본 링크를 직접 읽어 사용할 수 있다. 새 세션에서의 자동 발견 여부와 실제 과제 수행 품질은 별도로 확인한다.</p>
 <p>정본은 <code>.agents/skills/</code>, Claude용 사본은 <code>.claude/skills/</code>다. <code>node Tools/Agent/skills.cjs sync --write</code>로 맞추고 <code>node Tools/Agent/skills.cjs check</code>로 검사한다. 이 스킬 묶음은 프로젝트 범위이며 다른 저장소의 전역 지침을 바꾸지 않는다.</p>
-<h2 id="게임-제작조사-스킬-15개">게임 제작·조사 스킬 15개</h2>
-<p>기존 Worldbuilding Studio·Map Maker와 신규 13개를 함께 안내한다. Jenova의 Deep Research를 참고한 스킬은 세션 스킬 <code>anthropic-skills:deep-research</code>와 이름이 겹치지 않게 <code>reference-research</code>로 부른다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources.html">Jenova 전체 조사</a>에, 도구별 원본 주소는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources/tools.html">도구별 용도</a>에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.</p>
+<h2 id="게임-제작조사-스킬">게임 제작·조사 스킬</h2>
+<p>기존 Worldbuilding Studio·Map Maker, Jenova 도구를 참고한 13개, 세계관 재정립에서 더한 5개(<a href="../decisions/0083-world-bible-skill-suite.html">결정 83</a>)를 함께 안내한다. Jenova의 Deep Research를 참고한 스킬은 세션 스킬 <code>anthropic-skills:deep-research</code>와 이름이 겹치지 않게 <code>reference-research</code>로 부른다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources.html">Jenova 전체 조사</a>에, 도구별 원본 주소는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources/tools.html">도구별 용도</a>에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.</p>
 <table>
 <thead>
 <tr>
@@ -39,17 +39,17 @@
 <tr>
 <td><a href="../../.agents/skills/game-designer-assistant/SKILL.md">Game Designer Assistant</a></td>
 <td>전투·성장·조우·보상·경제. “무기를 고정하지 않고 지역의 보스전과 성장 흐름을 짜줘”</td>
-<td>사건의 인과관계는 Creative Fiction Writer, 공간은 Map Maker, 배경의 제약은 Worldbuilding Studio, 구현 설계는 ccl8-design, 실제 플레이 검증은 ccl8-verify</td>
+<td>사건의 인과관계는 Creative Fiction Writer, 공간은 Map Maker, 배경의 제약은 Worldbuilding Studio, 세계가 스스로 움직이는 규칙과 세계 경제의 흐름은 Simulation Designer, 크리처의 생태 기록은 Creature Creator, 구현 설계는 ccl8-design, 실제 플레이 검증은 ccl8-verify</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/creative-fiction-writer/SKILL.md">Creative Fiction Writer</a></td>
 <td>사건·장면·대사·복선. “벨레스에서 로덴으로 이어지는 전투 중심 플롯을 구체화해줘”</td>
-<td>배경 규칙은 Worldbuilding Studio, 인물 동기는 Character Creator, 전투 판단은 Game Designer Assistant, 선택의 모의 진행은 Roleplay Game Master, 기록·승인은 ccl8-narrative</td>
+<td>배경 규칙은 Worldbuilding Studio, 인물 동기는 Character Creator, 퀘스트의 계기·갈래·결과 구조는 Quest Designer, 짧은 로어 조각은 Lore Writer, 전투 판단은 Game Designer Assistant, 선택의 모의 진행은 Roleplay Game Master, 기록·승인은 ccl8-narrative</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/worldbuilding-studio/SKILL.md">Worldbuilding Studio</a></td>
 <td>세계 규칙·도시·세력·문화·생활의 인과관계. “세계수가 물류와 권력에 미치는 영향을 정리해줘”</td>
-<td>지도 배치는 Map Maker, 신앙 제도는 Religion Creator, 명명 규칙은 Conlang Creator, 전체 플롯·장면은 Creative Fiction Writer, 인물 동기는 Character Creator, 전투 규칙은 Game Designer Assistant</td>
+<td>지도 배치는 Map Maker, 신앙 제도는 Religion Creator, 명명 규칙은 Conlang Creator, 민족·종족의 정체성은 Peoples Creator, 세계가 스스로 움직이는 규칙은 Simulation Designer, 짧은 로어 조각은 Lore Writer, 전체 플롯·장면은 Creative Fiction Writer, 인물 동기는 Character Creator, 전투 규칙은 Game Designer Assistant</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/map-maker/SKILL.md">Map Maker</a></td>
@@ -64,7 +64,7 @@
 <tr>
 <td><a href="../../.agents/skills/mythology-creator/SKILL.md">Mythology Creator</a></td>
 <td>창세·신계·전승·괴물 기원. “지역의 환경과 역사에서 보스의 기원과 금기를 도출해줘”</td>
-<td>사회적 영향은 Worldbuilding Studio, 신앙 조직은 Religion Creator, 전투는 Game Designer Assistant, 외형은 Concept Art Creator</td>
+<td>사회적 영향은 Worldbuilding Studio, 신앙 조직은 Religion Creator, 괴물의 생태와 전승·실제 판정은 Creature Creator, 전투는 Game Designer Assistant, 외형은 Concept Art Creator</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/religion-creator/SKILL.md">Religion Creator</a></td>
@@ -74,7 +74,7 @@
 <tr>
 <td><a href="../../.agents/skills/conlang-creator/SKILL.md">Conlang Creator</a></td>
 <td>가상 언어·문자·어원·명명 규칙. “기존 이름을 유지하면서 북부 지명의 공통 어근을 만들어줘”</td>
-<td>화자 문화는 Worldbuilding Studio, 의례 문구는 Religion Creator, 지도 표기는 Map Maker, 문자 시각 체계는 Graphic Designer</td>
+<td>화자 집단은 Peoples Creator, 화자 문화는 Worldbuilding Studio, 의례 문구는 Religion Creator, 지도 표기는 Map Maker, 문자 시각 체계는 Graphic Designer</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/roleplay-game-master/SKILL.md">Roleplay Game Master</a></td>
@@ -111,6 +111,31 @@
 <td>역사·건축·무기·생태·기술과 게임 에셋의 다중 출처 조사. “하천 도시의 물류·방어 사례를 출처와 함께 비교해줘”</td>
 <td>세계관 적용은 Worldbuilding Studio, 규칙 설계는 Game Designer Assistant, 신화 비교는 Mythology Creator, 일반 문서 저장은 ccl8-docs, 서사 조사 기록은 ccl8-narrative</td>
 </tr>
+<tr>
+<td><a href="../../.agents/skills/simulation-designer/SKILL.md">Simulation Designer</a></td>
+<td>NPC 일과·생업, 세계 경제의 흐름, 법·치안·평판, 생태 동역학, 소문 전파, 인구 층. “마을의 하루와 도난 한 건이 치안과 소문으로 퍼지는 규칙을 짜줘”</td>
+<td>플레이어 루프·보상은 Game Designer Assistant, 정치·경제 제도는 Worldbuilding Studio, 인물의 성격 디폴트는 Character Creator, 개체군은 Creature Creator, 코드 구조는 ccl8-design</td>
+</tr>
+<tr>
+<td><a href="../../.agents/skills/quest-designer/SKILL.md">Quest Designer</a></td>
+<td>퀘스트의 계기·관련 인물·갈래·실패·결과와 세계 변화. “이 마을의 사이드 퀘스트를 NPC 거절 갈래까지 짜줘”</td>
+<td>장면·대사는 Creative Fiction Writer, 보상·전투는 Game Designer Assistant, 인물 동기는 Character Creator, 세계 반응 규칙은 Simulation Designer, 아이템 설명은 Lore Writer</td>
+</tr>
+<tr>
+<td><a href="../../.agents/skills/lore-writer/SKILL.md">Lore Writer</a></td>
+<td>아이템 설명·문서·비문·환경 연출·NPC 단편과 공개 순서. “이 지역의 아이템 설명 세 개와 공개 순서를 써줘”</td>
+<td>긴 연대기는 Worldbuilding Studio, 경전·기도문은 Religion Creator, 장면·대사는 Creative Fiction Writer, 이름은 Conlang Creator</td>
+</tr>
+<tr>
+<td><a href="../../.agents/skills/peoples-creator/SKILL.md">Peoples Creator</a></td>
+<td>민족·지성 종족의 기원·신체·수명·생활 제약·사회 구조·관습·관계사. “강가 사람들과 고블린의 관계사를 만들어줘”</td>
+<td>국가·경제·정착은 Worldbuilding Studio, 언어·이름은 Conlang Creator, 신화는 Mythology Creator, 개별 인물은 Character Creator</td>
+</tr>
+<tr>
+<td><a href="../../.agents/skills/creature-creator/SKILL.md">Creature Creator</a></td>
+<td>괴물·야생 생물의 기원·신체·생태적 역할·행동·서식·흔적·전승과 실제. “숲 거점 주변의 먹이망과 바르툴의 기록을 만들어줘”</td>
+<td>기원 신화는 Mythology Creator, 전투 역할·약점 수치는 Game Designer Assistant, 인격 있는 적대자는 Character Creator, 외형은 Concept Art Creator, 개체군 규칙은 Simulation Designer</td>
+</tr>
 </tbody>
 </table>
 <h3 id="역할이-겹칠-때의-선택">역할이 겹칠 때의 선택</h3>
@@ -126,7 +151,7 @@
 <tr>
 <td>지역 사건과 주인공의 선택을 미리 설계</td>
 <td>Creative Fiction Writer</td>
-<td>Game Designer Assistant가 전투 판단을, Character Creator가 동기를 보완</td>
+<td>Game Designer Assistant가 전투 판단을, Character Creator가 동기를 보완. 퀘스트 단위의 계기·갈래·결과 구조는 Quest Designer</td>
 </tr>
 <tr>
 <td>사용자가 선택하며 장면을 진행</td>
@@ -139,9 +164,14 @@
 <td>지도 배치 자체는 Map Maker, 그 변화가 만드는 장면은 Creative Fiction Writer</td>
 </tr>
 <tr>
-<td>신·괴물의 기원과 전승</td>
+<td>신의 기원, 괴물의 기원 신화와 전승문</td>
 <td>Mythology Creator</td>
-<td>교리·성직·분파·의례 제도는 Religion Creator</td>
+<td>교리·성직·분파·의례 제도는 Religion Creator, 괴물의 생물학적 기원·생태와 전승·실제 판정은 Creature Creator</td>
+</tr>
+<tr>
+<td>경제</td>
+<td>요청의 중심에 따라 나눈다</td>
+<td>제도·화폐·교역로의 성립은 Worldbuilding Studio, 생산·가격·교역량의 변동은 Simulation Designer, 플레이어의 획득·보상·소모는 Game Designer Assistant</td>
 </tr>
 <tr>
 <td>캐릭터·환경의 형태와 재료</td>
@@ -161,7 +191,7 @@
 <tr>
 <td>몬스터의 전투 역할과 조우</td>
 <td>Game Designer Assistant</td>
-<td>서식·분포는 Worldbuilding Studio와 Map Maker, 기원·전승은 Mythology Creator, 외형은 Concept Art Creator</td>
+<td>생태·서식·분포 기록은 Creature Creator, 분포 지도는 Map Maker, 기원 신화는 Mythology Creator, 외형은 Concept Art Creator</td>
 </tr>
 <tr>
 <td>레퍼런스 건물을 UE 레벨에 조립</td>
@@ -193,7 +223,7 @@
 </thead>
 <tbody>
 <tr>
-<td>세계관·인물·플롯·장면·대본·신화·종교·언어·주민 기록</td>
+<td>세계관·인물·플롯·장면·대본·신화·종교·언어·주민 기록, 민족·종족·크리처 기록, 퀘스트 구조, 로어 조각, 세계 시뮬레이션 설정</td>
 <td><code>Docs/Narrative/</code> 아래 <a href="../Narrative/Workflow.html">서사 작업 절차</a>가 정한 초안·검토·조사 위치</td>
 <td>작성 전에 <a href="../../.agents/skills/ccl8-narrative/SKILL.md">ccl8-narrative</a>로 <a href="../Narrative/Workflow.html#시작">서사 작업 절차</a>의 시작 절을 마친다. 정본 반영은 사용자 승인 뒤에 한다</td>
 </tr>

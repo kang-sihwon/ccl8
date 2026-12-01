@@ -1,0 +1,4 @@
+interface:
+  display_name: "Simulation Designer"
+  short_description: "NPC 일과·경제·치안·평판·생태·소문처럼 세계가 스스로 움직이는 규칙 설계"
+  default_prompt: "$simulation-designer 행위자·상태·규칙·사건·정보 경로·플레이어 개입점으로 세계 시뮬레이션 규칙을 짜고 작은 이야기가 생기는 예를 보여줘."

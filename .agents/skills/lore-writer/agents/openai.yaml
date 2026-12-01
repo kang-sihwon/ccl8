@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lore Writer"
+  short_description: "아이템 설명·문서·환경 연출·NPC 단편과 로어 공개 순서 설계"
+  default_prompt: "$lore-writer 화자·사실 층·공개 시점을 정해 짧은 로어 조각을 쓰고 공개 순서표에 등록해줘."

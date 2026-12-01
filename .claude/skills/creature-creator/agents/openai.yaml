@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creature Creator"
+  short_description: "괴물·야생 생물의 기원·신체·생태적 역할·행동·서식·흔적·전승 설계"
+  default_prompt: "$creature-creator 신체·생태적 역할·기원을 함께 정하고 전승과 실제를 나눈 크리처 기록을 만들어줘."

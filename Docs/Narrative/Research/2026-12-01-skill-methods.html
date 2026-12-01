@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 제작 스킬 다섯 개의 방법 조사</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}.note{color:#555}</style>
+</head><body><main>
+<h1 id="새-제작-스킬-다섯-개의-방법-조사">새 제작 스킬 다섯 개의 방법 조사</h1>
+<p>세계관·게임 방향 재정립(<a href="../../Work/WorldBible.html">작업 지도</a>)의 PS 단계에서 새 스킬 다섯 개의 중심 방법을 정하려고 2026-12-01에 조사했다. 대상은 <code>simulation-designer</code>, <code>quest-designer</code>, <code>lore-writer</code>, <code>peoples-creator</code>, <code>creature-creator</code>다. 다른 작품은 방법과 구조만 참고하고 고유 이름, 문장, 설정 조합은 가져오지 않는다.</p>
+<p class="note"><strong>출처 강도:</strong> 웹 검색으로 찾은 보도, 위키, 강연 소개, 서평, 논문 요약을 읽었다. GDC 강연 녹화와 책 본문은 직접 보지 못했다. 아래 "방법으로 쓸 것"은 출처의 주장을 바탕으로 한 조사자의 해석이고, 출처가 확인한 사실과 구분해 적는다.</p>
+
+<h2 id="답">답</h2>
+<table>
+<thead><tr><th>스킬</th><th>중심 방법 (해석)</th><th>주 근거</th></tr></thead>
+<tbody>
+<tr><td><code>simulation-designer</code></td><td>세계가 움직이는 규칙을 행위자, 상태, 규칙, 사건, 정보 경로, 플레이어 개입점으로 쓴다. 가까운 곳은 정밀하게, 먼 곳은 간략하게 돌리는 층을 둔다. 규칙이 "작은 이야기"를 만드는지와 그 결과가 플레이어에게 보이는지로 시험한다.</td><td>Oblivion Radiant AI, Kingdom Come 시리즈, RDR2, Watch Dogs: Legion, Dwarf Fortress</td></tr>
+<tr><td><code>quest-designer</code></td><td>퀘스트를 공간, 대상, 인물, 도전으로 나누고 세계 상태에 따른 갈래와 보이는 결과를 붙인다. NPC는 플롯이 아니라 자기에게 중요한 일을 말한다.</td><td>CD PROJEKT RED 강연 보도, Jeff Howard <cite>Quests</cite></td></tr>
+<tr><td><code>lore-writer</code></td><td>플레이어가 해석하는 조각(아이템 설명, 환경 연출, NPC 단편)을 세계 전제에서 끌어내고, 조각 전체를 공개 순서표로 관리한다.</td><td>Smith·Worch 환경 서사 강연, FromSoftware 아이템 설명 분석</td></tr>
+<tr><td><code>peoples-creator</code></td><td>생물적 특성 → 생활의 제약과 거래 → 사회 구조 → 문화의 순서로 쌓고, 타고난 것과 배운 것을 나눈다. 현실 인종의 대역을 피하고 집단 사이 관계는 장르 관습이 아니라 역사로 만든다.</td><td>사변 진화, ASU 세계관 안내서, 판타지 종족 설계 비평</td></tr>
+<tr><td><code>creature-creator</code></td><td>신체, 생태적 역할, 기원의 역사를 함께 정하고, 마법이 생물 제약 중 무엇을 풀었는지 밝힌다. 전승과 실제를 나눈다.</td><td>사변 진화, <cite>Biology for Fantasy Settings</cite>, 기존 CCL 괴물 조사</td></tr>
+</tbody>
+</table>
+
+<h2 id="시스템-시뮬레이션">시스템 시뮬레이션</h2>
+<ul>
+<li><strong>Oblivion의 Radiant AI (출처의 주장):</strong> Bethesda는 이 체계가 NPC 1,000명 이상의 일과를 정한다고 했다. Morrowind에 일과가 없다는 불만을 고치려고 만들었다(<a href="https://en.uesp.net/wiki/Oblivion:Radiant">UESP</a>, 검색 결과 요약으로 확인했고 원문은 열지 못했다). 설계자 Bruce Nesmith는 체계가 좋아질수록 플레이어가 덜 알아챈다고 말했다(<a href="https://frvr.com/blog/news/elder-scrolls-designer-explains-that-radiant-ai-is-an-enormous-investment-for-bethesda-but-every-improvement-actually-makes-it-less-noticeable-to-players/">FRVR 보도</a>). 일과는 있지만 욕구나 일과를 어긴 대가가 없다는 비판도 있다(<a href="https://news.hada.io/topic?id=21355">GeekNews 토론</a>, 커뮤니티 의견).</li>
+<li><strong>Kingdom Come: Deliverance 1·2:</strong>
+  <ul>
+  <li>Warhorse는 플레이어와 무관하게 일과를 이어 가는 NPC 수천 명의 처리를 GDC에서 소개했다(<a href="https://gamedev.net/news/supporting-thousands-of-npcs-in-kingdom-come-deliverance-kingdom-come-deliverance-ii-r5526/">GameDev.net</a>). 시간 분할과 세계 상태 관리를 썼을 것이라는 설명은 보도의 추정이다.</li>
+  <li>범죄를 본 목격자는 도망가거나 당국에 신고한다. 평판은 도시와 세력별로 천천히 쌓이거나 깎인다(<a href="https://kingdomcomedeliverance.wiki.fextralife.com/Crime+System">Fextralife 위키</a>, <a href="https://kingdomcomedeliverance.wiki.gg/wiki/Reputation">wiki.gg</a>).</li>
+  <li>2편은 사건에 따라 일과가 바뀐다고 했다(<a href="https://wccftech.com/kingdom-come-deliverance-2-dev-talks-about-dynamic-npc-routines-and-emergent-storytelling-for-side-quests/">Wccftech</a>).</li>
+  </ul></li>
+<li><strong>Red Dead Redemption 2:</strong> 목격자가 신고해야 현상수배가 시작된다. 목격자를 위협해 입을 막을 수 있고, 이전 범죄 때와 같은 복장이면 바로 알아본다(<a href="https://www.rdr2.org/wiki/wanted-system/">RDR2.org 위키</a>, <a href="https://www.gamespot.com/articles/red-dead-redemption-2s-world-is-full-of-snitches/1100-6462203/">GameSpot</a>).</li>
+<li><strong>Watch Dogs: Legion의 Census:</strong> 인물을 생성하고 삶을 시뮬레이션해 게임플레이에 넣는 기반이다. 프로필에는 가족 구성, 성격, 취미, 일상이 들어간다(<a href="https://www.gdcvault.com/play/1027018/contactUs">GDC Vault 소개</a>, <a href="https://www.4gamer.net/games/464/G046433/20210726074/">4Gamer 강연 보도</a>, <a href="https://news.ubisoft.com/en-us/article/4po3S9Pwp1YcgBmGPmQxAh/watch-dogs-legion-the-tools-that-built-london">Ubisoft</a>).</li>
+<li><strong>Dwarf Fortress:</strong> 정한 햇수만큼 세계사를 시뮬레이션해 만들고, Legends 모드로 그 역사를 읽게 한다(<a href="https://en.wikipedia.org/wiki/Dwarf_Fortress">Wikipedia</a>). Tarn Adams는 새 시뮬레이션을 넣을지 판단할 때 여러 번 플레이하며 작은 이야기가 생기는지 본다고 말했다(<a href="https://www.pcgamer.com/gaming-industry/game-development/dwarf-fortress-creator-says-we-have-a-natural-lean-towards-human-made-stories-but-but-were-all-going-to-be-very-sorely-tested-in-the-coming-years-by-ai/">PC Gamer</a>).</li>
+<li><strong>방법으로 쓸 것 (해석):</strong>
+  <ul>
+  <li>규칙마다 행위자, 상태, 규칙, 사건, 정보 경로, 플레이어 개입점을 적는다.</li>
+  <li>범죄는 목격, 신고, 집행, 평판의 단계를 지나는 정보 경로로 설계한다.</li>
+  <li>인구는 이름 있는 인물, 명부 주민, 익명 군중으로 나누고, 거리에 따라 정밀도를 다르게 한다.</li>
+  <li>일과에는 어겼을 때의 대가를 붙인다.</li>
+  <li>규칙이 작은 이야기를 만드는지, 그 결과가 보이는지로 판단한다.</li>
+  <li><a href="../../decisions/0018-agent-lives-from-resources.html">결정 18</a>과 <a href="../../decisions/0082-npc-trait-drift-and-main-story-protection.html">결정 82</a>의 Agent 체계와 다른 부분은 하류 영향으로 적는다.</li>
+  </ul></li>
+</ul>
+
+<h2 id="퀘스트">퀘스트</h2>
+<ul>
+<li><strong>CD PROJEKT RED (강연 보도):</strong>
+  <ul>
+  <li>Paweł Sasko는 GDC 2023에서 결과가 보이게 설계하라고 했다. 잘 알리지 못한 결과에 들인 노력은 대개 가치가 없다는 이유다. 인용한 기사에서 확인한 교훈은 결과 가시성, 반복 정보 삭제, 인간적인 작은 순간이다(<a href="https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3">Game Developer</a>). "NPC는 플롯이 아니라 자기에게 중요한 일을 말한다"는 검색 요약에만 있었고 기사에서는 찾지 못했다. 이 방법은 조사자의 제안으로 쓴다.</li>
+  <li>Mateusz Tomaszkiewicz와 Marcin Blacha는 GDC 2013에서 비선형 이야기가 선형보다 만들기 어렵고 오류를 찾는 데 오래 걸린다고 했다(<a href="https://www.gamespark.jp/article/2013/03/31/39898.html">Game*Spark</a>).</li>
+  </ul></li>
+<li><strong>Jeff Howard, <cite>Quests: Design, Theory, and History in Games and Narratives</cite>:</strong> 퀘스트를 공간, 대상, 인물, 도전의 네 요소로 다루고, 처치·수집·호위·던전 같은 유형을 분류한다(<a href="https://www.routledge.com/Quests-Design-Theory-and-History-in-Games-and-Narratives/Howard/p/book/9780367686048">Routledge</a>). 실무 지침은 얕다는 서평도 있다(<a href="https://lizengland.com/blog/review-quests-design-theory-and-history-in-games-and-narratives-by-jeff-howard/">Liz England 서평</a>).</li>
+<li><strong>방법으로 쓸 것 (해석):</strong>
+  <ul>
+  <li>퀘스트마다 계기, 공간, 대상, 인물, 도전, 갈래, 보이는 결과를 적는다.</li>
+  <li>인물은 플롯 설명보다 자기에게 중요한 일을 말하게 한다(제안, 출처 미확인).</li>
+  <li>세계 상태 갈래를 함께 쓴다. 결정 82로 NPC가 거절하거나 쓰러져 있는 경우다.</li>
+  <li>갈래가 늘면 검증 비용이 커지므로, 갈래마다 플레이어가 결과를 볼 수 있는지 확인한다.</li>
+  </ul></li>
+</ul>
+
+<h2 id="로어-전달">로어 전달</h2>
+<ul>
+<li><strong>Harvey Smith·Matthias Worch, "What Happened Here? Environmental Storytelling" (GDC 2010):</strong> 플레이어가 의미 있는 전체로 읽을 수 있도록 공간을 연출한다. 플레이어가 해석에 참여하고, 연출은 이야기 전제에서 끌어와야 한다(<a href="https://www.gdcvault.com/play/1012647">GDC Vault</a>, <a href="https://niemanstoryboard.org/2011/01/14/harvey-smith-on-environmental-storytelling-and-embedding-narrative/">Nieman Storyboard 인터뷰</a>).</li>
+<li><strong>FromSoftware:</strong>
+  <ul>
+  <li>아이템 설명이 로어의 주 경로다. 플레이어는 읽을지 말지 고른다(<a href="https://gamedeveloper.com/design/narrative-design-in-dark-souls">Game Developer 분석</a>).</li>
+  <li>Elden Ring 무렵에는 아이템 설명과 대사를 흐름도로 정리해 전체를 파악했다고 보도됐다(<a href="https://pocketmags.com/edge-magazine/july-2024/articles/the-fine-print">Edge 2024</a>).</li>
+  <li>조각을 쫓아야 하는 피로를 지적하는 비평도 있다(<a href="https://www.gfinityesports.com/article/im-tired-of-chasing-lore-through-item-descriptions-and-flavor-text">Gfinity</a>).</li>
+  </ul></li>
+<li><strong>방법으로 쓸 것 (해석):</strong>
+  <ul>
+  <li>조각 하나하나는 따로 읽어도 뜻이 통하게 쓴다.</li>
+  <li>모든 조각을 공개 순서표(조각 ID, 경로, 공개 시점, 사실 층)에 등록한다.</li>
+  <li>본편 이해에 꼭 필요한 정보는 선택 조각에만 두지 않고 다른 경로로도 전한다.</li>
+  </ul></li>
+</ul>
+
+<h2 id="민족과-종족">민족과 종족</h2>
+<ul>
+<li><strong>사변 진화:</strong> 괴물이 아니라 그럴듯한 생물을 목표로 한다. 고유한 신체 구조, 정해진 생태적 역할, 믿을 만한 진화 역사를 갖춘다(<a href="https://en.wikipedia.org/wiki/Speculative_evolution">Wikipedia</a>).</li>
+<li><strong>ASU <cite>Evolution and Ecology for World Builders</cite> (2025):</strong> 생물의 거래(트레이드오프)가 행동, 사회 구조, 정치를 만들고, 그것이 성격과 문화로 이어진다고 본다(<a href="https://news.asu.edu/20250528-science-and-technology-asu-researchers-blend-biology-fantasy-worldbuilding-guidebook">ASU News</a>).</li>
+<li><strong>설계 비평:</strong>
+  <ul>
+  <li>현실 문화를 판타지 종족으로 옮길 때 생기는 문제를 다룬 논문이 있다(<a href="https://journals.suub.uni-bremen.de/index.php/gamevironments/article/view/199">gamevironments</a>).</li>
+  <li>세계관 도구 쪽에서는 종족을 현실 인종의 대역으로 쓰지 말라고 권한다(<a href="https://www.worldanvil.com/academy/how-to-worldbuild-fantasy-species-cultures">World Anvil</a>).</li>
+  <li>환경을 첫 층으로 보되, 타고난 특성과 배운 문화를 나누라는 지침도 있다(<a href="https://www.runicdice.com/blogs/news/races-and-lineages-a-fantasy-rpg-worldbuilding-guide">Runic Dice</a>).</li>
+  </ul></li>
+<li><strong>방법으로 쓸 것 (해석):</strong>
+  <ul>
+  <li>집단마다 기원, 신체와 생물, 수명, 생활의 제약과 거래, 사회 구조, 관습의 뿌리, 다른 집단과의 관계사, 언어층을 적는다.</li>
+  <li>타고난 것과 배운 것을 나눈다. 같은 종족 안에서 문화가 갈라질 수 있게 한다.</li>
+  <li>worldbuilding-studio의 원칙("지리는 선택의 조건이지 운명이 아니다")을 그대로 적용한다.</li>
+  </ul></li>
+</ul>
+
+<h2 id="크리처">크리처</h2>
+<ul>
+<li><strong>사변 진화와 판타지:</strong> 판타지 생물은 생물학 대신 마법으로 정당화할 수 있다(<a href="https://tvtropes.org/pmwiki/pmwiki.php/Main/SpeculativeBiology">TV Tropes</a>). 큰 생물이 사막에 사는 것도 먹이와 물의 필요를 줄이면 가능하다. 동굴처럼 실제 서식지를 출발점으로 삼을 수 있다(<a href="https://www.scribd.com/document/718584137/Biology-for-Fantasy-Settings"><cite>Biology for Fantasy Settings</cite></a>, 2차 자료).</li>
+<li><strong>CCL 기존 자료:</strong> <a href="2026-11-08-fantasy-monster-references.html">판타지 괴물 참고 자료</a>와 현재안 몬스터 64종·199형태 후보가 있다.</li>
+<li><strong>방법으로 쓸 것 (해석):</strong>
+  <ul>
+  <li>크리처마다 기원, 신체, 생태적 역할(먹이, 포식자, 경쟁자), 행동, 서식지와 분포, 흔적, 주민의 전승과 실제를 적는다.</li>
+  <li>마법이 푼 생물 제약과 남은 제약을 밝힌다.</li>
+  <li>전투 역할과 약점 수치는 game-designer-assistant 칸으로 넘긴다.</li>
+  </ul></li>
+</ul>
+
+<h2 id="남은-불확실성">남은 불확실성</h2>
+<ul>
+<li>KCD와 Census 강연의 일과·관계 구현 세부, Dwarf Fortress의 소문 전파 규칙은 찾지 못했다. P2 조사에서 강연 녹화나 1차 자료로 보완한다.</li>
+<li>민족 설계의 인류학적 방법(친족, 교환, 의례, 언어 접촉)을 다룬 1차 자료는 이번 조사에 없다. P2에서 다룬다.</li>
+<li>위 "방법으로 쓸 것"은 PS 시험 작업과 독립 검토로 확인하기 전까지 가설이다.</li>
+</ul>
+</main></body></html>

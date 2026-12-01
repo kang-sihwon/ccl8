@@ -1,0 +1,4 @@
+interface:
+  display_name: "Peoples Creator"
+  short_description: "민족·지성 종족의 기원·신체·생활 제약·사회 구조·관습·관계사 설계"
+  default_prompt: "$peoples-creator 생물적 특성에서 생활 제약·사회 구조·문화를 끌어내 민족·종족 시트와 관계표를 만들어줘."

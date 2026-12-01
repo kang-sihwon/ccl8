@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+number: 83
+date: 2026-12-01
+title: "세계관 재정립용 제작 스킬 다섯 개와 역사·정치체 참조"
+topic: "에이전트 작업 체계"
+status: "유효"
+summary: "simulation-designer, quest-designer, lore-writer, peoples-creator, creature-creator를 더하고 worldbuilding-studio에 역사·정치체 참조를 붙인다. 스킬 표 제목에서 개수를 빼고 담당 경계를 나눈다"
+refines: [38]
+owners: "[스킬 선택과 사용 안내](../AgentContextTools/SkillUsage.html#게임-제작조사-스킬)"
+---
+-->
+<title>2026-12-01 — 결정 83: 세계관 재정립용 제작 스킬 다섯 개와 역사·정치체 참조</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="2026-12-01--결정-83-세계관-재정립용-제작-스킬-다섯-개와-역사정치체-참조">2026-12-01 — 결정 83: 세계관 재정립용 제작 스킬 다섯 개와 역사·정치체 참조</h1>
+<h3 id="배경">배경</h3>
+<p><a href="0081-lift-game-content-constraints.html">결정 81</a> 뒤 세계관·게임 방향 재정립 계획은 종교, 종족, 몬스터, NPC, 시뮬레이션 기반 설정을 함께 다룬다. <a href="0038-skill-selection-and-creation-suite.html">결정 38</a>의 제작 스킬 15개로는 민족·종족, 크리처의 생태, 퀘스트 구조, 짧은 로어, 세계가 스스로 움직이는 규칙을 맡을 전담이 없었다. 사용자는 2026-12-01 계획 grilling Q1-Q14에서 전용 스킬 네 개와 worldbuilding-studio의 역사·정치체 참조를 추천안대로 승인했다. 같은 날 PS grilling에서 시뮬레이션 전용 스킬을 둘지 묻자 추천안(둔다)을 승인했다.</p>
+<h3 id="결정">결정</h3>
+<ul>
+<li><strong>관계:</strong> 이 결정은 결정 38의 제작 스킬 구성을 구체화한다.</li>
+<li><strong>새 스킬:</strong>
+<ul>
+<li><code>simulation-designer</code>: NPC 일과·생업, 세계 경제의 흐름, 법·치안·평판, 생태 동역학, 소문 전파, 인구 층</li>
+<li><code>quest-designer</code>: 퀘스트의 계기, 관련 인물, 갈래, 실패, 보이는 결과와 세계 변화</li>
+<li><code>lore-writer</code>: 아이템 설명, 문서, 환경 연출, NPC 단편과 공개 순서</li>
+<li><code>peoples-creator</code>: 민족과 지성 종족의 기원, 신체, 수명, 생활 제약, 사회 구조, 관습, 관계사</li>
+<li><code>creature-creator</code>: 크리처의 기원, 신체, 생태적 역할, 행동, 서식, 흔적, 전승과 실제</li>
+</ul></li>
+<li><strong>참조:</strong> worldbuilding-studio에 <code>references/history.md</code>(시대 구분, 인과, 기록 차이, 연표 데이터)와 <code>references/polities.md</code>(정당성, 신분과 승계, 주장과 집행, 법, 군사, 화폐)를 붙인다.</li>
+<li><strong>경계:</strong>
+<ul>
+<li>플레이어 경제와 루프는 game-designer-assistant, 세계 경제의 흐름은 simulation-designer가 맡는다.</li>
+<li>크리처 기록 하나에 creature-creator(생태), game-designer-assistant(전투 역할·수치), character-creator(인격 있는 적대자), concept-art-creator(외형)가 칸을 나눠 쓴다.</li>
+<li>괴물의 기원 신화는 mythology-creator, 퀘스트 구조 위의 장면과 대사는 creative-fiction-writer가 맡는다.</li>
+<li>NPC 전용 스킬은 두지 않는다. 인물과 가계는 character-creator, 일과와 반응 규칙은 simulation-designer가 맡는다.</li>
+</ul></li>
+<li><strong>안내:</strong> <a href="../AgentContextTools/SkillUsage.html#게임-제작조사-스킬">스킬 사용 안내</a>의 제목에서 개수를 빼고 새 스킬 다섯 개를 표에 더한다. 방법의 근거는 <a href="../Narrative/Research/2026-12-01-skill-methods.html">방법 조사</a>다.</li>
+</ul>
+<h3 id="트레이드오프">트레이드오프</h3>
+<p>전담 스킬은 요청이 맞는 방법을 확실히 부르고 기존 스킬을 가볍게 유지한다. 대신 스킬이 20개로 늘어 선택 안내의 비용이 커지고, 경계가 맞닿은 곳(세계 경제, 괴물 기원, 장면과 퀘스트)에서 두 스킬을 함께 써야 한다. 기존 스킬에 참조만 붙이는 대안은 스킬 수를 지키지만, 시뮬레이션과 퀘스트 구조처럼 기존 스킬의 관점과 다른 작업이 그 관점으로 설계될 위험이 있다.</p>
+</main></body></html>
