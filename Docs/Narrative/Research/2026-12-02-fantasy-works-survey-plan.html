@@ -19,6 +19,7 @@
 <li><strong>넣는다:</strong> 매체와 관계없이 판타지 장르 작품 중 시나리오 전체를 알 수 있는 것. 초자연적 힘, 마법, 이세계, 신화 생물이 이야기의 중심이어야 한다. 매체는 소설, 웹소설, 라이트노벨, 만화, 웹툰, 애니메이션, 게임, 드라마, 영화를 모두 포함한다.</li>
 <li><strong>시나리오 전체의 기준:</strong> 공개 자료에서 결말까지의 줄거리를 확인할 수 있어야 한다. 작품을 직접 볼 수 있는 경우도 넣는다. 연재 중인 작품은 현재 회차까지의 줄거리를 확인할 수 있으면 넣고 <code>status: ongoing</code>으로 표시한다.</li>
 <li><strong>뺀다:</strong> 줄거리를 전제까지만 알 수 있는 작품, 판타지 요소가 배경 장식에 그치는 작품, 존재를 출처로 확인하지 못한 작품.</li>
+<li><strong>사용자 지정 참고작:</strong> 웹툰 「나이트런」(고도화된 기술이 마법처럼 보이는 세계). KCW가 반드시 확인해 넣고, 확인되면 깊은 분석 대상에 자동으로 넣는다. 사용자가 더 지정하면 이 목록에 더한다.</li>
 <li><strong>미리 좁히지 않는다:</strong> 특정 작품, 하위 장르, 우리 전제와 비슷한 작품으로 범위를 좁히지 않는다. 비슷한 작품은 수집 뒤 태그와 대조 칸으로 찾는다.</li>
 </ul>
 
@@ -69,6 +70,7 @@
 <tr><td><code>status</code></td><td>열거값</td><td><code>completed</code>, <code>ongoing</code>, <code>hiatus</code></td></tr>
 <tr><td><code>subgenres</code></td><td>문자열 목록</td><td>하이 판타지, 다크 판타지, 무협, 이세계, 회귀물 같은 하위 장르(자유 기입, 병합 때 정규화)</td></tr>
 <tr><td><code>power_systems</code></td><td>열거값 목록</td><td><code>magic</code>(마법), <code>aura_ki</code>(기·오러), <code>divine_dark</code>(신성·암흑), <code>shamanism_curse</code>(주술·저주), <code>spirit</code>(정령), <code>martial_arts</code>(무공), <code>shapeshift</code>(변신), <code>science_tech</code>(과학 기술), <code>other</code>. 이야기에서 실제로 쓰이는 것만 넣는다</td></tr>
+<tr><td><code>power_systems_other</code></td><td>객체 목록·null</td><td><code>power_systems</code>에 <code>other</code>를 넣었으면 그 체계마다 <code>{"name": "...", "principle": "..."}</code>(이름과 원리 한 줄, 자기 말). 아니면 null</td></tr>
 <tr><td><code>tech_vs_talent</code></td><td>참·거짓·null</td><td>재능·초자연적 힘을 가진 집단과 과학 기술을 쓰는 집단의 대립이 이야기의 주요 축인가</td></tr>
 <tr><td><code>protagonist_types</code></td><td>열거값 목록</td><td><code>no_talent</code>(재능 없음), <code>low_talent</code>(낮은 재능), <code>awakened</code>(각성), <code>regressor</code>(회귀), <code>reincarnated_possessed</code>(전생·빙의), <code>chosen_one</code>(선택받은 자), <code>ensemble</code>(군상극), <code>other</code></td></tr>
 <tr><td><code>core_conflict</code></td><td>문자열</td><td>핵심 갈등 한 문장(자기 말)</td></tr>
@@ -86,8 +88,8 @@
 <h2 id="대조-기준">대조 기준</h2>
 <p>에이전트에게 우리 전제는 아래 다섯 줄만 준다. 그보다 자세한 설정은 주지 않는다. 대조가 결과를 미리 좁히지 않게 하기 위해서다.</p>
 <ol>
-<li>여러 갈래의 재능(마법, 기·오러, 신성·암흑, 주술, 정령, 무공, 변신)이 발전한 세계다.</li>
-<li>재능은 지역마다 전통이 다르고, 재능자는 각 지역의 소수 지배층이다.</li>
+<li>여러 갈래의 재능(예: 마법, 기·오러, 신성·암흑, 주술, 정령, 무공, 변신)이 발전한 세계다.</li>
+<li>재능은 지역마다 전통이 다르고, 재능자는 각 지역의 소수 지배층이다. 재능은 대체로 유전되지만 확률이며, 평민에게도 드물게 나타난다.</li>
 <li>재능 없는 평범한 사람들이 순수 과학 기술(총, 기계 슈트, 착용 장비, 신체 개조, 드문 AI)로 맞선다.</li>
 <li>기술은 긴 세월 동안 강한 동기를 가진 개인들이 조금씩 쌓았고, 이야기 시점에 막 떠오른다.</li>
 <li>어둡고 현실적인 한국 장르 판타지의 결이다.</li>
@@ -120,6 +122,7 @@
 - 판타지 요소가 장식에 그치면 넣지 않는다.
 - 다른 셀에 속하는 작품은 handoff에 제목만 적는다.
 - overlap_notes는 대조 기준과 실제로 겹칠 때만 쓴다. 겹침을 만들어 내지 않는다.
+- 열거값에 없는 힘의 체계는 power_systems에 other로 넣고 power_systems_other에 이름과 원리를 적는다. 억지로 가까운 열거값에 넣지 않는다.
 - 같은 작품의 다른 매체판은 줄거리가 다를 때만 따로 넣고 adaptation_of로 잇는다.</code></pre>
 
 <h2 id="검증-지시문">검증 지시문</h2>
@@ -159,7 +162,7 @@
 <li><strong>선정:</strong>
   <ol>
   <li>군집마다 흥행·평가가 가장 높은 작품을 하나씩 고른다.</li>
-  <li><code>tech_vs_talent: true</code>인 작품과 <code>overlap_notes</code>가 있는 작품을 모두 넣는다.</li>
+  <li><code>tech_vs_talent: true</code>인 작품, <code>overlap_notes</code>가 있는 작품, 사용자 지정 참고작을 모두 넣는다.</li>
   <li>전체 흥행·평가 상위작으로 40~60편을 채운다. 60편을 넘으면 작은 군집부터 하나로 줄인다.</li>
   </ol></li>
 <li><strong>승인:</strong> 선정 목록을 작품명, 군집, 고른 이유와 함께 사용자에게 보여 주고, 승인받은 뒤 깊은 분석을 시작한다.</li>
@@ -171,7 +174,7 @@
 할 일
 작품마다 출처를 읽고 아래 틀로 분석한다. 모든 칸은 네 말로 쓴다.
 1. 전제: 세계와 이야기를 움직이는 기본 조건.
-2. 힘의 체계 규칙: 누가 어떻게 얻고, 무엇이 대가와 한계이며, 위계가 어떻게 생기는가.
+2. 힘의 체계 규칙: 누가 어떻게 얻고(유전, 수련, 계약, 우연), 무엇이 대가와 한계이며, 위계가 어떻게 생기는가. 기술이 있으면 기술이 힘의 체계와 어떻게 구별되거나 닮는지도 본다.
 3. 주인공 아크: 시작 상태, 원하는 것, 전환점, 결말에서 달라진 것.
 4. 갈등 구조: 개인, 집단, 세계 차원의 갈등과 그것이 맞물리는 방식.
 5. 구조와 리듬: 권·시즌·장 구성, 보상과 위기의 간격, 회차 끝 장치.
@@ -197,6 +200,7 @@
 <li><strong>분석 보고서</strong> <code>Docs/Narrative/Research/&lt;날짜&gt;-fantasy-works-analysis.html</code>:
   <ul>
   <li>군집별 발견: 힘의 체계 설계, 주인공 아크 유형, 장편 리듬, 성공 요인</li>
+  <li>재능 갈래 후보: 목록 전체의 <code>power_systems_other</code>와 분석에서 나온, 일곱 갈래 밖의 힘의 체계. 이름, 원리, 나온 작품 수를 적는다. 더할지는 사용자가 정한다</li>
   <li>작품별 분석 요약</li>
   </ul></li>
 <li><strong>독창성 대조 목록</strong> <code>Docs/Narrative/Research/&lt;날짜&gt;-originality-checklist.html</code>:
@@ -236,6 +240,7 @@
 <li>스키마와 열거값</li>
 <li>멈춤 기준(20편 묶음, 새 조합 하나 이하, 셀당 20~60편)</li>
 <li>검증 방식(10% 표본, 오류율 10%, 재수집 한 번)</li>
+<li>사용자 지정 참고작(나이트런)의 필수 포함</li>
 <li>군집·선정 규칙과 선정 목록 승인 단계</li>
 <li>분석 틀과 종합 산출물</li>
 <li>규모(에이전트 19개 안팎). 실행 직전에 다시 확인한다</li>
