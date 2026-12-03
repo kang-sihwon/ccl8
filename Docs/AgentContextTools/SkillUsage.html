@@ -26,7 +26,7 @@
 <p>스킬은 자동 발견 가능한 상태로 유지한다. 선택 확인은 협업 지침으로 수행하며 <code>allow_implicit_invocation: false</code>로 목록에서 숨기는 방식이 아니다. 현재 세션 목록에 새 스킬이 아직 표시되지 않으면 아래 정본 링크를 직접 읽어 사용할 수 있다. 새 세션에서의 자동 발견 여부와 실제 과제 수행 품질은 별도로 확인한다.</p>
 <p>정본은 <code>.agents/skills/</code>, Claude용 사본은 <code>.claude/skills/</code>다. <code>node Tools/Agent/skills.cjs sync --write</code>로 맞추고 <code>node Tools/Agent/skills.cjs check</code>로 검사한다. 이 스킬 묶음은 프로젝트 범위이며 다른 저장소의 전역 지침을 바꾸지 않는다.</p>
 <h2 id="게임-제작조사-스킬">게임 제작·조사 스킬</h2>
-<p>기존 Worldbuilding Studio·Map Maker, Jenova 도구를 참고한 13개, 세계관 재정립에서 더한 5개(<a href="../decisions/0083-world-bible-skill-suite.html">결정 83</a>)를 함께 안내한다. Jenova의 Deep Research를 참고한 스킬은 세션 스킬 <code>anthropic-skills:deep-research</code>와 이름이 겹치지 않게 <code>reference-research</code>로 부른다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources.html">Jenova 전체 조사</a>에, 도구별 원본 주소는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources/tools.html">도구별 용도</a>에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.</p>
+<p>기존 Worldbuilding Studio·Map Maker, Jenova 도구를 참고한 13개, 세계관 재정립에서 더한 5개(<a href="../decisions/0083-world-bible-skill-suite.html">결정 83</a>), 재능·기술 체계와 장편 소설에 더한 2개(<a href="../decisions/0085-power-system-and-novel-skills.html">결정 85</a>)를 함께 안내한다. Jenova의 Deep Research를 참고한 스킬은 세션 스킬 <code>anthropic-skills:deep-research</code>와 이름이 겹치지 않게 <code>reference-research</code>로 부른다. C++ Coding Assistant는 사용자 요청에 따라 포함하지 않았다. 공개 설명의 조사 근거는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources.html">Jenova 전체 조사</a>에, 도구별 원본 주소는 <a href="../AgentToolingResearch/2026-11-04-jenova-resources/tools.html">도구별 용도</a>에 있다. 각 스킬의 관련 스킬은 아래 표가 정본이다. 스킬 본문은 이 표를 가리키며 같은 목록을 따로 두지 않는다.</p>
 <table>
 <thead>
 <tr>
@@ -43,8 +43,8 @@
 </tr>
 <tr>
 <td><a href="../../.agents/skills/creative-fiction-writer/SKILL.md">Creative Fiction Writer</a></td>
-<td>사건·장면·대사·복선. “벨레스에서 로덴으로 이어지는 전투 중심 플롯을 구체화해줘”</td>
-<td>배경 규칙은 Worldbuilding Studio, 인물 동기는 Character Creator, 퀘스트의 계기·갈래·결과 구조는 Quest Designer, 짧은 로어 조각은 Lore Writer, 전투 판단은 Game Designer Assistant, 선택의 모의 진행은 Roleplay Game Master, 기록·승인은 ccl8-narrative</td>
+<td>게임 이야기와 단편의 사건·장면·대사·복선, 장편 원고의 장면 기법 비평. “첫 지역의 전투 중심 플롯을 구체화해줘”</td>
+<td>장편의 메인 플롯·원고·구조·연속성·퇴고는 Novel Writer, 힘의 체계는 Power System Designer, 배경 규칙은 Worldbuilding Studio, 인물 동기는 Character Creator, 퀘스트의 계기·갈래·결과 구조는 Quest Designer, 짧은 로어 조각은 Lore Writer, 전투 판단은 Game Designer Assistant, 선택의 모의 진행은 Roleplay Game Master, 기록·승인은 ccl8-narrative</td>
 </tr>
 <tr>
 <td><a href="../../.agents/skills/worldbuilding-studio/SKILL.md">Worldbuilding Studio</a></td>
@@ -136,6 +136,16 @@
 <td>괴물·야생 생물의 기원·신체·생태적 역할·행동·서식·흔적·전승과 실제. “숲 거점 주변의 먹이망과 바르툴의 기록을 만들어줘”</td>
 <td>기원 신화는 Mythology Creator, 전투 역할·약점 수치는 Game Designer Assistant, 인격 있는 적대자는 Character Creator, 외형은 Concept Art Creator, 개체군 규칙은 Simulation Designer</td>
 </tr>
+<tr>
+<td><a href="../../.agents/skills/power-system-designer/SKILL.md">Power System Designer</a></td>
+<td>재능 갈래와 기술 축의 원리·대가·상성·유전, 시대별 유파·기술의 변화와 원인, 재능 대 기술 대응표. “한 갈래의 원리표와 두 시대의 상태표를 짜줘”</td>
+<td>연표와 제도 자체는 Worldbuilding Studio, 힘의 신화적 기원은 Mythology Creator, 교단·의례는 Religion Creator, 전투 수치·성장 루프는 Game Designer Assistant, 이름 규칙은 Conlang Creator, 기술 고증은 Reference Research, 슈트·개조 시안은 Concept Art Creator</td>
+</tr>
+<tr>
+<td><a href="../../.agents/skills/novel-writer/SKILL.md">Novel Writer</a></td>
+<td>장편의 메인 플롯·아크, 부·권·장·회차 구조, 연재 리듬과 훅, 문체·시점 시트, 연속성 장부, 퇴고, IP 품질 평가. “1권의 장·회차 구조와 초반 설계를 짜줘”</td>
+<td>장면·대사 기법은 Creative Fiction Writer, 인물 시트는 Character Creator, 힘의 체계는 Power System Designer, 세계 설정은 Worldbuilding Studio, 문장 교정은 ccl8-writing, 정본 기록·승인은 ccl8-narrative</td>
+</tr>
 </tbody>
 </table>
 <h3 id="역할이-겹칠-때의-선택">역할이 겹칠 때의 선택</h3>
@@ -167,6 +177,16 @@
 <td>신의 기원, 괴물의 기원 신화와 전승문</td>
 <td>Mythology Creator</td>
 <td>교리·성직·분파·의례 제도는 Religion Creator, 괴물의 생물학적 기원·생태와 전승·실제 판정은 Creature Creator</td>
+</tr>
+<tr>
+<td>재능·기술의 규칙과 그 역사</td>
+<td>Power System Designer</td>
+<td>연표와 사건은 Worldbuilding Studio, 신화적 기원은 Mythology Creator, 전투 수치는 Game Designer Assistant</td>
+</tr>
+<tr>
+<td>장편 소설 원고</td>
+<td>Novel Writer</td>
+<td>장면·대사 기법은 Creative Fiction Writer, 인물은 Character Creator, 문장 교정은 ccl8-writing</td>
 </tr>
 <tr>
 <td>경제</td>

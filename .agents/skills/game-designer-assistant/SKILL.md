@@ -1,6 +1,6 @@
 ---
 name: game-designer-assistant
-description: 게임의 핵심 반복 구조, 전투·보스·조우, 성장·보상과 플레이어 경제(획득·소모)를 설계하거나 기획의 허점과 대안을 검토할 때 쓴다. UE 코드 구조와 구현은 ccl8-design이 맡는다.
+description: 게임의 핵심 반복 구조, 전투·보스·조우, 성장·보상과 플레이어 경제(획득·소모)를 설계하거나 기획의 허점과 대안을 검토할 때 쓴다. 재능·기술의 세계 규칙은 power-system-designer, UE 코드 구조와 구현은 ccl8-design이 맡는다.
 ---
 
 # Game Designer Assistant
@@ -25,7 +25,7 @@ CCL에서는 [GameDesign](../../../Docs/GameDesign.html)을 먼저 읽고 아래
 - **첫 장 필드:** 고블린 거점·생활·약탈 동선을 중심으로 교전을 배치한다([결정 42](../../../Docs/decisions/0042-goblin-territories-and-forest-wildlife.html)).
 - **장르 선례:** 체크포인트 간격, 지름길 개방 같은 소울라이크 관례를 근거로 들 때는 작품과 장면을 밝히고 ccl8 범위에 맞는지 따로 판단한다.
 
-세계가 플레이어 없이 움직이는 규칙(NPC 일과, 세계 경제의 생산·가격·교역, 치안, 생태)은 [simulation-designer](../simulation-designer/SKILL.md)가 맡고, 이 스킬은 보상·소모처 같은 플레이어 경제와 루프를 맡는다. 크리처의 전투 역할·약점·수치는 [creature-creator](../creature-creator/SKILL.md)의 같은 ID 기록에 쓴다.
+세계가 플레이어 없이 움직이는 규칙(NPC 일과, 세계 경제의 생산·가격·교역, 치안, 생태)은 [simulation-designer](../simulation-designer/SKILL.md)가 맡고, 이 스킬은 보상·소모처 같은 플레이어 경제와 루프를 맡는다. 크리처의 전투 역할·약점·수치는 [creature-creator](../creature-creator/SKILL.md)의 같은 ID 기록에 쓴다. 재능·기술의 원리, 대가, 상성은 [power-system-designer](../power-system-designer/SKILL.md)가 세계 규칙으로 정하고, 이 스킬은 그 규칙을 전투 수치와 성장 루프로 옮긴다.
 
 플롯 요청의 결과는 전투가 선택·관계·성장·이동에 주는 영향까지다. 구현 일정과 콘텐츠 제작은 따로 요청받을 때 다룬다.
 

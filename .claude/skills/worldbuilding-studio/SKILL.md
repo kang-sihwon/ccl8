@@ -1,6 +1,6 @@
 ---
 name: worldbuilding-studio
-description: 세계의 지리·정착·세력·문화·경제의 인과관계를 만들거나, 연대기·역사 기록 같은 긴 세계 안의 문서를 쓰거나, 지도에서 정착지·세력·갈등을 도출하거나, 기존 설정을 바꿀 때의 영향을 검토할 때 쓴다. 플롯·장면은 creative-fiction-writer, 지도 자체는 map-maker, 경전·기도문은 religion-creator, 짧은 로어 조각은 lore-writer가 맡는다.
+description: 세계의 지리·정착·세력·문화·경제의 인과관계를 만들거나, 연대기·역사 기록 같은 긴 세계 안의 문서를 쓰거나, 지도에서 정착지·세력·갈등을 도출하거나, 기존 설정을 바꿀 때의 영향을 검토할 때 쓴다. 플롯·장면은 creative-fiction-writer, 지도 자체는 map-maker, 경전·기도문은 religion-creator, 짧은 로어 조각은 lore-writer, 재능·기술 체계의 원리와 시대별 변화는 power-system-designer가 맡는다.
 ---
 
 # 세계관과 설정 제작
@@ -31,7 +31,7 @@ CCL 저장소에서 서사 작업을 할 때는 [ccl8-narrative](../ccl8-narrati
 | 국가·영주령·도시 정부의 정당성, 신분과 승계, 법, 군사, 화폐를 만든다 | [정치체와 제도](references/polities.md) | 주장과 실제 집행이 구분된 제도 초안 |
 | 기존 설정을 바꾸거나 모순을 검토한다 | [일관성과 변경 영향](references/continuity.md) | 영향받는 항목과 수정 대안, 확인하지 못한 범위 |
 
-민족·종족의 정체성은 [peoples-creator](../peoples-creator/SKILL.md), 세계가 스스로 움직이는 규칙(일과, 치안, 정보 전파)은 [simulation-designer](../simulation-designer/SKILL.md)와 나눠 쓴다. 여러 작업이 섞였으면 필요한 참조만 조합한다. 작성은 결과물까지 진행하며, 세계관 질문 목록만 전달하고 멈추지 않는다.
+민족·종족의 정체성은 [peoples-creator](../peoples-creator/SKILL.md), 세계가 스스로 움직이는 규칙(일과, 치안, 정보 전파)은 [simulation-designer](../simulation-designer/SKILL.md), 재능·기술 체계의 원리와 시대 상태는 [power-system-designer](../power-system-designer/SKILL.md)와 나눠 쓴다. 여러 작업이 섞였으면 필요한 참조만 조합한다. 작성은 결과물까지 진행하며, 세계관 질문 목록만 전달하고 멈추지 않는다.
 
 ## 인과관계 만들기
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Novel Writer"
+  short_description: "장편 원고의 부·권·회차 구조, 연재 리듬, 연속성 장부, 퇴고와 IP 품질 평가"
+  default_prompt: "$novel-writer 1권의 장·회차 구조와 초반 설계를 짜고, 첫 세 장의 연속성 장부를 채워줘."

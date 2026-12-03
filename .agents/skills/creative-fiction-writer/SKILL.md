@@ -1,6 +1,6 @@
 ---
 name: creative-fiction-writer
-description: 독창적인 소설·게임 이야기의 플롯, 장면, 대사와 복선을 작성하거나 서사 구조를 비평할 때 쓴다. 퀘스트의 계기·갈래·결과 구조는 quest-designer, 실시간 역할극 진행은 roleplay-game-master, 문장 교정은 ccl8-writing이 맡는다.
+description: 게임 이야기와 단편의 플롯, 장면, 대사와 복선을 작성하거나, 서사 구조나 장편 원고 속 장면·대사의 기법을 비평할 때 쓴다. 장편의 메인 플롯, 원고 집필, 권·회차 구조, 연속성 장부, 퇴고는 novel-writer, 퀘스트의 계기·갈래·결과 구조는 quest-designer, 실시간 역할극 진행은 roleplay-game-master, 문장 교정은 ccl8-writing이 맡는다.
 ---
 
 # Creative Fiction Writer
@@ -17,7 +17,7 @@ CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.m
 
 시간 순서와 별개로 집필하는 경우 인물의 지식·부상·소지품·관계·약속을 그 장면의 시점에 맞춰 확인한다. 인물은 그 시점까지 얻은 정보로만 말하고 행동한다. 설정 설명은 인물의 판단이나 사건 결과에 필요한 만큼 사용한다.
 
-퀘스트 하나의 계기·갈래·결과 구조는 [quest-designer](../quest-designer/SKILL.md)가 정하고, 이 스킬은 그 구조 위에서 플롯·장면·대사를 쓴다. CCL의 지역별 모험은 **주요 사건 / 몬스터와 보스 / 동료 관계 / 주인공 성장 / 다음 지역으로 이어지는 계기**를 연결한다. 전투 비중을 높일 때 전투마다 목표·압박·판단·후속 결과가 달라지게 한다. 인간 갈등과 몬스터 위협이 서로 영향을 주도록 설계한다. 현재안은 [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)의 무기 자유라서 성장 경로와 해결 수단을 무기 선택과 무관하게 열어 둔다. [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 이 원칙의 구속력은 없으니, 바꾸는 안은 [첫 장 설계 원칙](../../../Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-first-chapter-design-principles.html)과 비교해 낸다.
+장편 소설의 메인 플롯과 원고 집필, 부·권·회차 구조, 연재 리듬, 연속성 장부, 퇴고와 IP 품질 평가는 [novel-writer](../novel-writer/SKILL.md)가 맡는다. 이 스킬은 게임 이야기와 짧은 글을 쓰고, 장편 원고에는 장면·대사 기법의 비평과 자문만 한다. 퀘스트 하나의 계기·갈래·결과 구조는 [quest-designer](../quest-designer/SKILL.md)가 정하고, 이 스킬은 그 구조 위에서 플롯·장면·대사를 쓴다. CCL의 지역별 모험은 **주요 사건 / 몬스터와 보스 / 동료 관계 / 주인공 성장 / 다음 지역으로 이어지는 계기**를 연결한다. 전투 비중을 높일 때 전투마다 목표·압박·판단·후속 결과가 달라지게 한다. 인간 갈등과 몬스터 위협이 서로 영향을 주도록 설계한다. 현재안은 [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)의 무기 자유라서 성장 경로와 해결 수단을 무기 선택과 무관하게 열어 둔다. [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 이 원칙의 구속력은 없으니, 바꾸는 안은 [첫 장 설계 원칙](../../../Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-first-chapter-design-principles.html)과 비교해 낸다.
 
 ## 결과와 연결
 

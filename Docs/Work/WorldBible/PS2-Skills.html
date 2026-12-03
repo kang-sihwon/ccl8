@@ -7,7 +7,41 @@
 <p>상위 문서는 <a href="../WorldBible.html">세계관·게임 방향 재정립</a>이다. 2026-12-02 사용자 요청으로 스킬을 재검토했고, 새 스킬 두 개를 만들기로 했다(Q32~Q34, 모두 추천안). 결정 85(<code>refines: [83]</code>)로 기록한다.</p>
 
 <h2 id="상태">상태</h2>
-<p>다음 차례. <a href="P2b-Research.html">P2b</a> 조사가 2026-12-03 끝났다(<a href="P2b-Research.html#산출물">산출물</a>). P3 전에 한다. P2b의 하드 마법 체계, 과학 기술 전례, 한국 장르 관습, 장편 구조 조사가 두 스킬의 방법 출처다.</p>
+<p>완료(2026-12-03). <a href="../../decisions/0085-power-system-and-novel-skills.html">결정 85</a>로 기록했다. 방법 출처는 <a href="P2b-Research.html#산출물">P2b 산출물</a>의 하드 마법 설계, 과학 기술 전례, 한국 장르 관습, 한국 웹소설 분석이다.</p>
+<p>계획 검토(2026-12-03)에서 사용자는 재능과 기술이 세계관·역사의 영향을 받는지 물었다. 그래서 power-system-designer를 세 층으로 짰다. 원리 층은 고정이고 우주론급 사건으로만 바뀐다. 시대 상태 층은 역사로 바뀌며 바뀐 칸마다 원인을 적는다. 양방향 인과 층은 힘이 역사를 만드는 경로와 역사가 힘을 바꾸는 경로를 함께 쓴다. 연표 자체는 worldbuilding-studio <code>history.md</code>가 갖고, 같은 시대 ID로 상태표를 붙인다.</p>
+
+<h2 id="산출물">산출물</h2>
+<ul>
+<li><a href="../../../.agents/skills/power-system-designer/SKILL.md">power-system-designer</a>와 <a href="../../../.agents/skills/power-system-designer/references/checklist.md">점검표</a>(원리표·시대 상태표 칸, 변화의 원인, 점검 질문, 피할 조합)</li>
+<li><a href="../../../.agents/skills/novel-writer/SKILL.md">novel-writer</a>, <a href="../../../.agents/skills/novel-writer/references/serial-structure.md">연재 구조</a>, <a href="../../../.agents/skills/novel-writer/references/manuscript.md">원고 운영</a>(문체 시트, 연속성 장부, 퇴고 순서, IP 품질 평가 기준)</li>
+<li>경계 수정: creative-fiction-writer, worldbuilding-studio(SKILL.md, world-systems.md, history.md), mythology-creator, game-designer-assistant, character-creator</li>
+<li><a href="../../AgentContextTools/SkillUsage.html#게임-제작조사-스킬">스킬 사용 안내</a>의 표 두 행과 겹칠 때의 선택 두 행</li>
+<li>함께 고친 곳: ccl8-narrative의 관련 후보, worldbuilding-studio <code>story.md</code>의 결말 담당, <code>history.md</code>의 시대 표, <a href="../../decisions/0038-skill-selection-and-creation-suite.html">결정 38</a>의 요약</li>
+</ul>
+
+<h2 id="시험과-검토">시험과 검토</h2>
+<p>2026-12-03 읽기 전용 에이전트 두 개로 확인했다. 시험 산출물은 가정이라 정본에 넣지 않았다.</p>
+<ul>
+<li><strong>시험 작업:</strong> power-system-designer로 가상의 정령 갈래 원리표와 두 시대 상태표를 만들었다. novel-writer로는 가상의 1권 구조(24화, 6장)와 첫 세 장의 연속성 장부를 채웠다. 드러난 빈칸은 다음과 같다.
+<ul>
+<li>원리표: 실패 조건·유파 경계·법칙과 이해 칸이 없었다.</li>
+<li>상태표: 원인과 원천 상태 칸이 없었고, 표의 단위가 정해지지 않았다.</li>
+<li>novel-writer: 장의 정의와 구조표 양식이 없었고, 장부가 누적분과 변화분을 섞었다.</li>
+<li>결정 84와의 관계: 기술 축적 방식과의 연결, 참고 메커니즘과 설정 조합의 경계가 없었다.</li>
+</ul>
+모두 반영했다.</li>
+<li><strong>독립 검토:</strong> 막는 문제는 없었다. 지적한 것은 다음과 같다.
+<ul>
+<li>제도와 연표를 worldbuilding-studio와 함께 맡는 문제</li>
+<li>장편 플롯의 담당이 모호한 문제</li>
+<li>ccl8-narrative와 story.md의 낡은 경계</li>
+<li>적용 후보를 기본값으로 올린 문제</li>
+<li>SKILL.md와 점검표의 중복</li>
+<li>라벨과 표본 범위의 어긋남</li>
+<li>피할 조합의 누락</li>
+</ul>
+모두 반영했다. 회귀·빙의를 기본으로 쓰지 않는 안은 후보로 내렸고, 소설 기획에서 사용자와 정한다.</li>
+</ul>
 
 <h2 id="빈칸">빈칸</h2>
 <h3 id="빈칸-1-재능기술-체계">빈칸 1. 재능·기술 체계 → <code>power-system-designer</code></h3>

@@ -1,6 +1,6 @@
 ---
 name: character-creator
-description: 주인공·동료·NPC·적대자의 욕망, 결핍, 두려움, 과거와 관계를 설계하거나 인물 시트를 만들 때, 여러 인물을 한 가구·가계의 세대 내력과 공유 사건으로 엮거나 명부 생성기의 가구 사건 풀을 정할 때 쓴다. 외형 이미지 제작 중심이면 concept-art-creator를 제안한다.
+description: 주인공·동료·NPC·적대자의 욕망, 결핍, 두려움, 과거와 관계를 설계하거나 인물 시트를 만들 때, 여러 인물을 한 가구·가계의 세대 내력과 공유 사건으로 엮거나 명부 생성기의 가구 사건 풀을 정할 때 쓴다. 인물의 재능 갈래·경지는 power-system-designer의 체계를 따르고, 외형 이미지 제작 중심이면 concept-art-creator를 제안한다.
 ---
 
 # Character Creator
@@ -17,7 +17,7 @@ CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.m
 
 CCL에서 인물 시트의 성격·가치관 수치는 게임 중 변하는 수치의 디폴트이고, 축별 변동 상한을 함께 적을 수 있다([결정 82](../../../Docs/decisions/0082-npc-trait-drift-and-main-story-protection.html)).
 
-외형은 생활·역할·자기표현과 연결한다. 초상이나 참조 시트는 이미지 요청이 있을 때 제작 도구로 넘긴다. CCL의 현재안은 [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)의 무기 자유라서 인물의 전투 정체성을 장비 선택·전투 습관·숙련으로 드러낸다. [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 이 원칙의 구속력은 없으니, 전용 무기를 두는 안은 [첫 장 설계 원칙](../../../Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-first-chapter-design-principles.html)과 비교해 낸다. 수치 능력은 실제 채택한 규칙 체계가 있을 때만 그 체계에 맞춘다.
+외형은 생활·역할·자기표현과 연결한다. 초상이나 참조 시트는 이미지 요청이 있을 때 제작 도구로 넘긴다. CCL의 현재안은 [결정 37](../../../Docs/decisions/0037-unrestricted-protagonist-weapons.html)의 무기 자유라서 인물의 전투 정체성을 장비 선택·전투 습관·숙련으로 드러낸다. [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 이 원칙의 구속력은 없으니, 전용 무기를 두는 안은 [첫 장 설계 원칙](../../../Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-first-chapter-design-principles.html)과 비교해 낸다. 수치 능력은 실제 채택한 규칙 체계가 있을 때만 그 체계에 맞춘다. 인물의 재능 갈래, 경지, 대가, 기술 장비는 [power-system-designer](../power-system-designer/SKILL.md)의 원리와 그 시대의 상태표를 따른다.
 
 ## 가족·가구 내력
 

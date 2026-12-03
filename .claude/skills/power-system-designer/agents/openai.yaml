@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power System Designer"
+  short_description: "재능·기술 체계의 원리, 시대별 변화, 양방향 인과 설계"
+  default_prompt: "$power-system-designer 재능 갈래 하나의 원리표와 두 시대에 걸친 상태표를 쓰고, 변화의 원인과 기술 대응을 보여줘."
