@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P3 구조·장치·보관소 이관</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="p3-구조장치보관소-이관">P3 구조·장치·보관소 이관</h1>
+<p>상위 문서는 <a href="../WorldBible.html">세계관·게임 방향 재정립</a>이다. 내용 작업(P4 이후) 전에 바이블의 문서 구조, ID, 일관성 장치를 세우고 옛 정본을 보관소로 옮긴다.</p>
+
+<h2 id="상태">상태</h2>
+<p>대기. <a href="PS2-Skills.html">PS2</a> 다음에 한다.</p>
+
+<h2 id="다룰-것">다룰 것</h2>
+<ul>
+<li><strong>문서 구조:</strong> <a href="Principles.html#바이블-구조">바이블 구조 추천안</a>을 확정한다. 소설 원고의 정본 위치도 여기서 정한다.</li>
+<li><strong>ID 체계:</strong> EVT, ERA, PPL, LNG, REL, POL, HSE, LIN, HH, PER, PLC, SPC/FRM, TRM, QST. 재능 갈래와 기술 단계에 쓸 접두어가 필요한지도 본다.</li>
+<li><strong>사실 층 태그:</strong> 진실, 믿음, 공개 시점</li>
+<li><strong>선택표 접두어:</strong> 등록과 충돌 검사</li>
+<li><strong>시뮬레이션 칸:</strong> 장마다 붙일 시뮬레이션 절의 형식</li>
+<li><strong>일관성 장치:</strong> <a href="Principles.html#일관성-장치">연표, 이름 등록부, 잠금, 검사</a>를 실제 파일 형식으로 만든다.</li>
+<li><strong>검사 도구:</strong> <code>Tools/Agent/lore.cjs</code>와 테스트를 추천한다. 코드라서 그때 따로 승인받는다.</li>
+</ul>
+
+<h2 id="보관소-이관">보관소 이관</h2>
+<p><a href="Principles.html#옛-문서-처리">옛 문서 처리</a>에 따라 이 단계에서 한다.</p>
+<ol>
+<li><code>Docs/Narrative/World.html</code>, <code>Docs/Narrative/Scenario.html</code>, <code>Docs/GameDesign.html</code>을 <code>Docs/Narrative/Archive/</code>로 옮긴다. 옮기기 전에 사용자에게 확인한다.</li>
+<li>새 바이블 구조로 새 문서를 쓴다. 옛 내용에서 가져올 목록은 <a href="../../Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html">재활용 후보 목록</a>이다. 결정 84에서 "폐기"로 바꾼 행은 가져오지 않는다.</li>
+<li><code>node Tools/Agent/preserve.cjs --old &lt;옛 문서&gt;... --new &lt;새 문서&gt;...</code>로 빠진 항목을 확인한다. 일부러 뺀 항목만 허용 파일에 넣고 그 항목과 이유를 커밋 본문에 적는다.</li>
+<li>옛 문서를 가리키는 링크를 새 문서나 보관소로 고친다.</li>
+</ol>
+
+<h2 id="방법">방법</h2>
+<ul>
+<li><strong>스킬:</strong> ccl8-narrative, ccl8-docs / worldbuilding-studio</li>
+<li><strong>산출물:</strong> 결정 하나. NarrativeConcept, Glossary, <a href="../../README.html">문서 지도</a> 수정. 보관소와 새 World·Scenario·GameDesign</li>
+<li><strong>검증:</strong> <a href="Principles.html#검증">공통 검증</a>과 <code>preserve.cjs</code></li>
+</ul>
+</main></body></html>
