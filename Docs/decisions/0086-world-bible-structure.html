@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+number: 86
+date: 2026-12-04
+title: "세계 바이블 구조, ID와 일관성 장치, 옛 정본 보관"
+topic: "서사"
+status: "유효"
+summary: "World를 목차와 장 16개(Powers 포함)로 나누고, 이름 등록부·연표·잠금을 World/Data의 JSON과 lore.cjs 검사로 운영한다. 소설 원고는 Novel/에 두고, 옛 World·Scenario·GameDesign은 Narrative/Archive/로 옮긴다"
+refines: [84]
+owners: "[World](../Narrative/Archive/World.html), [NarrativeConcept](../NarrativeConcept.html), [보관소](../Narrative/Archive.html)"
+---
+-->
+<title>2026-12-04 — 결정 86: 세계 바이블 구조, ID와 일관성 장치, 옛 정본 보관</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="2026-12-04--결정-86-세계-바이블-구조-id와-일관성-장치-옛-정본-보관">2026-12-04 — 결정 86: 세계 바이블 구조, ID와 일관성 장치, 옛 정본 보관</h1>
+<h3 id="배경">배경</h3>
+<p><a href="0084-world-direction-and-pillars.html">결정 84</a>로 옛 세계 전제와 그 이야기를 폐기했으므로, World, Scenario, GameDesign의 내용 대부분이 무효가 됐다. 옛 정본은 한 문서에 설정을 모두 담았고 이름과 연도를 대조할 장치가 없어서, 이름을 다시 쓰거나 나이가 어긋나는 일이 되풀이됐다. 내용 작업(P4 이후)을 시작하기 전에 문서 구조, ID, 일관성 장치를 먼저 세워야 한다. <a href="../Work/WorldBible/Principles.html#바이블-구조">공통 원칙</a>에 바이블 구조 추천안이 있었고, 2026-12-04 P3 grilling에서 사용자가 열한 개 질문(Q1~Q11)의 추천안을 모두 승인했다.</p>
+<h3 id="결정">결정</h3>
+<ul>
+<li><strong>관계:</strong> 이 결정은 결정 84의 소설 정본과 재능·기술 축을 문서 구조로 구체화한다.</li>
+<li><strong>바이블 구조(Q1):</strong> <code>Docs/Narrative/World.html</code>은 목차와 장별 확정 요약만 맡는다. 장 문서 16개를 <code>Docs/Narrative/World/</code>에 둔다. 장은 Cosmology, Timeline, Peoples, Languages, Religions, Polities, Economy, Law, Warfare, Culture, Bestiary, Geography, Powers, Simulation, StartRegion, Lexicon이다. 장마다 "확정한 설정", "보류한 설정", "시뮬레이션" 절을 둔다. Powers는 재능 갈래와 기술 축의 원리표와 시대 상태표를 담는다.</li>
+<li><strong>소설 원고(Q2):</strong> 소설 기획, 구조표, 문체 시트 목록은 <code>Docs/Narrative/Novel.html</code>에 둔다. 원고는 <code>Novel/V01/C01.html</code>처럼 권·장 단위 HTML로 쓰고, 연속성 장부는 <code>Novel/Data/continuity.json</code>에 둔다.</li>
+<li><strong>Scenario(Q3):</strong> 새 <code>Docs/Narrative/Scenario.html</code>은 소설에서 끌어온 이야기 정본의 요약(메인 플롯, 인물 관계, 갈등)이다. 게임 퀘스트는 <code>Docs/Narrative/Scenario/Quests/</code>에 둔다.</li>
+<li><strong>GameDesign(Q4):</strong> <code>Docs/GameDesign.html</code> 자리는 그대로 두고, 결정 84의 게임 기둥으로 다시 쓴다. 아직 유효한 확정 항목(결정 3, 5, 8, 37, 41·42의 전투 원칙)은 새 문서로 옮긴다.</li>
+<li><strong>ID(Q5):</strong> 접두어는 EVT, ERA, PPL, LNG, REL, POL, HSE, LIN, HH, PER, PLC, SPC, FRM, TRM, QST에 TAL(재능 갈래), SCH(유파), TEC(기술 형태)를 더한다. 형식은 <code>PREFIX-0001</code>이다. 지역은 ID에 넣지 않고 칸으로 둔다.</li>
+<li><strong>사실 층(Q6):</strong> 데이터 항목은 <code>truth</code>(작가용 진실), <code>beliefs[]</code>(누가 무엇을 믿는가), <code>reveal</code>(소설 권·장이나 게임 단계의 공개 시점)을 갖는다. HTML에서는 같은 세 표시를 문단 라벨로 쓴다.</li>
+<li><strong>데이터(Q7):</strong> <code>Docs/Narrative/World/Data/</code>에 <code>registry.json</code>, <code>timeline.json</code>, <code>lineages.json</code>, <code>creatures.json</code>, <code>prefixes.json</code>, <code>powers.json</code>을 둔다. 칸 정의는 같은 폴더의 <code>README.html</code> 한 곳이 소유한다. HTML 보기는 나중에 생성기로 만든다.</li>
+<li><strong>잠금(Q8):</strong> 지금은 결정 84의 전제 세 가지(재능 일곱 갈래, 기술 별도 축, 소설 정본)만 잠근다. 이름 잠금은 P6 뒤에 한다. 잠근 항목은 새 결정 없이 바꾸지 않는다.</li>
+<li><strong>검사 도구(Q9):</strong> <code>node Tools/Agent/lore.cjs check</code>가 ID 형식·중복, 없는 ID 참조, 동명이인, 금지 이름과 속어(<a href="../Narrative/Research/2026-12-03-korean-name-collisions.html">한국어 이름 충돌 목록</a>), 나이와 연도 모순, 잠근 항목의 무결정 변경을 본다. 설정 데이터를 고친 작업은 끝내기 전에 이 검사를 통과해야 한다.</li>
+<li><strong>보관(Q10):</strong> 옛 세 문서는 <code>Docs/Narrative/Archive/</code>로 옮기고 읽기 전용으로 둔다. 맨 위의 보관 안내와 새 위치에 맞춘 상대 링크 말고는 고치지 않는다. 옛 문서를 가리키던 링크는 보관소 경로로 기계적으로 바꾼다. 과거 결정 파일도 링크 경로만 바꾸고 문장은 고치지 않는다. 결정 본문을 고치지 않는다는 규칙의 예외로, 링크가 깨지는 것을 막기 위해서다. 역할이 이어지는 문서(작업 지도, <code>AGENTS.md</code>, Direction, NarrativeConcept, 스킬)는 새 문서를 가리킨다.</li>
+<li><strong>보존(Q11):</strong> 재활용 후보 목록에서 "폐기(결정 84)"인 행은 새 문서로 가져오지 않는다. 후보로 남은 행은 해당 장의 "보류한 설정"에 출처(보관소 앵커)와 함께 옮긴다.</li>
+</ul>
+<h3 id="트레이드오프">트레이드오프</h3>
+<p>장을 나누면 단계마다 한 장만 읽고 고칠 수 있다. 대신 장이 16개로 늘어 장 사이 소유 경계를 계속 지켜야 한다. 데이터를 JSON으로 두면 lore.cjs가 기계로 모순을 잡지만, 같은 설정이 JSON과 장 문서 문장에 함께 놓여 둘을 맞추는 비용이 든다. 생성기가 생기기 전까지는 JSON을 정본으로 보고 장 문서는 요약과 설명을 맡는다. 결정 파일의 링크 경로를 바꾸는 예외는 결정 본문 불변 원칙을 약하게 하지만, 앵커가 많은 옛 링크를 그대로 두면 문서 검사가 깨지고 근거를 따라갈 수 없다. 옛 문서를 지우지 않고 보관하므로 저장소에 무효한 설정이 남지만, 보관 안내와 보관소 지도가 효력을 밝힌다.</p>
+</main></body></html>

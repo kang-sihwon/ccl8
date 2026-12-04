@@ -132,7 +132,7 @@ function renderHtml(decisions) {
     '<tbody>',
     ...rows,
     '</tbody></table>',
-    '<p>위 결정으로 확정한 범위 밖의 <a href="GameDesign.html">GameDesign</a>, <a href="ArtDirection.html">ArtDirection</a> 세부 제안과 <a href="StudyRoadmap.html">StudyRoadmap</a>의 월별 배분은 후보로 유지한다.</p>',
+    '<p>위 결정으로 확정한 범위 밖의 <a href="Narrative/Archive/GameDesign.html">옛 GameDesign</a>, <a href="ArtDirection.html">ArtDirection</a> 세부 제안과 <a href="StudyRoadmap.html">StudyRoadmap</a>의 월별 배분은 후보로 유지한다.</p>',
     '</main></body></html>',
     '',
   ].join('\n');
