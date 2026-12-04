@@ -146,6 +146,10 @@
 <td><code>&lt;rev&gt;</code>(기본 <code>HEAD</code>)의 옛 문서에 있던 수치, <code>결정 N</code>, 코드 경로, 링크 대상 가운데 작업 트리의 새 문서 묶음에 없는 것을 처음 나온 위치와 함께 출력한다. 링크는 문서 위치를 기준으로 풀어 비교하므로 옮긴 문서도 비교할 수 있고, 옮긴 대상은 <code>--rename</code>으로 맞춘다. 허용 파일의 줄은 <code>&lt;category&gt; &lt;token&gt;  # 이유</code>다. 종료 코드는 0 보존, 1 빠짐, 2 실행 불가다</td>
 </tr>
 <tr>
+<td><code>node Tools/Agent/lore.cjs check [--summary] [--root &lt;dir&gt;] [--no-git]</code></td>
+<td>세계 바이블 데이터(<code>Docs/Narrative/World/Data/*.json</code>)와 소설 연속성 장부를 검사한다. ID 형식·중복, 없는 ID 참조, 동명이인, 금지 이름과 속어, 나이와 연도 모순, 잠근 항목의 무결정 변경(git <code>HEAD</code>와 비교), 선택표 접두어 충돌을 본다. 칸 정의는 <a href="Narrative/World/Data/README.html">세계 데이터 안내</a>가 소유한다. 종료 코드는 0 통과(경고 허용), 1 위반, 2 실행 불가다</td>
+</tr>
+<tr>
 <td><code>node Tools/Agent/cpp-rules.cjs check [--summary] [paths...]</code></td>
 <td>Coding의 기계 검사 규칙 위반을 보고한다</td>
 </tr>

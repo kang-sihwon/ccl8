@@ -23,7 +23,7 @@ ccl8은 판타지 장편 소설 IP를 정본으로 하는 AAA 오픈월드 판�
 
 - 파일을 삭제하거나 덮어쓰기 전에 사용자에게 확인한다. Claude Code에서는 `Tools/Agent/guard-commands.cjs` 훅이 파괴적 Git·삭제 명령에 확인을 요청한다. Codex에는 이 훅이 없다.
 - 엔진 폴더는 읽기만 한다.
-- 서사 정본(`Docs/Narrative/World.html`, `Docs/Narrative/Scenario.html`)의 확정 영역은 사용자 승인 뒤에 바꾼다.
+- 서사 정본(`Docs/Narrative/World.html`과 `World/` 장 문서, `Docs/Narrative/Scenario.html`, `Docs/Narrative/Novel.html`과 원고)의 확정 영역은 사용자 승인 뒤에 바꾼다. `Docs/Narrative/Archive/`의 보관 문서는 고치지 않는다.
 - 스킬에 적힌 읽기 전용 위임(대량 탐색, 독립 리뷰, 검증 병렬 실행)은 시작할 때 한 줄로 알리고 진행한다. 탐색은 Explore 에이전트, 리뷰와 검증은 세션 모델로 한다. 파일을 쓰는 위임, 다른 세션 시작, 예약 작업, Codex CLI 교차 리뷰는 사용자가 요청할 때 한다. 근거는 [결정 28](Docs/decisions/0028-agent-workflow-restructure.html)이다.
 
 ## 길잡이
@@ -45,4 +45,5 @@ ccl8은 판타지 장편 소설 IP를 정본으로 하는 AAA 오픈월드 판�
 - 스킬·지침: `node Tools/Agent/skills.cjs check`가 통과해야 한다.
 - 결정: `node Tools/Agent/decisions.cjs check`가 통과해야 한다.
 - 문서: `node Tools/Agent/docs.cjs check`가 통과해야 한다.
+- 세계 설정 데이터(`Docs/Narrative/World/Data/`, 소설 연속성 장부): `node Tools/Agent/lore.cjs check`가 통과해야 한다.
 - 여러 세션에 걸친 작업: 지도의 진행과 아직 모르는 것을 갱신한다.

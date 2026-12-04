@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "id_prefixes": {
+    "EVT": "사건",
+    "ERA": "시대",
+    "PPL": "민족·종족",
+    "LNG": "언어",
+    "REL": "종교·교단",
+    "POL": "정치체",
+    "HSE": "가문",
+    "LIN": "가계",
+    "HH": "가구",
+    "PER": "인물",
+    "PLC": "장소",
+    "SPC": "크리처 종",
+    "FRM": "크리처 형태",
+    "TRM": "용어·전제",
+    "QST": "퀘스트",
+    "TAL": "재능 갈래",
+    "SCH": "유파",
+    "TEC": "기술 형태"
+  },
+  "items": [
+    {
+      "id": "TRM-0001",
+      "name": "재능 일곱 갈래",
+      "kind": "premise",
+      "status": "확정",
+      "owner": "Docs/Narrative/World/Powers.html",
+      "first_source": "Docs/decisions/0084-world-direction-and-pillars.html",
+      "aliases": [],
+      "relations": [],
+      "truth": "재능은 원리가 다른 일곱 갈래(마법, 기, 신성·암흑, 주술, 정령, 변신, 정신)이고, 원리가 같은 것은 하위 유파로 둔다",
+      "beliefs": [],
+      "reveal": null,
+      "locked": true,
+      "lock_decision": 84
+    },
+    {
+      "id": "TRM-0002",
+      "name": "기술 축",
+      "kind": "premise",
+      "status": "확정",
+      "owner": "Docs/Narrative/World/Powers.html",
+      "first_source": "Docs/decisions/0084-world-direction-and-pillars.html",
+      "aliases": [],
+      "relations": [],
+      "truth": "기술은 재능 갈래가 아니라 재능 전체와 맞서는 별도 축이고, 재능과 무관한 순수 과학이다",
+      "beliefs": [],
+      "reveal": null,
+      "locked": true,
+      "lock_decision": 84
+    },
+    {
+      "id": "TRM-0003",
+      "name": "소설 정본",
+      "kind": "premise",
+      "status": "확정",
+      "owner": "Docs/Narrative/World.html",
+      "first_source": "Docs/decisions/0084-world-direction-and-pillars.html",
+      "aliases": [],
+      "relations": [],
+      "truth": "판타지 장편 소설 원고가 IP의 정본이고, 게임은 소설을 따로 각색하지 않는다",
+      "beliefs": [],
+      "reveal": null,
+      "locked": true,
+      "lock_decision": 84
+    }
+  ]
+}

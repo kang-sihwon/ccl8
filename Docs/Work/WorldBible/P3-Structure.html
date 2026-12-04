@@ -7,7 +7,7 @@
 <p>상위 문서는 <a href="../WorldBible.html">세계관·게임 방향 재정립</a>이다. 내용 작업(P4 이후) 전에 바이블의 문서 구조, ID, 일관성 장치를 세우고 옛 정본을 보관소로 옮긴다.</p>
 
 <h2 id="상태">상태</h2>
-<p>대기. <a href="PS2-Skills.html">PS2</a> 다음에 한다.</p>
+<p>완료 2026-12-04. grilling Q1~Q11을 사용자가 모두 추천안대로 승인했고 <a href="../../decisions/0086-world-bible-structure.html">결정 86</a>으로 기록했다. 결과는 <a href="#산출물">산출물</a>에 있다.</p>
 
 <h2 id="다룰-것">다룰 것</h2>
 <ul>
@@ -34,5 +34,14 @@
 <li><strong>스킬:</strong> ccl8-narrative, ccl8-docs / worldbuilding-studio</li>
 <li><strong>산출물:</strong> 결정 하나. NarrativeConcept, Glossary, <a href="../../README.html">문서 지도</a> 수정. 보관소와 새 World·Scenario·GameDesign</li>
 <li><strong>검증:</strong> <a href="Principles.html#검증">공통 검증</a>과 <code>preserve.cjs</code></li>
+</ul>
+<h2 id="산출물">산출물</h2>
+<ul>
+<li><strong>결정:</strong> <a href="../../decisions/0086-world-bible-structure.html">결정 86</a>. 결정 84의 요약에 결정 86을 덧붙였다.</li>
+<li><strong>보관소:</strong> 옛 세 문서를 <code>git mv</code>로 <a href="../../Narrative/Archive.html">보관소</a>에 옮기고(커밋 77bf05d2) 보관 안내를 달았다. 옛 경로를 가리키던 링크 678개(139개 파일)를 보관소 경로로 바꿨고, 결정 파일은 경로만 바꿨다. 역할이 이어지는 문서(<code>AGENTS.md</code>, <code>README.md</code>, 문서 지도, NarrativeConcept, Glossary, Workflow, Coding, CombatFoundation, SkillUsage, game-designer-assistant 스킬)는 새 문서를 가리킨다.</li>
+<li><strong>새 정본 골격:</strong> <a href="../../Narrative/World.html">World</a>와 장 문서 16개, <a href="../../Narrative/World/Data/README.html">세계 데이터 안내</a>와 JSON 여섯 개, <a href="../../Narrative/Novel.html">Novel</a>과 연속성 장부, <a href="../../Narrative/Scenario.html">Scenario</a>, <a href="../../GameDesign.html">GameDesign</a>. 재활용 목록의 후보 행은 해당 장의 "보류한 설정"으로 옮겼다. UE 프로토타입, 건축 키트, 생성 스크립트, 아트처럼 세계 설정이 아닌 행은 <a href="Principles.html#하류-영향">하류 영향</a>에 남는다.</li>
+<li><strong>검사 도구:</strong> <code>node Tools/Agent/lore.cjs check</code>와 <code>Tools/Agent/Tests/lore.test.cjs</code>. 규칙은 ID 형식·중복, 없는 ID 참조, 동명이인, 금지 이름과 속어, 나이와 연도, 잠금 변경, 선택표 접두어 충돌이다. <code>AGENTS.md</code>의 끝내기 전 목록과 <a href="../../AgentContextTools.html">AgentContextTools</a>에 등록했다.</li>
+<li><strong>독립 검토:</strong> <a href="../../Narrative/Reviews/2026-12-04-world-bible-p3-review.html">P3 독립 검토</a>. CANON_CONFLICT 1건과 수정 요청 14건을 모두 반영했다.</li>
+<li><strong>보존 확인:</strong> 옛 문서는 보관소에 그대로 남으므로 <code>preserve.cjs</code>는 보관소 사본과 새 문서를 함께 새 묶음으로 넣어 비교했고 빠진 항목은 0이다. 허용 파일은 쓰지 않았다. 후보 행이 빠짐없이 옮겨졌는지는 재활용 목록과 장 문서를 대조해 확인했다.</li>
 </ul>
 </main></body></html>

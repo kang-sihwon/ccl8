@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novel</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
+</head><body><main>
+<h1 id="novel">Novel</h1>
+<p>IP 정본인 판타지 장편 소설의 기획, 구조표, 문체 시트 목록과 원고 위치를 소유한다(<a href="../decisions/0084-world-direction-and-pillars.html">결정 84</a>, <a href="../decisions/0086-world-bible-structure.html">결정 86</a>). 원고는 <code>novel-writer</code> 스킬로 쓰고, 양식은 그 스킬의 <a href="../../.agents/skills/novel-writer/references/manuscript.md">원고 운영</a>과 <a href="../../.agents/skills/novel-writer/references/serial-structure.md">연재 구조</a>를 따른다.</p>
+<h2 id="상태">상태</h2>
+<p>대기. 소설은 핵심 바이블(P4, P5, P6) 뒤에 시작하고, P7~P11은 소설이 필요로 하는 순서로 병행한다.</p>
+<h2 id="기획">기획</h2>
+<p>다음은 소설 기획 때 사용자와 grilling으로 정한다. 정하기 전에는 후보 구조로만 쓴다.</p>
+<ul>
+<li>분량과 권 구성</li>
+<li>출간 형태(웹 연재 우선인지 종이책 우선인지)</li>
+<li>소설 주인공</li>
+<li>결말과 부마다 세계 상태의 큰 전환</li>
+</ul>
+<h2 id="파일">파일</h2>
+<table>
+<thead><tr><th>무엇</th><th>위치</th></tr></thead>
+<tbody>
+<tr><td>구조표, 문체·시점 시트</td><td>이 문서의 절, 길어지면 <code>Novel/</code> 아래 별도 문서</td></tr>
+<tr><td>원고</td><td><code>Novel/V01/C01.html</code>처럼 권(V)·장(C) 단위 HTML. 장은 회차 몇 개를 묶고, 회차 경계는 문서 안의 제목으로 표시한다</td></tr>
+<tr><td>연속성 장부</td><td><code>Novel/Data/continuity.json</code>. <code>open</code>(열린 항목: 복선, 위협, 약속과 빚, 비밀)과 <code>chapters</code>(장별 줄)를 둔다. 열린 항목은 <code>id</code>, <code>type</code>, <code>opened</code>(권·장), <code>closed</code>, <code>note</code>, <code>refs</code>를, 장별 줄은 <code>chapter</code>(예: V01-C03), <code>era</code>, <code>refs</code>와 novel-writer 장부의 칸을 갖는다. 항목이 가리키는 인물·장소·사건은 <code>refs</code>(ID 목록)에 적고, <code>node Tools/Agent/lore.cjs check</code>가 없는 ID를 잡는다</td></tr>
+<tr><td>평가</td><td>IP 품질 평가는 <code>Docs/Narrative/Reviews/</code>에 날짜 붙은 문서로 둔다</td></tr>
+</tbody>
+</table>
+<h2 id="정본-규칙">정본 규칙</h2>
+<ul>
+<li>확정 원고와 후보 원고를 나눈다. 원고의 확정은 ccl8-narrative의 승인 절차를 따른다.</li>
+<li>원고가 새 설정을 만들면 해당 장 문서와 세계 데이터에 반영하고, 이야기 요약은 <a href="Scenario.html">Scenario</a>에 반영한다.</li>
+<li>장의 사건이 재능·기술 상태를 바꾸면 <a href="World/Powers.html">Powers</a>의 시대 상태표 갱신 후보로 넘긴다.</li>
+</ul>
+</main></body></html>

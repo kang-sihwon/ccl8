@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "prefix": "VS",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "VB",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "NC",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "VR",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "PR",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "VD",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "IW",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "IR",
+      "status": "retired",
+      "used_by": "벨레스 첫 장 장면·운영 묶음",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "WP",
+      "status": "retired",
+      "used_by": "5대륙 본편 구간·해금·연결·인계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "SC",
+      "status": "retired",
+      "used_by": "5대륙 본편 구간·해금·연결·인계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "JC",
+      "status": "retired",
+      "used_by": "5대륙 본편 구간·해금·연결·인계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "HO",
+      "status": "retired",
+      "used_by": "5대륙 본편 구간·해금·연결·인계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "G",
+      "status": "retired",
+      "used_by": "5대륙 본편 구간·해금·연결·인계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "CP",
+      "status": "retired",
+      "used_by": "핵심 인물 동기, 이그니스 배경 관계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "IB",
+      "status": "retired",
+      "used_by": "핵심 인물 동기, 이그니스 배경 관계",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "MN",
+      "status": "retired",
+      "used_by": "확장 몬스터 명부",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "NG",
+      "status": "retired",
+      "used_by": "옛 서사 작업군과 통합 검증",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "GX",
+      "status": "retired",
+      "used_by": "옛 서사 작업군과 통합 검증",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    },
+    {
+      "prefix": "WC",
+      "status": "retired",
+      "used_by": "옛 서사 작업군과 통합 검증",
+      "source": "Docs/Narrative/Drafts/2026-12-01-world-bible/2026-12-01-salvage-ledger.html",
+      "note": "결정 84로 폐기한 옛 서사의 선택표 접두어. 새 선택표에 다시 쓰지 않는다"
+    }
+  ]
+}
