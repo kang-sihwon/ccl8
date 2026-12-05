@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몬스터 체계 초안</title>
+<style>body{font-family:system-ui,sans-serif;max-width:68rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="몬스터-체계-초안">몬스터 체계 초안</h1>
+<p>초안 묶음은 <a href="../2026-12-01-world-bible.html">재정립 초안</a>이다. 판타지 장르의 몬스터를 모두 모아 계통, 기본 층, 인종, 무리 계급, 재능 사용을 정한 후보다. 층은 <a href="2026-12-05-power-tiers-draft.html">경지·계급 체계 초안</a>의 공통 사다리(0 일반 ~ 5 초월)를 쓴다. 근거는 인게임 <a href="../../../Work/InGameParallel.html#묶음-a-기록">묶음 A</a>(B4-1~B4-3)와 2026-12-05 사용자 지시다. 종 목록과 생태의 확정은 P10, 이름은 P6, 수치와 레벨 구간은 P14에서 한다.</p>
+
+<h2 id="출처">출처</h2>
+<ul>
+<li><strong>장르 조사:</strong> <a href="../../Research/2026-11-08-fantasy-monster-references.html">판타지 소설·게임의 몬스터 레퍼런스 조사</a>(R01~R12). 계통별 대표 이름과 작품 간 차이를 썼다.</li>
+<li><strong>옛 명부:</strong> <a href="../2026-10-31-ether-taiga-dawn/2026-11-08-expanded-monster-roster/species.html">생물·초자연 존재 64항목</a>, 인공 생명 8계열, 신화급 보류 7항목(<a href="../2026-10-31-ether-taiga-dawn/2026-11-08-expanded-monster-roster/world-rules-and-regions.html">세계 규칙과 지역</a>). 옛 세계 전제(에테르, 옛 권역)는 결정 84로 폐기됐으므로 이름과 원형만 가져오고 지역·기원은 버렸다.</li>
+<li><strong>표시:</strong> "조사"는 R 목록, "옛"은 옛 명부, "추가"는 이번에 장르 관습에서 더한 종이다.</li>
+<li><strong>가져오지 않는 것:</strong> 특정 작품의 고유 몬스터(예: 위처 고유종, D&amp;D 고유 상표 몬스터)와 고유 능력 묶음. 조사 문서의 채택 판단(물리 면역 없음, 즉사 없음, 모든 무기로 대응 가능)을 그대로 따른다.</li>
+</ul>
+
+<h2 id="계급-규칙">계급 규칙</h2>
+<p>개체의 실제 층 = <strong>종의 기본 층 + 인종 + 개체 등급</strong>이다. 최대는 5다. 층마다 기술이 통하는 정도는 <a href="2026-12-05-power-tiers-draft.html#기술과-방호">기술과 방호</a>를 따른다.</p>
+<table>
+<thead><tr><th>층</th><th>등급 이름</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>일반 짐승</td><td>평민이 무기로 상대할 수 있다</td></tr>
+<tr><td>1</td><td>하급 몬스터</td><td>삼류 무인이나 총 한 자루로 이긴다</td></tr>
+<tr><td>2</td><td>중급 몬스터</td><td>오러 유저, 3~4서클이 맡는다. 병사라면 여럿이 준비해야 한다</td></tr>
+<tr><td>3</td><td>상급 몬스터</td><td>오러 익스퍼트, 5~6서클이 맡는다. 총이 거의 통하지 않는다</td></tr>
+<tr><td>4</td><td>최상급 몬스터</td><td>소드 마스터, 대마법사가 맡는다</td></tr>
+<tr><td>5</td><td>재앙급</td><td>지역을 무너뜨린다. 초월자나 큰 집단만 맞선다</td></tr>
+</tbody>
+</table>
+
+<h3 id="인종">인종</h3>
+<p>같은 종 안의 갈래다. −1~+1 층을 더하고, 색, 피부, 체격, 외형을 기본형에서 바꿔 보인다. 색은 종마다 뜻이 다르고, 같은 색이 모든 종에서 같은 속성이나 강함을 뜻하지 않는다.</p>
+<table>
+<thead><tr><th>축</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>환경 적응</td><td>숲, 동굴, 설원, 사막, 화산, 늪, 바다. 환경에 맞는 피부와 속성 저항이 붙는다</td></tr>
+<tr><td>체격</td><td>작은 인종(−1), 큰 인종(+1)</td></tr>
+<tr><td>혈통</td><td>드물게 강한 인종(+1). 약한 종이라도 강한 인종이면 보통 한 층 위의 종과 겨룬다(강한 고블린 대 오크)</td></tr>
+</tbody>
+</table>
+
+<h3 id="개체-등급">개체 등급</h3>
+<table>
+<thead><tr><th>등급</th><th>더하는 층</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td>0</td><td>무리의 대부분</td></tr>
+<tr><td>정예</td><td>+1</td><td>전사, 사냥꾼, 경비, 무리의 큰 수컷</td></tr>
+<tr><td>주술사·샤먼</td><td>+1</td><td>무리에서 재능을 쓰는 개체</td></tr>
+<tr><td>족장·우두머리</td><td>+1~2</td><td>부족이나 무리를 이끄는 개체</td></tr>
+<tr><td>변이(괴물급)</td><td>+1~2</td><td>변이로 강함을 갖고 태어난 개체. 몸의 일부가 비정상으로 크거나 속성을 띤다</td></tr>
+<tr><td>보스급</td><td>+2</td><td>대족장, 왕, 지역 최상위 포식자. 이름 붙은 개체</td></tr>
+<tr><td>재앙급</td><td>5로 고정</td><td>변이로 태어난 재앙 개체. 어느 종에서나 아주 드물게 나온다</td></tr>
+</tbody>
+</table>
+
+<h3 id="무리와-부족">무리와 부족</h3>
+<p>무리 지어 사는 종은 부족과 계급을 이룬다. 기본 사다리는 일반 → 정예(전사, 사냥꾼) → 주술사·샤먼 → 족장 → 대족장·왕이다. 큰 부족일수록 위 계급이 있다. 장르 통용 이름(고블린 킹, 오크 워로드 등)은 그대로 쓴다.</p>
+
+<h3 id="재능-사용">재능 사용</h3>
+<p>재능은 층을 올리지 않고 행동으로 보인다. 대략 2층 이상 개체에서 나오고, 공격 징후 규칙(인게임 B3)을 사람과 똑같이 따른다. 종마다 주로 쓰는 갈래가 있다(아래 표). 동물과 몬스터가 재능을 쓴다는 사실은 "신이 인간 핏줄에 재능을 내렸다"는 지배층 신화와 부딪치므로 P4 비밀의 단서 후보다.</p>
+
+<h2 id="계통별-목록">계통별 목록</h2>
+<p>"층"은 종의 기본 층, "범위"는 인종과 개체 등급을 더해 나올 수 있는 층이다.</p>
+
+<h3 id="동물">1. 동물</h3>
+<p>일반 생태의 생물이다. 공격성 있는 동물은 같은 층의 몬스터를 이길 수 있고, 변이로 괴물급·재앙급이 된다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>사슴, 토끼, 새 같은 초식·소형 동물</td><td>0</td><td>0</td><td>무리</td><td>없음. 사냥·채집 대상</td><td>옛</td></tr>
+<tr><td>멧돼지, 들개</td><td>0</td><td>0~2</td><td>무리, 우두머리</td><td>변이 개체만</td><td>추가</td></tr>
+<tr><td>늑대</td><td>1</td><td>0~5</td><td>무리, 우두머리 늑대</td><td>변이 개체가 냉기·바람</td><td>옛</td></tr>
+<tr><td>곰</td><td>2</td><td>1~5</td><td>단독</td><td>변이 개체가 흙·불</td><td>옛</td></tr>
+<tr><td>호랑이, 표범 같은 큰 고양이</td><td>2</td><td>1~5</td><td>단독</td><td>변이 개체가 번개·바람</td><td>추가</td></tr>
+<tr><td>악어</td><td>1</td><td>1~4</td><td>단독</td><td>변이 개체만</td><td>추가</td></tr>
+<tr><td>독사, 큰 뱀</td><td>1</td><td>0~3</td><td>단독</td><td>독</td><td>추가</td></tr>
+<tr><td>큰 초식 무리 짐승(뿔 달린 들소형)</td><td>1</td><td>1~3</td><td>계절 이동 무리</td><td>없음. 돌진</td><td>옛(백각거수)</td></tr>
+</tbody>
+</table>
+
+<h3 id="아인">2. 아인·부족 몬스터</h3>
+<p>사람을 닮은 몸으로 무리와 부족을 이루는 종이다. 고블린과 오크는 몬스터로 둔다(인게임 B4-1). 협상할 수 있는 주민으로 둘지 정해야 하는 종은 "B12"로 표시했고, 묶음 C의 인간 외 지성 종족 결정에서 정한다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>고블린</td><td>1</td><td>0~4</td><td>고블린 → 고블린 전사 → 고블린 샤먼 → 고블린 족장 → 고블린 킹</td><td>샤먼이 주술(저주, 독)</td><td>조사, 옛</td></tr>
+<tr><td>홉고블린</td><td>2</td><td>1~4</td><td>군대식 대열, 지휘관</td><td>지휘관이 오러</td><td>조사, 추가</td></tr>
+<tr><td>버그베어</td><td>2</td><td>1~4</td><td>소수 매복 무리</td><td>없음. 은신</td><td>조사, 추가</td></tr>
+<tr><td>코볼트</td><td>1</td><td>0~3</td><td>굴 군락, 함정꾼, 샤먼</td><td>샤먼이 정령(흙)</td><td>조사, 옛</td></tr>
+<tr><td>오크</td><td>2</td><td>1~5</td><td>오크 → 오크 전사 → 오크 샤먼 → 오크 족장 → 오크 워로드</td><td>족장이 오러, 샤먼이 정령·주술</td><td>조사, 옛</td></tr>
+<tr><td>놀</td><td>2</td><td>1~4</td><td>사냥 무리, 무리 우두머리</td><td>우두머리가 변신(광폭화)</td><td>조사, 옛</td></tr>
+<tr><td>리자드맨 (B12)</td><td>2</td><td>1~4</td><td>물가 부족, 샤먼, 족장</td><td>샤먼이 정령(물)</td><td>조사, 옛</td></tr>
+<tr><td>하피</td><td>2</td><td>1~4</td><td>절벽 군집, 여왕</td><td>울음(정신: 주의 흐림), 바람</td><td>조사, 옛</td></tr>
+<tr><td>미노타우로스</td><td>3</td><td>2~5</td><td>단독 또는 소수</td><td>큰 개체가 오러(돌진)</td><td>조사, 옛</td></tr>
+<tr><td>켄타우로스 (B12)</td><td>2</td><td>1~4</td><td>목축 부족, 족장</td><td>족장이 오러(활)</td><td>조사, 옛</td></tr>
+<tr><td>어인 (B12)</td><td>2</td><td>1~4</td><td>해안·암초 부족, 사제</td><td>사제가 정령(물)</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h3 id="거인">3. 거인</h3>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>트롤</td><td>3</td><td>2~5</td><td>단독, 굴 점유</td><td>빠른 회복(타고난 몸). 무한 재생은 두지 않는다</td><td>조사, 옛</td></tr>
+<tr><td>오우거</td><td>3</td><td>2~5</td><td>단독 또는 가족</td><td>없음. 힘</td><td>조사, 옛</td></tr>
+<tr><td>사이클롭스</td><td>4</td><td>3~5</td><td>단독, 목축</td><td>큰 개체가 흙</td><td>조사, 옛</td></tr>
+<tr><td>에틴</td><td>4</td><td>3~5</td><td>단독</td><td>없음. 두 머리 경계</td><td>조사, 옛</td></tr>
+<tr><td>거인 (B12)</td><td>4</td><td>3~5</td><td>고산 씨족, 씨족장</td><td>인종마다 서리·불·바위. 씨족장이 오러</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="마수">4. 마수(합성·날개 짐승)</h3>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>거대 박쥐</td><td>1</td><td>0~3</td><td>동굴 군집</td><td>음파(정신: 혼란)</td><td>추가</td></tr>
+<tr><td>와르그(거대 늑대형 마수)</td><td>2</td><td>1~4</td><td>무리. 고블린·오크가 타기도 한다</td><td>변이 개체가 냉기</td><td>조사(R04), 추가</td></tr>
+<tr><td>코카트리스</td><td>2</td><td>1~3</td><td>소수 무리</td><td>접촉하면 관절이 굳는 누적 효과</td><td>조사, 옛</td></tr>
+<tr><td>히포그리프</td><td>2</td><td>1~4</td><td>번식 무리</td><td>없음</td><td>조사, 옛</td></tr>
+<tr><td>그리핀</td><td>3</td><td>2~5</td><td>둥지 한 쌍</td><td>바람</td><td>조사, 옛</td></tr>
+<tr><td>바실리스크</td><td>3</td><td>2~4</td><td>단독, 알 지킴</td><td>누적 경화(즉사 석화는 없음)</td><td>조사, 옛</td></tr>
+<tr><td>만티코어</td><td>4</td><td>3~5</td><td>단독</td><td>꼬리 가시(독), 회복 시간 있음</td><td>조사, 옛</td></tr>
+<tr><td>키메라</td><td>4</td><td>3~5</td><td>단독</td><td>머리마다 불·독·돌진</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="용족">5. 용족·파충 괴수</h3>
+<p>용은 나이가 개체 등급을 대신한다: 어린 용 3, 성체 4, 고룡 5.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>와이번</td><td>3</td><td>2~5</td><td>단독, 절벽 둥지</td><td>독 꼬리, 바람. 옛 고유 후보 "칼바람비룡"은 와이번의 한 인종으로 둔다</td><td>조사, 옛</td></tr>
+<tr><td>드레이크</td><td>3</td><td>2~5</td><td>단독, 지열지</td><td>불(열기 뒤 식는 시간)</td><td>조사, 옛</td></tr>
+<tr><td>히드라</td><td>4</td><td>3~5</td><td>단독, 깊은 늪</td><td>독. 머리 재생에는 먹이와 시간 비용</td><td>조사, 옛</td></tr>
+<tr><td>드래곤 (B12)</td><td>4</td><td>3~5</td><td>단독, 넓은 영역</td><td>마법과 숨결. 언어를 쓰고 협상한다. 색마다 종을 나누지 않고 인종(서식지)으로 둔다</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="절지류">6. 거대 절지류·벌레</h3>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>거대 지네</td><td>1</td><td>0~3</td><td>단독</td><td>독</td><td>조사, 옛</td></tr>
+<tr><td>거대 말벌</td><td>1</td><td>0~3</td><td>둥지, 여왕벌</td><td>독</td><td>조사, 옛</td></tr>
+<tr><td>거대 개미</td><td>1</td><td>0~4</td><td>군체: 일개미 → 병정개미 → 여왕</td><td>산(酸)</td><td>추가</td></tr>
+<tr><td>거대 게</td><td>1</td><td>0~3</td><td>물가 무리</td><td>없음. 단단한 등딱지. 옛 "돌등게"는 인종</td><td>옛</td></tr>
+<tr><td>거대 거미</td><td>2</td><td>1~4</td><td>둥지, 여왕 거미</td><td>독, 거미줄. 옛 "수지거미"는 인종</td><td>조사, 옛</td></tr>
+<tr><td>거대 전갈</td><td>2</td><td>1~4</td><td>단독</td><td>독</td><td>조사, 옛</td></tr>
+<tr><td>거대 웜</td><td>4</td><td>3~5</td><td>단독, 사막·지하</td><td>땅 진동, 삼키기</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h3 id="식물">7. 식물·균류·비정형</h3>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>맨드레이크</td><td>0</td><td>0~1</td><td>군락. 채집 대상</td><td>울음(짧은 기절). 즉사는 없음</td><td>조사, 옛</td></tr>
+<tr><td>슬라임</td><td>0</td><td>0~3</td><td>큰 개체로 합쳐진다(킹 슬라임)</td><td>산, 색은 환경형. 물리 면역은 없음</td><td>조사, 옛</td></tr>
+<tr><td>식인덩굴</td><td>1</td><td>1~3</td><td>군락</td><td>휘감기, 소화액</td><td>옛</td></tr>
+<tr><td>균류 보행체</td><td>2</td><td>1~3</td><td>군락</td><td>포자(시야 흐림, 중독)</td><td>옛</td></tr>
+<tr><td>미믹</td><td>2</td><td>1~3</td><td>단독</td><td>위장, 붙잡기</td><td>조사, 옛</td></tr>
+<tr><td>트렌트 (B12)</td><td>3</td><td>2~5</td><td>숲의 오래된 개체</td><td>정령(나무). 지성이 있다</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="언데드">8. 언데드·죽음의 존재</h3>
+<p>구울은 살아 있는 사체 포식종이다(옛 명부의 판단 유지). 나머지는 몸, 기억, 의식이 남은 서로 다른 상태다. 언데드를 만드는 힘은 암흑 갈래(흑마법)와 이어진다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>스켈레톤</td><td>1</td><td>0~3</td><td>옛 대열, 스켈레톤 기사</td><td>없음. 기사형은 오러의 잔재</td><td>조사, 옛(해골병)</td></tr>
+<tr><td>좀비</td><td>1</td><td>0~2</td><td>떼</td><td>없음. 끝없는 전염은 두지 않는다</td><td>조사, 옛(시체병)</td></tr>
+<tr><td>구울</td><td>2</td><td>1~4</td><td>무리, 우두머리</td><td>마비 발톱</td><td>조사, 옛</td></tr>
+<tr><td>레이스(망령)</td><td>3</td><td>2~4</td><td>장소에 묶임</td><td>암흑, 공격 직전 실체화</td><td>조사, 옛</td></tr>
+<tr><td>밴시</td><td>3</td><td>2~4</td><td>단독</td><td>울음(정신)</td><td>조사, 옛</td></tr>
+<tr><td>흡혈귀</td><td>3</td><td>2~5</td><td>혈족: 하급 흡혈귀 → 흡혈귀 → 뱀파이어 로드</td><td>혈마법(암흑). 후천 상태</td><td>조사, 옛</td></tr>
+<tr><td>듀라한</td><td>4</td><td>3~5</td><td>단독, 옛 군용로</td><td>오러의 잔재, 암흑</td><td>조사, 옛</td></tr>
+<tr><td>데스나이트</td><td>4</td><td>3~5</td><td>언데드 군대의 지휘관</td><td>오러와 암흑</td><td>추가</td></tr>
+<tr><td>리치</td><td>5</td><td>4~5</td><td>단독, 언데드를 거느림</td><td>흑마법 7서클 이상. 사람 경지의 암흑 5층과 같다</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="정령">9. 정령·요정</h3>
+<p>원소 정령의 층은 정령 갈래의 계약 단계와 맞춘다(하급 1, 중급 2, 상급 3, 정령왕 5).</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>요정(작은 날개 요정)</td><td>0</td><td>0~2</td><td>군락</td><td>빛, 환영. 교환 상대</td><td>조사, 옛</td></tr>
+<tr><td>도깨비불</td><td>1</td><td>0~3</td><td>늪의 무리</td><td>빛으로 길을 흐림</td><td>조사, 옛</td></tr>
+<tr><td>원소 정령(불, 물, 바람, 흙)</td><td>1</td><td>1~5</td><td>하급 → 중급 → 상급 → 정령왕</td><td>정령 그 자체</td><td>조사, 옛</td></tr>
+<tr><td>드라이어드 (B12)</td><td>2</td><td>2~3</td><td>한 나무에 묶임</td><td>정령(나무), 매혹</td><td>조사, 옛</td></tr>
+<tr><td>숲 수호령</td><td>3</td><td>3~4</td><td>보호된 숲 구획에 묶임</td><td>정령(나무). 약속을 지키면 싸우지 않는다</td><td>옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="저주">10. 저주·변신</h3>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>도플갱어</td><td>2</td><td>2~3</td><td>단독</td><td>겉모습을 따라 함. 기억과 숙련은 복제하지 못한다</td><td>조사, 옛</td></tr>
+<tr><td>늑대인간</td><td>3</td><td>2~4</td><td>단독 또는 작은 무리</td><td>후천 변화. 변신 갈래와의 관계는 P4 후보</td><td>조사, 옛</td></tr>
+<tr><td>해그(늪 마녀)</td><td>3</td><td>2~4</td><td>단독, 마녀 집회</td><td>주술(저주, 불리한 계약)</td><td>조사, 옛</td></tr>
+<tr><td>라미아 (B12)</td><td>3</td><td>2~4</td><td>소수</td><td>정신(매혹)</td><td>조사, 옛</td></tr>
+<tr><td>나가 (B12)</td><td>3</td><td>2~5</td><td>수원 성소</td><td>정령(물), 발성</td><td>조사, 옛</td></tr>
+<tr><td>메두사</td><td>4</td><td>3~4</td><td>단독</td><td>누적 경화 시선. 후천 저주</td><td>조사, 옛</td></tr>
+</tbody>
+</table>
+
+<h3 id="악마">11. 악마·계약 존재</h3>
+<p>별도 지옥이나 악마 제국은 정하지 않는다. 계약의 흔적에 묶여 나타나는 존재로 두고, 기원은 P4 우주론에서 정한다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>임프</td><td>1</td><td>1~2</td><td>계약 도구에 묶임</td><td>작은 불, 방해</td><td>조사, 옛</td></tr>
+<tr><td>헬하운드</td><td>2</td><td>2~4</td><td>사냥 무리</td><td>불. 계약 표식을 추적</td><td>조사, 옛</td></tr>
+<tr><td>하급 악마</td><td>2</td><td>2~3</td><td>상급 악마를 따름</td><td>암흑</td><td>추가</td></tr>
+<tr><td>서큐버스</td><td>3</td><td>3~4</td><td>단독</td><td>정신(꿈, 기억 거래)</td><td>조사, 옛</td></tr>
+<tr><td>상급 악마</td><td>4</td><td>4~5</td><td>하급 악마를 거느림</td><td>암흑, 계약</td><td>추가</td></tr>
+<tr><td>마왕급 악마</td><td>5</td><td>5</td><td>전설</td><td>미정. 등장 여부는 P4</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h3 id="구조물">12. 마법 구조물</h3>
+<p>재능(마법, 주술)으로 만든 움직이는 것이다. 기술 축의 기계식 자동 장치(인격 없는 연산·제어, 결정 84)와는 다른 것으로 구분한다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>날아다니는 검</td><td>1</td><td>1~2</td><td>무기고 경비</td><td>마법 결속</td><td>옛</td></tr>
+<tr><td>리빙 아머(움직이는 갑옷)</td><td>2</td><td>1~3</td><td>성채 경비</td><td>마법 결속</td><td>옛</td></tr>
+<tr><td>가고일</td><td>2</td><td>2~3</td><td>건물 수호</td><td>돌 몸, 날개</td><td>옛</td></tr>
+<tr><td>살점 골렘</td><td>3</td><td>2~4</td><td>단독</td><td>흑마법 결속, 과열</td><td>옛</td></tr>
+<tr><td>석재 골렘</td><td>3</td><td>3~4</td><td>유적 수호</td><td>마법 결속, 핵 노출</td><td>옛</td></tr>
+<tr><td>강철 골렘</td><td>4</td><td>4~5</td><td>대마법사의 수호</td><td>마법 결속</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h3 id="바다">13. 바다·수생</h3>
+<p>항해가 이야기의 큰 축이라(큰 흐름 F6, 게임 기둥) 바다 몬스터를 따로 묶는다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>거대 상어, 거대 문어 같은 큰 바다 동물</td><td>1</td><td>1~4</td><td>단독</td><td>변이 개체만</td><td>추가</td></tr>
+<tr><td>세이렌</td><td>3</td><td>2~4</td><td>암초 군집</td><td>노래(정신: 유인)</td><td>추가</td></tr>
+<tr><td>바다뱀</td><td>3</td><td>2~5</td><td>단독, 항로</td><td>물. 옛 "갈퀴등해수"는 인종</td><td>옛, 추가</td></tr>
+<tr><td>크라켄</td><td>5</td><td>5</td><td>전설</td><td>배를 끌어내림</td><td>옛 신화급 보류</td></tr>
+<tr><td>리바이어던</td><td>5</td><td>5</td><td>전설</td><td>바다 전체의 재앙</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h3 id="경이">14. 신화급·경이</h3>
+<p>보통은 토벌 대상이 아니다. 관찰, 교섭, 금기, 이동을 만드는 존재다. 옛 명부에서 보류했던 항목을 포함한다.</p>
+<table>
+<thead><tr><th>종</th><th>층</th><th>범위</th><th>무리·계급</th><th>재능·속성</th><th>출처</th></tr></thead>
+<tbody>
+<tr><td>유니콘</td><td>3</td><td>3~4</td><td>단독</td><td>신성(치유는 제한)</td><td>옛 신화급 보류</td></tr>
+<tr><td>페가수스</td><td>3</td><td>3~4</td><td>무리</td><td>바람</td><td>옛 신화급 보류</td></tr>
+<tr><td>스핑크스 (B12)</td><td>4</td><td>4~5</td><td>단독</td><td>정신(수수께끼, 예지)</td><td>옛 신화급 보류</td></tr>
+<tr><td>진 (B12)</td><td>4</td><td>4~5</td><td>단독</td><td>정령, 계약</td><td>옛 신화급 보류</td></tr>
+<tr><td>피닉스</td><td>4</td><td>4~5</td><td>단독</td><td>불, 재에서 다시 태어남. 만능 치유와 부활 능력은 보류</td><td>조사(R12), 옛 신화급 보류</td></tr>
+<tr><td>베히모스</td><td>5</td><td>5</td><td>전설</td><td>땅의 재앙</td><td>추가</td></tr>
+</tbody>
+</table>
+
+<h2 id="옛-고유-후보">옛 고유 후보의 처리</h2>
+<table>
+<thead><tr><th>옛 이름</th><th>처리</th></tr></thead>
+<tbody>
+<tr><td>칼바람비룡, 수지거미, 돌등게, 갈퀴등해수</td><td>장르 종(와이번, 거대 거미, 거대 게, 바다뱀)의 인종 후보로 둔다</td></tr>
+<tr><td>백각거수</td><td>동물의 큰 초식 무리 짐승 후보로 둔다</td></tr>
+<tr><td>여울턱(반수생 매복 포식자), 갈고리날개(작은 비막 무리), 설원아귀(눈 아래 매복자), 불씨도롱뇽(열을 쓰는 도롱뇽)</td><td>지역 고유 동물 후보로 둔다. 층은 1~2. P10에서 지역이 정해질 때 다시 본다</td></tr>
+<tr><td>유리턱충, 뿌리천공충, 심근룡, 파수꾼·정비체·복합 방어 설비(인공 생명 CT01~CT03)</td><td>폐기한 에테르 설비나 옛 세계수에 기댄 원형이다. 새 세계에서는 쓰지 않는 후보로 둔다. P4의 세계수 결정 뒤에 다시 볼 수 있다</td></tr>
+</tbody>
+</table>
+
+<h2 id="남은-결정">남은 결정</h2>
+<ul>
+<li><strong>B12(묶음 C):</strong> "B12" 표시 종 가운데 협상할 수 있는 주민(지성 종족)으로 둘 종</li>
+<li><strong>P4:</strong> 괴물의 기원과 대재앙, 동물과 몬스터가 재능을 쓰는 까닭, 악마와 마왕급의 존재 여부, 늑대인간과 변신 갈래의 관계</li>
+<li><strong>P10:</strong> 종 목록의 확정, 생태와 지역 분포, 인종 목록</li>
+<li><strong>P14:</strong> 층별 레벨 구간과 수치</li>
+</ul>
+</main></body></html>
