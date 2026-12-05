@@ -40,6 +40,7 @@ description: ccl8 게임 동작의 실행 검증에 쓴다. 게임 동작을 바
 - 스모크 캡처는 실행별 폴더가 아니라 `Saved/Tests/Presentation/`에 같은 이름으로 덮어쓴다. 캡처를 증거로 쓰려면 실행 직후 수정 시각을 확인하고 결과 폴더로 복사한다.
 - `run_campaign_smoke.ps1`, `run_combat_smoke.ps1`, `run_network_smoke.ps1`은 시작 대기 제한만 기본 600초다. Campaign은 서버 표식을 추가로 180초 더 기다린다. 셸 도구의 기본 제한보다 길어서 백그라운드 실행이 필요하다.
 - `run_integration_smoke.ps1`과 `run_agent_world_smoke.ps1`은 기능 문서가 언급하지 않는다. 이 둘의 결과는 이 스킬의 보고에만 남는다.
+- 프로젝트에 켠 Epic 플러그인 unreal-engine-skills의 unreal-mcp 스킬은 C++ 수정 뒤 `LiveCodingToolset.CompileLiveCoding`으로 다시 빌드하라고 안내한다. Live Coding은 에디터 안 반복 확인용이다. 완료 보고의 빌드 결과와 Doctor의 DLL 시각 확인은 Coding 절차로 만든 `UnrealEditor-CCL.dll`로 한다.
 
 ## 검증 상태
 

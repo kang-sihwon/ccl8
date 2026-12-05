@@ -99,5 +99,8 @@
   },
   "footerLinksRegexes": [
     "graft/[\\w./-]+\\.md"
-  ]
+  ],
+  "enabledPlugins": {
+    "unreal-engine-skills@anthropic-plugin-directory": true
+  }
 }
