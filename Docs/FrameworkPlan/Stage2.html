@@ -6,7 +6,7 @@
 <h1 id="framework-단계-2">Framework 단계 2</h1>
 <p>상위 문서는 <a href="../FrameworkPlan.html">FrameworkPlan</a>이다.</p>
 <h2 id="단계-2-구현-설계와-검증-기준">단계 2 구현 설계와 검증 기준</h2>
-<p>사용자 지시에 따라 <code>KSICore</code>의 저장 참여·구간 등록·시간 읽기 계약과 <code>KSIInventory</code>의 기본 정의·보관 추출을 완료했다. 기준 소스는 <code>996bf49a0ca3ff5e1fe309675addc2bb37434616</code> 이후의 로컬 보완을 포함한다. 설계 근거는 결정 24다. 실행 검증의 완료 여부는 아래 기록에서 구분한다.</p>
+<p>사용자 지시에 따라 <code>KSICore</code>의 저장 참여·구간 등록·시간 읽기 계약과 <code>KSIInventory</code>의 기본 정의·보관 추출을 완료했다. 기준 소스는 <code>996bf49a0ca3ff5e1fe309675addc2bb37434616</code> 이후의 로컬 보완을 포함한다. 설계 근거는 <a href="../decisions/0024-shared-save-and-inventory.html">결정 24</a>(공용 저장 계약과 인벤토리의 게임 확장 경계)다. 실행 검증의 완료 여부는 아래 기록에서 구분한다.</p>
 <p>공용 인벤토리는 ActorComponent 수명, 서버 변경 권한, 소유자 대상 Fast Array 복제, GUID·수량·슬롯과 확장 상태를 소유한다. 항목 변경은 공용 편집 객체 <code>FKSIInventoryEdit</code>로만 한다(<a href="../ProgressionFoundation/Equipment.html#구현-방향">장비의 구현 방향</a>). CCL 파생 클래스가 음식·탄약 검증, 환경 관측, 장비 트랜잭션과 기존 저장 형식을 연결한다. 게임 클래스의 경로를 유지하고 이동하는 공용 구조체에는 CoreRedirects를 적용한다.</p>
 <pre><code class="language-mermaid">classDiagram
     UKSIItemDefinition &lt;|-- UCCLItemDefinition

@@ -33,7 +33,7 @@
 </tbody>
 </table>
 <p>현재 기준 <code>d4888b0</code>은 2026-10-31의 <code>main</code>이며 로컬 원격 추적과 같았다. 원격 서버를 새로 조회한 결과는 아니다. <code>dbdd174</code>가 인벤토리 항목 타입을 <code>KSIInventory</code> 모듈로 옮겨서 <code>50e5838</code>의 <code>FCCLInventoryEntry</code>는 현재 <code>FKSIInventoryEntry</code>다. 발췌의 출처에는 커밋과 함수 이름을 적었고 상대 링크는 현재 체크아웃을 연다.</p>
-<p>이전은 단일 장비 GUID·효과, 변경 기준은 구조체 Fragment와 태그 슬롯·양손 점유 구현이다. 현재 계약은 <a href="../ProgressionFoundation.html">ProgressionFoundation</a>, 요구 이유는 <a href="../Decisions.html">Decisions</a>의 결정 15·16을 따른다.</p>
+<p>이전은 단일 장비 GUID·효과, 변경 기준은 구조체 Fragment와 태그 슬롯·양손 점유 구현이다. 현재 계약은 <a href="../ProgressionFoundation.html">ProgressionFoundation</a>, 요구 이유는 <a href="../Decisions.html">Decisions</a>의 <a href="../decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>·<a href="../decisions/0016-tagged-slots-and-attachments.html">16</a>을 따른다.</p>
 <h2 id="2-양손-장비-교체의-문제">2. 양손 장비 교체의 문제</h2>
 <p>오른손 검과 왼손 방패를 양손 무기로 바꾸면 기존 두 장비를 가방으로 돌려보내야 한다. 빈 칸이 부족할 때 절반만 교체하면 슬롯·보관·효과가 서로 다른 상태가 된다.</p>
 <p>또한 양손 점유는 손이 두 개라는 규칙이고 메시를 두 번 생성한다는 뜻이 아니다. 현재는 하나의 GUID가 두 손을 점유하고 메시 하나를 오른손에 표시한다.</p>
@@ -55,7 +55,7 @@
 </code></pre>
 <p>이전에는 새 효과를 만든 뒤 이전 효과를 제거하고 <code>EquippedId</code>를 교체했다. 위 발췌 앞에는 보유 여부·효과 타입·적용 성공 검사가 있다. 장비 하나를 바꾸기에는 충분하지만 여러 부위의 반환 공간을 표현하지 않는다.</p>
 <h2 id="5-변경-이유">5. 변경 이유</h2>
-<p>결정 15는 소유 목록과 장착 부위를 나누고 양손 무기 교체를 요구했다. 결정 16은 소켓 이름을 아이템마다 입력하는 대신 캐릭터별 프로필에서 해석하도록 했다.</p>
+<p>결정 15는 소유 목록과 장착 부위를 나누고 양손 무기 교체를 요구했다. <a href="../decisions/0016-tagged-slots-and-attachments.html">결정 16</a>(장비 슬롯과 부착 위치의 태그 설정)은 소켓 이름을 아이템마다 입력하는 대신 캐릭터별 프로필에서 해석하도록 했다.</p>
 <p>아이템을 다른 캐릭터에 재사용하기 쉬워지는 대신 프로필·스켈레톤·실제 소켓의 일치 검사가 필요해진다. 소켓이 없으면 임의 본이나 루트에 붙이는 복구는 현재 계약에 없다.</p>
 <h2 id="6-현재의-교체-준비">6. 현재의 교체 준비</h2>
 <p>다음은 <code>Equip</code>이 새 점유와 반환 대상을 준비하는 부분이다. 앞의 서버 행동 가능 여부, 소유 GUID, 정의·슬롯 검사는 생략했다.</p>

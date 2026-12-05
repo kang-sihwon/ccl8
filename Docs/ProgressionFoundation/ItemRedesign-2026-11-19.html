@@ -4,11 +4,11 @@
 <style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
 </head><body><main>
 <h1 id="아이템-축-재설계-검토-2026-11-19">아이템 축 재설계 검토 (2026-11-19)</h1>
-<p>아이템 정의·Fragment·인스턴스 상태·인벤토리·장비·손 입력을 새로 만든다고 가정하고 현재 구조를 다시 판단한 검토안이다. 사용자가 2026-11-19에 제시한 Fragment 계층을 출발점으로 삼았다. 이 문서는 검토 당시의 후보다. 사용자와 정한 결과는 <a href="../decisions/0068-item-fragment-hierarchy.html">결정 68</a>-<a href="../decisions/0072-auto-usage.html">72</a>이고, 목표 구조는 <a href="Equipment.html#재설계-계약">장비의 재설계 계약</a>이 소유한다. 아래 초안의 <code>PrimaryAbility</code>·<code>SecondaryAbility</code> 같은 손 장비 필드는 결정 69의 무브셋으로 바뀌었다. 사용한 스킬은 <code>ccl8-design</code>(주 담당), <code>ccl8-review</code>(규칙 축), <code>game-designer-assistant</code>(아이템 종류의 게임 규칙)다. 엔진 근거는 UE 5.8.3 소스다.</p>
+<p>아이템 정의·Fragment·인스턴스 상태·인벤토리·장비·손 입력을 새로 만든다고 가정하고 현재 구조를 다시 판단한 검토안이다. 사용자가 2026-11-19에 제시한 Fragment 계층을 출발점으로 삼았다. 이 문서는 검토 당시의 후보다. 사용자와 정한 결과는 <a href="../decisions/0068-item-fragment-hierarchy.html">결정 68</a>(아이템 Fragment 계층 재구성)-<a href="../decisions/0072-auto-usage.html">72</a>이고, 목표 구조는 <a href="Equipment.html#재설계-계약">장비의 재설계 계약</a>이 소유한다. 아래 초안의 <code>PrimaryAbility</code>·<code>SecondaryAbility</code> 같은 손 장비 필드는 <a href="../decisions/0069-hand-input-and-ability-sources.html">결정 69</a>(손 입력과 능력 출처 등록부)의 무브셋으로 바뀌었다. 사용한 스킬은 <code>ccl8-design</code>(주 담당), <code>ccl8-review</code>(규칙 축), <code>game-designer-assistant</code>(아이템 종류의 게임 규칙)다. 엔진 근거는 UE 5.8.3 소스다.</p>
 <h2 id="요약">요약</h2>
 <ul>
 <li><strong>사용자 안의 방향은 맞다.</strong> Display·Stack·Combat UObject Fragment는 지금도 이전 에셋을 읽는 호환 경로일 뿐이고, 새로 만들면 지울 대상이다. Shield를 표현할 HandEquipment와 탄약 종류를 표현할 Ammo는 현재 구조의 실제 결함을 고친다.</li>
-<li><strong>고칠 점은 네 가지다.</strong> <code>U</code> 접두사(UObject Fragment)는 <a href="../decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>의 번복이라 이유가 필요하다. 원거리 무기와 Perishable이 빠졌다. Consumable을 빼면 회복약·음식의 사용 경로를 대신할 것이 필요하다. HarvestTool은 읽는 시스템이 없다.</li>
+<li><strong>고칠 점은 네 가지다.</strong> <code>U</code> 접두사(UObject Fragment)는 <a href="../decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>(구조체 Fragment와 양손 장비 체계)의 번복이라 이유가 필요하다. 원거리 무기와 Perishable이 빠졌다. Consumable을 빼면 회복약·음식의 사용 경로를 대신할 것이 필요하다. HarvestTool은 읽는 시스템이 없다.</li>
 <li><strong>Fragment보다 큰 문제는 주변에 있다.</strong> 손 행동 경로 셋과 능력 부여 경로 둘이 겹친다. 인스턴스 상태가 모든 기능의 필드를 담은 구조체 하나다. Loadout이 장비·훈련·손 입력·재장전·결과 문구를 함께 소유한다. 인벤토리는 friend 6개와 외부에서 조작하는 잠금 플래그에 의존한다.</li>
 <li><strong>추천안</strong>은 구조체 Fragment를 유지하되 검증·상태 선언을 Fragment 자신에게 옮기는 것이다. 장착하면 손 장비가 GAS 능력을 손 입력 태그로 부여하게 해 손 행동 경로를 하나로 줄이고, 인벤토리 변경은 RAII 편집 객체 하나로 처리한다.</li>
 </ul>
@@ -45,7 +45,7 @@
 <tr>
 <td>Equipment ← HandEquipment</td>
 <td>강하게 동의</td>
-<td>지금 방패는 Guard 손 행동을 얻으려고 공격 정의를 가진 MeleeWeapon으로 만든다(<code>Source/CCLEditor/Private/CCLProgressionAssetLibrary.cpp:206-208</code>). 손 점유·한손/양손·손 입력은 무기가 아니라 손 장비의 성질이다. 다만 <a href="../decisions/0016-tagged-slots-and-attachments.html">결정 16</a>이 양손 여부를 Weapon에 두었으므로 새 결정이 필요하다</td>
+<td>지금 방패는 Guard 손 행동을 얻으려고 공격 정의를 가진 MeleeWeapon으로 만든다(<code>Source/CCLEditor/Private/CCLProgressionAssetLibrary.cpp:206-208</code>). 손 점유·한손/양손·손 입력은 무기가 아니라 손 장비의 성질이다. 다만 <a href="../decisions/0016-tagged-slots-and-attachments.html">결정 16</a>(장비 슬롯과 부착 위치의 태그 설정)이 양손 여부를 Weapon에 두었으므로 새 결정이 필요하다</td>
 </tr>
 <tr>
 <td>HarvestTool</td>
@@ -78,7 +78,7 @@
 </ol>
 <h2 id="1-목표와-제약">1. 목표와 제약</h2>
 <ul>
-<li>확정: 정의는 ItemDefinition과 Fragment 조합(<a href="../decisions/0009-genre-independent-base-systems.html">결정 9</a>), 선택 기능은 <code>FInstancedStruct</code>(결정 15), 슬롯·부착 지점은 태그(결정 16), 공용 인벤토리는 <code>KSIInventory</code>, 게임 확장은 CCL(<a href="../decisions/0024-shared-save-and-inventory.html">결정 24</a>), 무기·탄약은 CCL(<a href="../decisions/0025-shared-combat-split.html">결정 25</a>), 모든 무기 사용 목표(<a href="../decisions/0037-unrestricted-protagonist-weapons.html">결정 37</a>), 플레이어 ASC는 PlayerState 소유(<a href="../decisions/0011-minimal-combat-and-asc-lifetime.html">결정 11</a>), 서버 권위와 Fast Array 복제(<a href="Inventory.html#계약과-일관성">인벤토리 계약</a>).</li>
+<li>확정: 정의는 ItemDefinition과 Fragment 조합(<a href="../decisions/0009-genre-independent-base-systems.html">결정 9</a>: 장르에 독립적인 베이스 시스템), 선택 기능은 <code>FInstancedStruct</code>(결정 15), 슬롯·부착 지점은 태그(결정 16), 공용 인벤토리는 <code>KSIInventory</code>, 게임 확장은 CCL(<a href="../decisions/0024-shared-save-and-inventory.html">결정 24</a>), 무기·탄약은 CCL(<a href="../decisions/0025-shared-combat-split.html">결정 25</a>: 공용 전투와 게임 정책의 분리), 모든 무기 사용 목표(<a href="../decisions/0037-unrestricted-protagonist-weapons.html">결정 37</a>: 주인공 무기 자유), 플레이어 ASC는 PlayerState 소유(<a href="../decisions/0011-minimal-combat-and-asc-lifetime.html">결정 11</a>: 최소 전투 구현 범위와 ASC 수명), 서버 권위와 Fast Array 복제(<a href="Inventory.html#계약과-일관성">인벤토리 계약</a>).</li>
 <li>이번 목표: 같은 일을 하는 경로를 하나로 줄인다. Fragment를 추가할 때 정의 클래스·저장 코덱·검증 함수를 고치지 않게 한다. 호출자가 잠금·순서를 몰라도 되게 한다.</li>
 <li>미정: 회복 방식(소모품·충전식·음식), 채집 루프, 양손 잡기 전환, 내구도. 이 문서는 이것들을 확정하지 않는다.</li>
 <li>새로 만든다는 가정이므로 이전 에셋·저장 형식 변환은 범위 밖이다. 실제 이행을 고를 때 변환 비용을 따로 계산한다.</li>
@@ -584,11 +584,11 @@ bool UCCLEquipmentComponent::Grant(const FCCLEquippedItem&amp; Item, FCCLGranted
 </tr>
 <tr>
 <td>5. 이행</td>
-<td>변환 없이 생성 라이브러리로 다시 만들고 이전 저장을 거절. <a href="../decisions/0070-rebuild-item-data-without-conversion.html">결정 70</a></td>
+<td>변환 없이 생성 라이브러리로 다시 만들고 이전 저장을 거절. <a href="../decisions/0070-rebuild-item-data-without-conversion.html">결정 70</a>(아이템 데이터의 변환 없는 재생성)</td>
 </tr>
 <tr>
 <td>6. 주석 언어·<code>auto</code></td>
-<td>설명은 한국어(<a href="../decisions/0071-code-comment-language.html">결정 71</a>), <code>auto</code>는 Epic 기준(<a href="../decisions/0072-auto-usage.html">결정 72</a>)</td>
+<td>설명은 한국어(<a href="../decisions/0071-code-comment-language.html">결정 71</a>: 코드 주석 언어), <code>auto</code>는 Epic 기준(<a href="../decisions/0072-auto-usage.html">결정 72</a>: `auto` 사용 범위)</td>
 </tr>
 </tbody>
 </table>

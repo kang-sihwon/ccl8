@@ -17,7 +17,7 @@ description: 세계·지역·도시·던전·전투 지도를 새로 만들거�
 
 CCL에서는 [서사 작업 현황](../../../Docs/Narrative/CurrentWork.html)에서 설정을, [지도 아트 지도](../../../Docs/ArtDirection/EtherWorldMap.html)에서 현재 이미지와 기준 자료를 찾는다. 화풍·공통 UI·지명 표기는 [결정 46](../../../Docs/decisions/0046-unified-map-v2-adoption.html)의 v2 기준과 [지도 제작 기준](../../../Docs/ArtDirection/EtherWorldMap/MapPresentation.html)을 따른다. 지역 지도의 수직 시점과 수관·지붕 표현은 [결정 35](../../../Docs/decisions/0035-nadir-map-presentation.html)를 따른다.
 
-[결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.html)의 지도 이미지 제작 중단과 좌표 고정은 [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 해제했다. 기존 좌표 도안은 현재안이자 배치 초안이다. 현재는 `Docs/ArtDirection/EtherWorldMap/Atlas/` 아래 HTML 뷰어와 `Tools/WorldBuilding/`의 생성·검사 스크립트로 작업한다. 보존할 도안·좌표는 [결정 56](../../../Docs/decisions/0056-map-reference-cleanup.html)을 따른다.
+[결정 55](../../../Docs/decisions/0055-map-art-reference-handoff.html)의 지도 이미지 제작 중단과 좌표 고정은 [결정 81](../../../Docs/decisions/0081-lift-game-content-constraints.html)로 해제했다. 기존 좌표 도안은 현재안이자 배치 초안이다. 현재는 `Docs/ArtDirection/EtherWorldMap/Atlas/` 아래 HTML 뷰어와 `Tools/WorldBuilding/`의 생성·검사 스크립트로 작업한다. 보존할 도안·좌표는 [결정 56](../../../Docs/decisions/0056-map-reference-cleanup.html)(지도 제작 자료의 도안 중심 정리)을 따른다.
 
 새 설정·승인·기록은 [ccl8-narrative](../ccl8-narrative/SKILL.md), 결과 위치는 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인)을 따른다. 작업마다 요청 범위에 필요한 자료만 읽는다.
 

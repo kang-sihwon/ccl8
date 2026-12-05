@@ -5,7 +5,7 @@ description: 재능·마법·초능력 같은 힘의 체계와 그에 맞서는 
 
 # Power System Designer
 
-CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.html#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬)의 스킬 표를 따른다. CCL의 재능 일곱 갈래와 기술 축은 [결정 84](../../../Docs/decisions/0084-world-direction-and-pillars.html)에서 출발한다.
+CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.md)로 [서사 작업 절차](../../../Docs/Narrative/Workflow.html#시작)의 시작 절을 마친다. CCL에서 결과를 남길 곳과 승인은 [산출물 위치와 승인](../../../Docs/AgentContextTools/SkillUsage.html#ccl-산출물-위치와-승인), 관련 스킬은 [스킬 사용 안내](../../../Docs/AgentContextTools/SkillUsage.html#게임-제작조사-스킬)의 스킬 표를 따른다. CCL의 재능 일곱 갈래와 기술 축은 [결정 84](../../../Docs/decisions/0084-world-direction-and-pillars.html)(세계 방향과 게임 기둥)에서 출발한다.
 
 ## 세 층
 

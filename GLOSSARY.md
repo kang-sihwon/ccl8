@@ -19,10 +19,10 @@
 
 | 용어 | 뜻 | 소유 |
 |---|---|---|
-| KSI, CCL | 공용 모듈은 `KSI{System}`, 공용 타입은 `KSI` 접두사, 게임 코드는 `CCL` 접두사를 쓴다. 결정 22 | [FrameworkPlan](Docs/FrameworkPlan.html) |
-| ItemDefinition, Fragment | 아이템의 공통 정보는 ItemDefinition, 선택 기능은 `FInstancedStruct` Fragment로 구성한다. 결정 9, 결정 15 | [ProgressionFoundation](Docs/ProgressionFoundation.html) |
-| AttachmentProfile | 캐릭터별로 장비 부착 지점 태그를 실제 메시 소켓으로 해석하는 데이터. 결정 16 | [ProgressionFoundation](Docs/ProgressionFoundation.html) |
-| Feature | Agent가 선택적으로 가지는 타입·버전·의존성·Migration 단위의 상태. 결정 18 | [AgentFoundation](Docs/AgentFoundation.html) |
+| KSI, CCL | 공용 모듈은 `KSI{System}`, 공용 타입은 `KSI` 접두사, 게임 코드는 `CCL` 접두사를 쓴다. [결정 22](Docs/decisions/0022-ksi-module-split.html) | [FrameworkPlan](Docs/FrameworkPlan.html) |
+| ItemDefinition, Fragment | 아이템의 공통 정보는 ItemDefinition, 선택 기능은 `FInstancedStruct` Fragment로 구성한다. [결정 9](Docs/decisions/0009-genre-independent-base-systems.html)(장르에 독립적인 베이스 시스템), [결정 15](Docs/decisions/0015-struct-fragments-and-two-handed-gear.html)(구조체 Fragment와 양손 장비 체계) | [ProgressionFoundation](Docs/ProgressionFoundation.html) |
+| AttachmentProfile | 캐릭터별로 장비 부착 지점 태그를 실제 메시 소켓으로 해석하는 데이터. [결정 16](Docs/decisions/0016-tagged-slots-and-attachments.html) | [ProgressionFoundation](Docs/ProgressionFoundation.html) |
+| Feature | Agent가 선택적으로 가지는 타입·버전·의존성·Migration 단위의 상태. [결정 18](Docs/decisions/0018-agent-lives-from-resources.html) | [AgentFoundation](Docs/AgentFoundation.html) |
 | 후보 확정 | `CCLWorldAdvance`와 참가자가 같은 후보 구간을 계산하고 모두 성공할 때만 반영하는 세계 진행 방식. 실패하면 원본을 유지한다 | [EnvironmentPlan](Docs/EnvironmentPlan.html) |
 | 완료 세대 | 세계·지역 저장 파일을 함께 검증한 뒤 게시한 저장 묶음. 최신 세대가 손상되면 이전 완료 세대로 복구한다 | [영구 지형 통합과 검증](Docs/EnvironmentPlan/Terrain.html) |
-| 세계 프로필 키 | 서버가 첫 접속에서 발급한 비밀 키의 해시. LAN·직접 접속의 재접속 구분이며 인증이 아니다. 결정 21 | [SessionFoundation](Docs/SessionFoundation.html) |
+| 세계 프로필 키 | 서버가 첫 접속에서 발급한 비밀 키의 해시. LAN·직접 접속의 재접속 구분이며 인증이 아니다. [결정 21](Docs/decisions/0021-server-issued-player-identity.html)(원격 플레이어 신원과 복원) | [SessionFoundation](Docs/SessionFoundation.html) |

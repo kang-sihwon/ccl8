@@ -37,7 +37,7 @@
 <p>이전 기준에는 양수 피해로 바로 죽는 이동 검증용 Character가 있었다. <code>4238990</code>에서 GAS 전투가 도입됐고 <code>ed9a763</code>에서 근접과 발사체가 공통 적중 적용 경로를 사용하게 됐다. 후자의 전체 해시는 <a href="Weapons.html">무기 행동</a>에 있다. 수치와 과거 검증은 <a href="../CombatFoundation.html">CombatFoundation</a>이 소유한다.</p>
 <h2 id="2-공격-한-번에-필요한-판단">2. 공격 한 번에 필요한 판단</h2>
 <p>공격 버튼을 누르면 자기 화면에서는 빠르게 반응해야 하지만 피해는 서버에서 한 번만 확정해야 한다. 회피·패링 유효 구간과 스태미나 비용도 함께 처리해야 한다. 플레이어가 죽는 순간에는 아직 기다리는 공격 타이머가 다음 생명을 건드려서는 안 된다.</p>
-<p>결정 11은 이 문제를 ASC의 지속 수명과 Pawn의 생명 수명으로 나눴다. 여기서 ‘능력이 남는다’와 ‘실행 중인 공격이 남는다’는 서로 다른 요구다.</p>
+<p><a href="../decisions/0011-minimal-combat-and-asc-lifetime.html">결정 11</a>은 이 문제를 ASC의 지속 수명과 Pawn의 생명 수명으로 나눴다. 여기서 ‘능력이 남는다’와 ‘실행 중인 공격이 남는다’는 서로 다른 요구다.</p>
 <h2 id="3-asc-attribute-ability와-effect">3. ASC, Attribute, Ability와 Effect</h2>
 <p><code>AbilitySystemComponent</code>(ASC)는 부여된 능력, 실행과 효과를 관리한다. <code>AttributeSet</code>은 체력·스태미나 같은 수치의 정의와 변경 규칙을 제공한다. <code>GameplayAbility</code>는 공격·가드처럼 시작과 종료가 있는 행동이고 <code>GameplayEffect</code>는 수치와 태그를 적용하는 정의다. GAS는 UE4에도 있었으며 이 프로젝트의 도입 자체가 UE5에서 새로 생긴 기능은 아니다.</p>
 <p><code>OwnerActor</code>는 ASC의 논리적 소유자이고 <code>AvatarActor</code>는 현재 행동하는 몸이다. 플레이어는 PlayerState와 Character가 각각 그 역할을 맡는다. 적은 자신의 Actor가 두 역할을 맡는다.</p>
@@ -61,7 +61,7 @@
 </code></pre>
 <p>현재는 피해가 체력 효과로 들어가고 체력 변경 알림에서 사망을 판정한다. 이렇게 연결하면 직접 피해와 무기 효과가 같은 체력에 반영되며 HUD도 동일한 Attribute를 읽을 수 있다.</p>
 <h2 id="5-변경-이유">5. 변경 이유</h2>
-<p><a href="../Decisions.html">Decisions</a>의 결정 8·10·11은 회피·가드·패링, 현행 엔진 시스템 사용, PlayerState 소유 ASC를 요구한다. 장르 공통 적중 검증과 소울라이크 방어 정책을 분리한다는 방향은 결정 9와 CombatFoundation에 기록돼 있다.</p>
+<p><a href="../Decisions.html">Decisions</a>의 <a href="../decisions/0008-dodge-guard-parry.html">결정 8</a>·<a href="../decisions/0010-prefer-current-ue5-systems.html">10</a>·<a href="../decisions/0011-minimal-combat-and-asc-lifetime.html">11</a>은 회피·가드·패링, 현행 엔진 시스템 사용, PlayerState 소유 ASC를 요구한다. 장르 공통 적중 검증과 소울라이크 방어 정책을 분리한다는 방향은 <a href="../decisions/0009-genre-independent-base-systems.html">결정 9</a>(장르에 독립적인 베이스 시스템)와 CombatFoundation에 기록돼 있다.</p>
 <p>코드에 대한 분석으로 보면 공통 CombatComponent가 가드 각도나 패링 비용까지 알면 다른 피해 대상에 재사용하기 어려워진다. 현재는 검증한 적중 문맥을 정책에 전달하고, 정책이 적용할 효과와 결과 태그를 정한다.</p>
 <h2 id="6-asc를-새-몸에-연결">6. ASC를 새 몸에 연결</h2>
 <p>서버의 <code>PossessedBy</code>와 클라이언트의 <code>OnRep_PlayerState</code>는 다음 함수로 들어온다.</p>

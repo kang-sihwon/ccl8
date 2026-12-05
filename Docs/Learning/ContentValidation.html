@@ -73,7 +73,7 @@
 <p>발췌는 현재 편집 중인 World와 WorldPartition을 확인한 뒤 Streaming을 끄고 새 Volume을 만든다. 현재 코드는 이 사이에 <code>CombatNavigation</code> 레이블의 기존 Volume을 찾는 단계가 있어 다시 실행해도 Volume이 늘지 않는다. 이어서 Brush 크기·위치·Bounds를 설정하고 Bounds가 0이면 실패하며 Navigation 갱신과 Build를 요청한다.</p>
 <p>이 함수는 일반 실행 중 월드를 구성하는 게임 규칙이 아니다. 에디터 제작 경로이며 기존 Level의 의도와 맞는지 확인하고 사용해야 한다.</p>
 <h2 id="5-콘텐츠-생성-경로를-확장한-이유">5. 콘텐츠 생성 경로를 확장한 이유</h2>
-<p>성장·장비·무기·생활 Agent가 추가되면서 정의 에셋 간 연결을 반복해서 만들 필요가 생겼다. 설계 요구는 각 Foundation 문서와 결정 8·9·16·18을 따른다.</p>
+<p>성장·장비·무기·생활 Agent가 추가되면서 정의 에셋 간 연결을 반복해서 만들 필요가 생겼다. 설계 요구는 각 Foundation 문서와 <a href="../decisions/0008-dodge-guard-parry.html">결정 8</a>·<a href="../decisions/0009-genre-independent-base-systems.html">9</a>·<a href="../decisions/0016-tagged-slots-and-attachments.html">16</a>·<a href="../decisions/0018-agent-lives-from-resources.html">18</a>을 따른다.</p>
 <p>코드에서 분석하면, 이름과 연결을 생성 코드에 모으면 검사용 콘텐츠를 재현하기 쉽다. 반대로 이미 편집한 에셋을 다시 기본값으로 덮을 위험이 있으므로 ‘생성 함수’라는 이름만으로 재실행 안전성을 판단하지 않는다.</p>
 <h2 id="6-현재-에셋-생성의-재실행-정책">6. 현재 에셋 생성의 재실행 정책</h2>
 <p>장비 생성은 기존 패키지가 있으면 해당 항목을 건너뛴다.</p>

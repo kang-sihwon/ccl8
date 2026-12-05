@@ -58,7 +58,7 @@
 </code></pre>
 <p>이전에 존재하지 않았던 기능을 설명하기 위해 가상의 전역 <code>SetVisible(true)</code> 구현을 전후 코드로 제시하지 않는다. 위 함수가 실제 최초 구현이다.</p>
 <h2 id="5-도입-이유">5. 도입 이유</h2>
-<p>결정 17은 여러 UI를 연출 중 함께 제어하되 요청 소유자와 범위를 구분하도록 정했다. 복구 순서가 달라도 남은 요청을 지켜야 한다는 계약도 포함한다.</p>
+<p><a href="../decisions/0017-genre-independent-ui.html">결정 17</a>은 여러 UI를 연출 중 함께 제어하되 요청 소유자와 범위를 구분하도록 정했다. 복구 순서가 달라도 남은 요청을 지켜야 한다는 계약도 포함한다.</p>
 <p>현재 합성 규칙은 요청 하나가 숨김·차단을 요구하면 유지하고, 불투명도는 가장 낮은 제한을 선택한다. 합성은 읽는 순서에 따라 마지막 요청 하나가 이기는 단순 덮어쓰기가 아니다.</p>
 <h2 id="6-현재의-합성">6. 현재의 합성</h2>
 <p>출처: <code>d4888b0</code>, <a href="../../Source/KSIUI/Private/KSIUISubsystem.cpp">KSIUISubsystem.cpp</a>의 <code>UKSIUISubsystem::ApplyPresentation</code>. 실제 코드 전체 함수이며 들여쓰기를 공백으로 바꿨다.</p>

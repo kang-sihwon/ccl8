@@ -12,7 +12,7 @@
 <li>브랜치 전환, reset, stash 삭제, 강제 push는 사용자가 명시적으로 요청할 때 한다. Claude Code에서는 <code>Tools/Agent/guard-commands.cjs</code> 훅이 파괴적 Git·삭제 명령에 확인을 요청한다. Codex에는 이 훅이 없으므로 같은 확인을 직접 한다.</li>
 <li>의도한 파일만 stage하고 <code>git diff --cached</code>로 검토한다.</li>
 <li>커밋 제목은 영어 명령형 한 줄로 쓰고, 필요하면 본문에 이유와 검증을 적는다.</li>
-<li>2026-10-25 에이전트 작업 체계를 재구성하기 전의 규칙 문서는 태그와 브랜치 <code>agent-setup-v1</code>(<code>1d125d5</code>)에 있다(<a href="decisions/0028-agent-workflow-restructure.html">결정 28</a>). 2026-10-27 기준 둘 다 <code>origin</code>에도 있다. 이름이 같아 Git이 <code>refname is ambiguous</code> 경고를 내므로 명령에는 <code>refs/tags/agent-setup-v1</code>이나 <code>refs/heads/agent-setup-v1</code>을 쓴다.</li>
+<li>2026-10-25 에이전트 작업 체계를 재구성하기 전의 규칙 문서는 태그와 브랜치 <code>agent-setup-v1</code>(<code>1d125d5</code>)에 있다(<a href="decisions/0028-agent-workflow-restructure.html">결정 28</a>: 에이전트 작업 체계의 재구성). 2026-10-27 기준 둘 다 <code>origin</code>에도 있다. 이름이 같아 Git이 <code>refname is ambiguous</code> 경고를 내므로 명령에는 <code>refs/tags/agent-setup-v1</code>이나 <code>refs/heads/agent-setup-v1</code>을 쓴다.</li>
 </ul>
 <h2 id="커밋-주체">커밋 주체</h2>
 <p>AI는 자신이 바꾼 <code>Docs/</code>, <code>README.html</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GLOSSARY.md</code>와 <code>.claude/</code>, <code>.agents/</code>, <code>.codex/</code>의 공유 지침·스킬을 작업 묶음별로 커밋한다. push는 사용자가 연결을 승인한 원격의 upstream 브랜치에만 하고, 그런 브랜치가 없으면 커밋 뒤 보고한다.</p>

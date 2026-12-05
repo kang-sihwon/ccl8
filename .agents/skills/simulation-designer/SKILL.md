@@ -25,7 +25,7 @@ CCL 서사 작업이면 작성 전에 [ccl8-narrative](../ccl8-narrative/SKILL.m
 - **보이는 결과:** 플레이어가 결과를 어떤 경로(대사, 가격, 거리 풍경, 소문)로 알아채는지 적는다.
 - **폭주와 고갈:** 무한 증가, 영구 고갈, 한 전략의 지배를 찾는다. 수치 결론에는 가정·단위·계산을 붙인다. 정해진 수치가 없으면 예시 값을 가정으로 표시해 계산한다.
 
-CCL에서는 구현된 Agent 체계를 먼저 읽는다. [AgentFoundation](../../../Docs/AgentFoundation.html), [결정 18](../../../Docs/decisions/0018-agent-lives-from-resources.html), [결정 82](../../../Docs/decisions/0082-npc-trait-drift-and-main-story-protection.html), [EnvironmentPlan](../../../Docs/EnvironmentPlan.html)이다. 설정은 [Direction](../../../Docs/Direction.html)의 현재 목표를 기준으로 쓰고, 구현과 다른 점은 하류 영향으로 적어 코드와 결정은 그대로 둔다. 결정 82에 따라 연출 장면 밖의 NPC 판단은 수치가 정하고, 메인 스토리 인물은 역할이 끝날 때까지 쓰러짐으로 보호한다. 메인 스토리 인물의 목록은 아직 없으므로 보호 대상으로 가정한 인물을 적는다.
+CCL에서는 구현된 Agent 체계를 먼저 읽는다. [AgentFoundation](../../../Docs/AgentFoundation.html), [결정 18](../../../Docs/decisions/0018-agent-lives-from-resources.html)(Agent의 자원·경험 누적), [결정 82](../../../Docs/decisions/0082-npc-trait-drift-and-main-story-protection.html)(NPC 성격 변동·메인 스토리 보호), [EnvironmentPlan](../../../Docs/EnvironmentPlan.html)이다. 설정은 [Direction](../../../Docs/Direction.html)의 현재 목표를 기준으로 쓰고, 구현과 다른 점은 하류 영향으로 적어 코드와 결정은 그대로 둔다. 결정 82에 따라 연출 장면 밖의 NPC 판단은 수치가 정하고, 메인 스토리 인물은 역할이 끝날 때까지 쓰러짐으로 보호한다. 메인 스토리 인물의 목록은 아직 없으므로 보호 대상으로 가정한 인물을 적는다.
 
 ## 결과와 확인
 

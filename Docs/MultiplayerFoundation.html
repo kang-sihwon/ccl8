@@ -4,7 +4,7 @@
 <style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
 </head><body><main>
 <h1 id="멀티플레이-기본-흐름">멀티플레이 기본 흐름</h1>
-<p><code>Source/CCL/</code>에 스폰, 이동과 카메라, 사망 후 개별 재스폰을 구현했고 Standalone, Dedicated Server, Listen Server에서 자동 검사로 확인했다. 이 문서는 이 기본 흐름의 책임 배치, 인터페이스, 조작을 소유한다. 근거는 <a href="decisions/0005-run-modes-and-respawn.html">결정 5</a>다. 테스트 맵은 <code>Content/Maps/MultiplayerPlayground.umap</code>이다.</p>
+<p><code>Source/CCL/</code>에 스폰, 이동과 카메라, 사망 후 개별 재스폰을 구현했고 Standalone, Dedicated Server, Listen Server에서 자동 검사로 확인했다. 이 문서는 이 기본 흐름의 책임 배치, 인터페이스, 조작을 소유한다. 근거는 <a href="decisions/0005-run-modes-and-respawn.html">결정 5</a>(실행 환경과 개별 재스폰)다. 테스트 맵은 <code>Content/Maps/MultiplayerPlayground.umap</code>이다.</p>
 <p>이 문서가 말하는 <code>MultiplayerPlayground</code> 맵은 2026-11-24 리셋으로 지웠다. 코드는 남아 있고 맵 기반 검증 기록은 그때의 증거다. 범위는 <a href="EnvironmentPlan.html#맵-리셋-이후">맵 리셋 이후</a>에 있다.</p>
 <h2 id="하위-문서">하위 문서</h2>
 <table>
@@ -53,7 +53,7 @@
 <td><code>ACCLPlayerState</code></td>
 <td>플레이어 ASC와 능력치, 인벤토리·장비·원정·계정 컴포넌트 소유. 재스폰 사이에 유지한다</td>
 <td>접속부터 종료까지 유지</td>
-<td>서버 권위. ASC 소유는 <a href="decisions/0011-minimal-combat-and-asc-lifetime.html">결정 11</a></td>
+<td>서버 권위. ASC 소유는 <a href="decisions/0011-minimal-combat-and-asc-lifetime.html">결정 11</a>(최소 전투 구현 범위와 ASC 수명)</td>
 </tr>
 <tr>
 <td><code>ACCLCharacter</code></td>

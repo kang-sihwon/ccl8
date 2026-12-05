@@ -51,7 +51,7 @@
 </code></pre>
 <p>먼저 아이템을 넣고 성공했을 때 Coins를 줄인다. 가방이 가득 차면 비용을 차감하지 않는 순서는 이미 있었다. 다만 판매자의 재고와 계정으로 돈을 이전하는 구조는 아니었다.</p>
 <h2 id="5-변경-이유">5. 변경 이유</h2>
-<p>결정 18은 돈을 계정이, 물품을 인벤토리가 소유하도록 정했다. 같은 돈을 Expedition과 생활 Agent가 각각 복사해 관리하면 어느 쪽이 원본인지 모호해진다.</p>
+<p><a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>(Agent의 자원·경험 누적)은 돈을 계정이, 물품을 인벤토리가 소유하도록 정했다. 같은 돈을 Expedition과 생활 Agent가 각각 복사해 관리하면 어느 쪽이 원본인지 모호해진다.</p>
 <p>현재는 퀘스트 조건을 Expedition에 유지하면서 경제 변경을 Account로 옮겼다. 이는 공용 경제 코드에 ‘동쪽 길의 보스를 잡았는가’를 넣지 않기 위한 책임 분리다.</p>
 <h2 id="6-현재의-구매">6. 현재의 구매</h2>
 <p>출처: <code>d4888b0</code>, <a href="../../Source/CCL/Campaign/CCLExpeditionComponent.cpp">CCLExpeditionComponent.cpp</a>의 <code>UCCLExpeditionComponent::Buy</code>. 실제 코드 전체 함수이며 들여쓰기를 공백으로 바꿨다.</p>

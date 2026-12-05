@@ -29,7 +29,7 @@
 </tbody>
 </table>
 <p>현재 기준 <code>d4888b0</code>은 2026-10-31의 <code>main</code>이며 로컬 원격 추적과 같았다. 원격 서버를 새로 조회한 결과는 아니다. 발췌의 출처에는 커밋과 함수 이름을 적었고 상대 링크는 현재 체크아웃을 연다.</p>
-<p>이전 기준에는 Agent 기록·Feature·스냅샷이 있었지만 <code>CCLLifeSimulation.cpp</code>와 <code>CCLEconomy.cpp</code>는 없었다. 따라서 없는 이전 거래 코드를 만들어 비교하지 않는다. 요구와 검증 기록은 <a href="../AgentFoundation.html">AgentFoundation</a>, 결정 18을 따른다.</p>
+<p>이전 기준에는 Agent 기록·Feature·스냅샷이 있었지만 <code>CCLLifeSimulation.cpp</code>와 <code>CCLEconomy.cpp</code>는 없었다. 따라서 없는 이전 거래 코드를 만들어 비교하지 않는다. 요구와 검증 기록은 <a href="../AgentFoundation.html">AgentFoundation</a>, <a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>(Agent의 자원·경험 누적)을 따른다.</p>
 <h2 id="2-해결할-문제">2. 해결할 문제</h2>
 <p>상인이 가진 음식 한 개를 두 주민이 동시에 얻거나, 저장 후 같은 구매 요청을 다시 처리해 두 번 돈을 빼면 삶의 기록을 신뢰할 수 없다. 화면의 성공 문구와 실제 계좌·물품·욕구가 함께 변해야 한다.</p>
 <p>장기 목표도 실제 거래에 연결돼야 한다. ‘빚을 갚고 싶다’는 성향과 실제 상환액은 다른 값이다. 현재 구조는 판단, 거래 검증, 상태 확정, 결과 경험을 나눠 처리한다.</p>

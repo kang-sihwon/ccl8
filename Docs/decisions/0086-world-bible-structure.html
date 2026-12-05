@@ -5,6 +5,7 @@
 number: 86
 date: 2026-12-04
 title: "세계 바이블 구조, ID와 일관성 장치, 옛 정본 보관"
+short_title: "세계 바이블 구조"
 topic: "서사"
 status: "유효"
 summary: "World를 목차와 장 16개(Powers 포함)로 나누고, 이름 등록부·연표·잠금을 World/Data의 JSON과 lore.cjs 검사로 운영한다. 소설 원고는 Novel/에 두고, 옛 World·Scenario·GameDesign은 Narrative/Archive/로 옮긴다"
@@ -17,14 +18,14 @@ owners: "[World](../Narrative/World.html), [NarrativeConcept](../NarrativeConcep
 </head><body><main>
 <h1 id="2026-12-04--결정-86-세계-바이블-구조-id와-일관성-장치-옛-정본-보관">2026-12-04 — 결정 86: 세계 바이블 구조, ID와 일관성 장치, 옛 정본 보관</h1>
 <h3 id="배경">배경</h3>
-<p><a href="0084-world-direction-and-pillars.html">결정 84</a>로 옛 세계 전제와 그 이야기를 폐기했으므로, World, Scenario, GameDesign의 내용 대부분이 무효가 됐다. 옛 정본은 한 문서에 설정을 모두 담았고 이름과 연도를 대조할 장치가 없어서, 이름을 다시 쓰거나 나이가 어긋나는 일이 되풀이됐다. 내용 작업(P4 이후)을 시작하기 전에 문서 구조, ID, 일관성 장치를 먼저 세워야 한다. <a href="../Work/WorldBible/Principles.html#바이블-구조">공통 원칙</a>에 바이블 구조 추천안이 있었고, 2026-12-04 P3 grilling에서 사용자가 열한 개 질문(Q1~Q11)의 추천안을 모두 승인했다.</p>
+<p><a href="0084-world-direction-and-pillars.html">결정 84</a>로 옛 세계 설정(에테르·거목, 검은 결정, 무휴기관)과 그 설정 위에서 쓴 이야기를 폐기했으므로, World, Scenario, GameDesign의 내용 대부분이 무효가 됐다. 옛 정본은 한 문서에 설정을 모두 담았고 이름과 연도를 대조할 장치가 없어서, 이름을 다시 쓰거나 나이가 어긋나는 일이 되풀이됐다. 내용 작업(P4 이후)을 시작하기 전에 문서 구조, ID, 일관성 장치를 먼저 세워야 한다. <a href="../Work/WorldBible/Principles.html#바이블-구조">공통 원칙</a>에 바이블 구조 추천안이 있었고, 2026-12-04 P3 grilling에서 사용자가 열한 개 질문(Q1~Q11)의 추천안을 모두 승인했다.</p>
 <h3 id="결정">결정</h3>
 <ul>
 <li><strong>관계:</strong> 이 결정은 결정 84의 소설 정본과 재능·기술 축을 문서 구조로 구체화한다.</li>
 <li><strong>바이블 구조(Q1):</strong> <code>Docs/Narrative/World.html</code>은 목차와 장별 확정 요약만 맡는다. 장 문서 16개를 <code>Docs/Narrative/World/</code>에 둔다. 장은 Cosmology, Timeline, Peoples, Languages, Religions, Polities, Economy, Law, Warfare, Culture, Bestiary, Geography, Powers, Simulation, StartRegion, Lexicon이다. 장마다 "확정한 설정", "보류한 설정", "시뮬레이션" 절을 둔다. Powers는 재능 갈래와 기술 축의 원리표와 시대 상태표를 담는다.</li>
 <li><strong>소설 원고(Q2):</strong> 소설 기획, 구조표, 문체 시트 목록은 <code>Docs/Narrative/Novel.html</code>에 둔다. 원고는 <code>Novel/V01/C01.html</code>처럼 권·장 단위 HTML로 쓰고, 연속성 장부는 <code>Novel/Data/continuity.json</code>에 둔다.</li>
 <li><strong>Scenario(Q3):</strong> 새 <code>Docs/Narrative/Scenario.html</code>은 소설에서 끌어온 이야기 정본의 요약(메인 플롯, 인물 관계, 갈등)이다. 게임 퀘스트는 <code>Docs/Narrative/Scenario/Quests/</code>에 둔다.</li>
-<li><strong>GameDesign(Q4):</strong> <code>Docs/GameDesign.html</code> 자리는 그대로 두고, 결정 84의 게임 기둥으로 다시 쓴다. 아직 유효한 확정 항목(결정 3, 5, 8, 37, 41·42의 전투 원칙)은 새 문서로 옮긴다.</li>
+<li><strong>GameDesign(Q4):</strong> <code>Docs/GameDesign.html</code> 자리는 그대로 두고, 결정 84의 게임 기둥으로 다시 쓴다. 아직 유효한 확정 항목(<a href="0003-multiplayer-first-order.html">결정 3</a>, <a href="0005-run-modes-and-respawn.html">5</a>, <a href="0008-dodge-guard-parry.html">8</a>, <a href="0037-unrestricted-protagonist-weapons.html">37</a>, <a href="0041-field-exploration-combat.html">41</a>·<a href="0042-goblin-territories-and-forest-wildlife.html">42</a>의 전투 원칙)은 새 문서로 옮긴다.</li>
 <li><strong>ID(Q5):</strong> 접두어는 EVT, ERA, PPL, LNG, REL, POL, HSE, LIN, HH, PER, PLC, SPC, FRM, TRM, QST에 TAL(재능 갈래), SCH(유파), TEC(기술 형태)를 더한다. 형식은 <code>PREFIX-0001</code>이다. 지역은 ID에 넣지 않고 칸으로 둔다.</li>
 <li><strong>사실 층(Q6):</strong> 데이터 항목은 <code>truth</code>(작가용 진실), <code>beliefs[]</code>(누가 무엇을 믿는가), <code>reveal</code>(소설 권·장이나 게임 단계의 공개 시점)을 갖는다. HTML에서는 같은 세 표시를 문단 라벨로 쓴다.</li>
 <li><strong>데이터(Q7):</strong> <code>Docs/Narrative/World/Data/</code>에 <code>registry.json</code>, <code>timeline.json</code>, <code>lineages.json</code>, <code>creatures.json</code>, <code>prefixes.json</code>, <code>powers.json</code>을 둔다. 칸 정의는 같은 폴더의 <code>README.html</code> 한 곳이 소유한다. HTML 보기는 나중에 생성기로 만든다.</li>

@@ -59,7 +59,7 @@
 </code></pre>
 <p>이 구조는 하나의 공격 정의를 사용하는 적에는 단순하다. 다만 입력 연결 위치가 플레이어와 적에 따로 생기고, 성향에 따른 교전 판단을 연결할 곳도 필요해졌다.</p>
 <h2 id="5-패턴과-개인-상태의-추가">5. 패턴과 개인 상태의 추가</h2>
-<p>ContentFoundation은 일반 적 유형과 보스 체력별 공격 정의 선택을 기록한다. 결정 18은 경험·상태가 다음 선택에 영향을 주도록 요구한다. 현재 적은 생활 계정 없이 선택적 Agent Feature를 사용한다.</p>
+<p>ContentFoundation은 일반 적 유형과 보스 체력별 공격 정의 선택을 기록한다. <a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>은 경험·상태가 다음 선택에 영향을 주도록 요구한다. 현재 적은 생활 계정 없이 선택적 Agent Feature를 사용한다.</p>
 <p>이는 모든 적에게 상점·부채·생활 일정을 붙였다는 뜻이 아니다. 교전 판단에 필요한 상태만 연결하며, 구체적인 목표·점수는 <a href="AgentDecision.html">Agent 판단</a>을 참고한다.</p>
 <h2 id="6-현재의-공격-시작">6. 현재의 공격 시작</h2>
 <p>출처: <code>d4888b0</code>, <a href="../../Source/CCL/Combat/CCLEnemyAIController.cpp">CCLEnemyAIController.cpp</a>의 <code>ACCLEnemyAIController::StartAttack</code>. 실제 코드 전체 함수이며 들여쓰기를 공백으로 바꿨다.</p>

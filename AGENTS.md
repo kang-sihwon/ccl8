@@ -12,7 +12,7 @@ ccl8은 판타지 장편 소설 IP를 정본으로 하는 AAA 오픈월드 판�
 
 - 저장소 루트의 `Docs/`와 그 하위 폴더에 새로 만드는 문서는 HTML 파일(`.html`)로 작성한다. HTML 문서를 모바일 원격 열람용으로 전달할 때는 [문서 작성 가이드](Docs/WritingGuide.html#모바일-원격-열람)에 따라 GitHub 링크를 제공한다.
 - AI가 기획, 아트 제안, 설계, 구현, 통합, 검증, 문서화를 주도한다. 사용자는 결과를 검토하고 방향을 지시한다. 파일 수정과 실행 경계는 [Coding](Docs/Coding.html)이 소유한다.
-- 답은 한국어 반말로 간결하게 쓴다. 코드, 식별자, 커밋 메시지는 영어로 쓰고 코드 주석의 설명은 한국어로 쓴다. 세부는 [Coding](Docs/Coding.html#코드-관례)이 소유한다. 사실, 추론, 제안, 미확인을 구분한다.
+- 답은 한국어 반말로 간결하게 쓴다. 코드, 식별자, 커밋 메시지는 영어로 쓰고 코드 주석의 설명은 한국어로 쓴다. 세부는 [Coding](Docs/Coding.html#코드-관례)이 소유한다. 사실, 추론, 제안, 미확인을 구분한다. 채팅 답변의 문장은 ccl8-writing의 [채팅 답변 점검](.agents/skills/ccl8-writing/SKILL.md#채팅-답변-점검)으로 본다.
 - 설계는 [Decisions](Docs/Decisions.html)의 확정 결정에서 출발한다. Orbis의 모듈 구성, 시스템 규모, 수치 목표는 ccl8에 맞는지 판단한 뒤에 쓴다.
 - 엔진 동작은 현재 엔진 소스로 확인하고 `path:line`을 남긴다. UE4와 UE5의 차이를 구분하고, 설계 대안마다 트레이드오프를 붙인다.
 - 확정한 결정은 [WritingGuide](Docs/WritingGuide.html)의 결정 기록 절차로 남긴다. 과거 결정은 새 결정으로 번복한다.
@@ -24,7 +24,7 @@ ccl8은 판타지 장편 소설 IP를 정본으로 하는 AAA 오픈월드 판�
 - 파일을 삭제하거나 덮어쓰기 전에 사용자에게 확인한다. Claude Code에서는 `Tools/Agent/guard-commands.cjs` 훅이 파괴적 Git·삭제 명령에 확인을 요청한다. Codex에는 이 훅이 없다.
 - 엔진 폴더는 읽기만 한다.
 - 서사 정본(`Docs/Narrative/World.html`과 `World/` 장 문서, `Docs/Narrative/Scenario.html`, `Docs/Narrative/Novel.html`과 원고)의 확정 영역은 사용자 승인 뒤에 바꾼다. `Docs/Narrative/Archive/`의 보관 문서는 고치지 않는다.
-- 스킬에 적힌 읽기 전용 위임(대량 탐색, 독립 리뷰, 검증 병렬 실행)은 시작할 때 한 줄로 알리고 진행한다. 탐색은 Explore 에이전트, 리뷰와 검증은 세션 모델로 한다. 파일을 쓰는 위임, 다른 세션 시작, 예약 작업, Codex CLI 교차 리뷰는 사용자가 요청할 때 한다. 근거는 [결정 28](Docs/decisions/0028-agent-workflow-restructure.html)이다.
+- 스킬에 적힌 읽기 전용 위임(대량 탐색, 독립 리뷰, 검증 병렬 실행)은 시작할 때 한 줄로 알리고 진행한다. 탐색은 Explore 에이전트, 리뷰와 검증은 세션 모델로 한다. 파일을 쓰는 위임, 다른 세션 시작, 예약 작업, Codex CLI 교차 리뷰는 사용자가 요청할 때 한다. 근거는 [결정 28](Docs/decisions/0028-agent-workflow-restructure.html)(에이전트 작업 체계의 재구성)이다.
 
 ## 길잡이
 

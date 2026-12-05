@@ -10,7 +10,7 @@
 <p><code>7307465</code>에는 실험장과 공통 시간이 있지만 천체·차폐 계산은 아직 없다. 최초 계산은 <code>4458dea</code>, 실험장 조명·저장·복제 연결은 <code>5f62e1e</code>에서 도입됐다. 가상의 이전 천체 코드를 만들지 않는다. 당시의 고정 조명은 <a href="../EnvironmentPlan/Stages0to3/TimeAndLabs.html#실험장-구현과-단계-1-통과">단계 1 완료 기록</a>에 남아 있다.</p>
 <p>궤도 정의는 반장축·이심률·주기처럼 계산에 필요한 입력이다. 관측 결과는 특정 시각·위도·경도에서 본 방향과 일조다. <code>FVector3d</code>는 세 성분의 double 벡터이고 <code>FGuid</code>는 천체·공간을 포인터 수명과 독립적으로 식별하는 값이다. 우주 위치는 km, 표면 질의는 m, Actor 배치는 cm를 사용한다.</p>
 <h2 id="이전-고정-조명에서-시간-기반-관측으로">이전 고정 조명에서 시간 기반 관측으로</h2>
-<p>고정 조명은 실험 메뉴를 읽기에는 충분했다. 그러나 낮·밤과 날씨를 연결하려면 저장을 복원한 같은 시각에서 같은 태양 방향이 나와야 한다. <a href="../decisions/0019-natural-environment-and-labs.html">결정 19</a>와 <a href="../EnvironmentPlan/Stages0to3/Celestial.html#천체표면-질의의-구현-설계">천체·표면 질의 설계</a>가 이 요구의 근거다.</p>
+<p>고정 조명은 실험 메뉴를 읽기에는 충분했다. 그러나 낮·밤과 날씨를 연결하려면 저장을 복원한 같은 시각에서 같은 태양 방향이 나와야 한다. <a href="../decisions/0019-natural-environment-and-labs.html">결정 19</a>(자연 환경의 상호작용과 기능별 실험장)와 <a href="../EnvironmentPlan/Stages0to3/Celestial.html#천체표면-질의의-구현-설계">천체·표면 질의 설계</a>가 이 요구의 근거다.</p>
 <p>출처: <code>4458dea</code>, <code>Source/CCL/Environment/CCLCelestialSystem.cpp</code>, <code>const double E = EccentricAnomaly</code>. 현재 위치는 <a href="../../Source/KSICelestial/Private/KSICelestialSystem.cpp">KSICelestialSystem.cpp</a>. 실제 코드의 연속 발췌이며 들여쓰기만 정리했다.</p>
 <pre><code class="language-cpp">    const double E = EccentricAnomaly(Phase(Elapsed, Body.OrbitalPeriodSeconds, Body.MeanAnomalyDegrees), Body.Eccentricity);
     const FVector3d Orbit(Body.SemiMajorAxisKm * (FMath::Cos(E) - Body.Eccentricity),

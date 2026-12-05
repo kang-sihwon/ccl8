@@ -4,7 +4,7 @@
 <style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}pre{background:#f6f6f6;padding:.6rem;overflow:auto}pre code{background:none;padding:0}img{max-width:100%}blockquote{margin-left:0;padding-left:1rem;border-left:3px solid #ccc;color:#444}</style>
 </head><body><main>
 <h1 id="인벤토리장비성장-설계">인벤토리·장비·성장 설계</h1>
-<p>마을의 보급품 획득, 장비 장착, 회복품 사용, 스킬 포인트 소비를 전투에 연결했고 Standalone, Dedicated, Listen, 저장 복원, 패키지 화면에서 검증했다. 이 문서는 아이템 정의, 소유, 콘텐츠 초안을 정하고 하위 문서로 안내한다. <a href="StudyRoadmap.html">StudyRoadmap</a>의 단계 4 사양이며 근거는 <a href="decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>와 <a href="decisions/0016-tagged-slots-and-attachments.html">결정 16</a>이다. 2026-11-19에 <a href="decisions/0068-item-fragment-hierarchy.html">결정 68</a>-<a href="decisions/0070-rebuild-item-data-without-conversion.html">70</a>으로 Fragment 계층, 손 입력, 데이터 재생성을 다시 정했다. 2026-11-20에 구현 단계 1(인벤토리 편집 객체)과 단계 2(Fragment 계층)를 마쳤고, 아래 내용은 현재 구현이다. 값과 콘텐츠 명칭은 구현용 초안이며 최종 밸런스와 세계관이 아니다.</p>
+<p>마을의 보급품 획득, 장비 장착, 회복품 사용, 스킬 포인트 소비를 전투에 연결했고 Standalone, Dedicated, Listen, 저장 복원, 패키지 화면에서 검증했다. 이 문서는 아이템 정의, 소유, 콘텐츠 초안을 정하고 하위 문서로 안내한다. <a href="StudyRoadmap.html">StudyRoadmap</a>의 단계 4 사양이며 근거는 <a href="decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>(구조체 Fragment와 양손 장비 체계)와 <a href="decisions/0016-tagged-slots-and-attachments.html">결정 16</a>(장비 슬롯과 부착 위치의 태그 설정)이다. 2026-11-19에 <a href="decisions/0068-item-fragment-hierarchy.html">결정 68</a>(아이템 Fragment 계층 재구성)-<a href="decisions/0070-rebuild-item-data-without-conversion.html">70</a>으로 Fragment 계층, 손 입력, 데이터 재생성을 다시 정했다. 2026-11-20에 구현 단계 1(인벤토리 편집 객체)과 단계 2(Fragment 계층)를 마쳤고, 아래 내용은 현재 구현이다. 값과 콘텐츠 명칭은 구현용 초안이며 최종 밸런스와 세계관이 아니다.</p>
 <h2 id="하위-문서">하위 문서</h2>
 <table>
 <thead>
@@ -74,7 +74,7 @@
 </tr>
 </tbody>
 </table>
-<p>공용 <code>UKSIInventoryComponent</code>는 Character, 무기, 스태미나, UI를 참조하지 않는다. <code>UCCLInventoryComponent</code>가 게임별 음식·탄약 규칙과 저장 참여를 연결한다. 공용 정의와 저장 계약의 경계·검증은 <a href="FrameworkPlan/Stage2.html#단계-2-구현-설계와-검증-기준">FrameworkPlan</a>이 소유한다. 수량과 GUID는 런타임 상태이며 공유 정의를 수정하지 않는다. 장비와 소비는 Fragment를 조회하는 LoadoutComponent가 실행한다. 소유 Actor의 AbilitySystemInterface로 GAS를 조회하고 현재 Avatar에 장비를 연결하므로, 상자에 같은 인벤토리를 붙여도 GAS가 필요하지 않다(<a href="decisions/0009-genre-independent-base-systems.html">결정 9</a>).</p>
+<p>공용 <code>UKSIInventoryComponent</code>는 Character, 무기, 스태미나, UI를 참조하지 않는다. <code>UCCLInventoryComponent</code>가 게임별 음식·탄약 규칙과 저장 참여를 연결한다. 공용 정의와 저장 계약의 경계·검증은 <a href="FrameworkPlan/Stage2.html#단계-2-구현-설계와-검증-기준">FrameworkPlan</a>이 소유한다. 수량과 GUID는 런타임 상태이며 공유 정의를 수정하지 않는다. 장비와 소비는 Fragment를 조회하는 LoadoutComponent가 실행한다. 소유 Actor의 AbilitySystemInterface로 GAS를 조회하고 현재 Avatar에 장비를 연결하므로, 상자에 같은 인벤토리를 붙여도 GAS가 필요하지 않다(<a href="decisions/0009-genre-independent-base-systems.html">결정 9</a>: 장르에 독립적인 베이스 시스템).</p>
 <pre><code class="language-mermaid">classDiagram
     APlayerState *-- UCCLInventoryComponent
     APlayerState *-- UCCLLoadoutComponent

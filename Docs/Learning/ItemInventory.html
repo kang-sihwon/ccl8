@@ -72,7 +72,7 @@
 </code></pre>
 <p>이전에도 서버 권한·중첩 검사와 GUID, 변경 알림이 있었다. 후속 가방 슬롯 기능이 추가됐다고 기본 보관 전체를 새로 만들었다고 설명할 필요는 없다.</p>
 <h2 id="5-변경-계기와-데이터-변환">5. 변경 계기와 데이터 변환</h2>
-<p>결정 15는 공통 정보를 Definition으로 옮기고 선택 기능을 구조체 Fragment로 구성하도록 정했다. 결정 16은 슬롯과 부착 위치를 태그로 확장했다.</p>
+<p><a href="../decisions/0015-struct-fragments-and-two-handed-gear.html">결정 15</a>(구조체 Fragment와 양손 장비 체계)는 공통 정보를 Definition으로 옮기고 선택 기능을 구조체 Fragment로 구성하도록 정했다. <a href="../decisions/0016-tagged-slots-and-attachments.html">결정 16</a>은 슬롯과 부착 위치를 태그로 확장했다.</p>
 <p><code>UCCLItemDefinition::PostLoad</code>는 이전 UObject Fragment를 읽어 새 구조체로 옮기고 이전 배열을 비운다. <code>FragmentSchemaVersion</code>은 반복 변환을 막는다. 기존 클래스 선언이 남아 있는 이유는 호환 로드이며 새 편집 방식이 여전히 UObject Fragment라는 뜻은 아니다.</p>
 <h2 id="6-현재의-보관-추가">6. 현재의 보관 추가</h2>
 <p>출처: <code>d4888b0</code>, <a href="../../Source/KSIInventory/Private/KSIInventoryComponent.cpp">KSIInventoryComponent.cpp</a>의 <code>UKSIInventoryComponent::Add</code>. 실제 코드 전체 함수이며 들여쓰기를 공백으로 바꿨다.</p>

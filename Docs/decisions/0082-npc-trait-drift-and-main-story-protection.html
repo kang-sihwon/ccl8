@@ -5,6 +5,7 @@
 number: 82
 date: 2026-12-01
 title: "NPC 성격의 게임 중 변동과 메인 스토리 보호"
+short_title: "NPC 성격 변동·메인 스토리 보호"
 topic: "Agent의 삶"
 status: "유효"
 progress: "구현 전"
@@ -19,7 +20,7 @@ owners: "[AgentFoundation](../AgentFoundation.html)"
 <h1 id="2026-12-01--결정-82-npc-성격의-게임-중-변동과-메인-스토리-보호">2026-12-01 — 결정 82: NPC 성격의 게임 중 변동과 메인 스토리 보호</h1>
 <h3 id="배경">배경</h3>
 <p><a href="0018-agent-lives-from-resources.html">결정 18</a>은 Agent를 성격 6개와 가치관 3개로 시작하게 했고, <a href="../AgentFoundation.html">AgentFoundation</a>은 "성격은 초기 버전에서 고정한다"고 적었다. 코드는 에디터에서 정한 <code>DefaultTraits</code>(<code>Source/CCL/Agents/CCLAgentComponent.h:37</code>)를 Agent 기록이 처음 생길 때 복사해 저장하고(<code>CCLAgentComponent.cpp:105</code>), 판단은 그 복사본을 읽는다(<code>CCLLifeSimulation.cpp:557</code>). 관계 수치는 관측으로 이미 변하지만(<code>CCLAgentFeatures.cpp:226</code>), 성격과 가치관을 바꾸는 코드는 없다. 사망 보호는 자연 노화 보호(<code>CCLAgentBiology.h:31</code>)뿐이고 전투 피해는 막지 않는다.</p>
-<p>세계관 재정립(<a href="0081-lift-game-content-constraints.html">결정 81</a>)의 스킬 보강 grilling에서 시뮬레이션 설정과 구현된 Agent 체계가 어긋나는 경우를 다루다가 사용자가 다음과 같이 정했다.</p>
+<p>세계관 재정립(<a href="0081-lift-game-content-constraints.html">결정 81</a>: 게임 콘텐츠 제작 제약 전면 해제)의 스킬 보강 grilling에서 시뮬레이션 설정과 구현된 Agent 체계가 어긋나는 경우를 다루다가 사용자가 다음과 같이 정했다.</p>
 <blockquote><p>처음 NPC를 생성할때는 우리가 정한 캐릭터의 성격, 성향 같은 것들을 수치화해서 이럴 것이다. 라고 하지만 그 이후 게임에서의 판단은 NPC 수치에 의해 우리가 컨트롤 할 수 없게 하는게 나을꺼 같고, 지금 구현 중이기 때문에 처음 생성 시 즉 디폴트인 수치와 인게임에서의 수치는 변동 가능하게 변경하면 될 것 같은데?</p></blockquote>
 <blockquote><p>NPC가 어떤 NPC를 공격하고 적대하고 죽일 수도 있지만 그게 메인스토리에(메인에 등장하는 NPC는 죽을 수 없다) 영향을 주지 않게 만들 수 있다고 보는데</p></blockquote>
 <p>변화의 원인, 상한, 연출 범위, 구현 시점, 보호 기간, 쓰러짐, 장면 반응은 추천안을 사용자가 "추천대로"로 승인했다.</p>

@@ -1,6 +1,6 @@
 # 최소 전투
 
-서버가 행동 허용, 적중, 방어 결과, 능력치와 사망을 확정한다. Standalone, Dedicated, Listen에서 같은 규칙을 쓴다. 소유 문서는 `Docs/CombatFoundation.html`, 초기 수치의 근거는 결정 11이다.
+서버가 행동 허용, 적중, 방어 결과, 능력치와 사망을 확정한다. Standalone, Dedicated, Listen에서 같은 규칙을 쓴다. 소유 문서는 `Docs/CombatFoundation.html`, 초기 수치의 근거는 [결정 11](../../../../Docs/decisions/0011-minimal-combat-and-asc-lifetime.html)(최소 전투 구현 범위와 ASC 수명)이다.
 
 ## 하위 기능
 

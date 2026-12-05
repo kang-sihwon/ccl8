@@ -5,7 +5,7 @@
 </head><body><main>
 <h1 id="공용-모듈-이름-규칙">공용 모듈 이름 규칙</h1>
 <p>공용 모듈과 타입의 이름을 정하거나 옮긴 타입의 이름을 바꿀 때 읽는다.</p>
-<p>공용 모듈과 타입은 공통 접두사 <code>KSI</code>를 쓴다. <code>KSI</code>는 사용자 이름의 약자이며 결정 22에서 정했다. 게임 고유 모듈과 타입은 지금처럼 <code>CCL</code>을 유지한다.</p>
+<p>공용 모듈과 타입은 공통 접두사 <code>KSI</code>를 쓴다. <code>KSI</code>는 사용자 이름의 약자이며 <a href="../decisions/0022-ksi-module-split.html">결정 22</a>에서 정했다. 게임 고유 모듈과 타입은 지금처럼 <code>CCL</code>을 유지한다.</p>
 <table>
 <thead>
 <tr>
@@ -37,7 +37,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>Framework</code>는 모듈 이름에 붙이지 않는다. 결정 20의 <code>{Prefix}{System}Framework</code> 형식은 이름이 길다. 또한 UE 5.8.3에는 서버에서 UMG를 제어하는 실험 플러그인 <code>UIFramework</code>가 있어 <code>KSIUIFramework</code> 같은 이름이 그 플러그인과 혼동된다 (<code>&lt;Engine&gt;/Plugins/Experimental/UIFramework/UIFramework.uplugin</code>). <code>KSI Framework</code>는 문서에서 공용 시스템 전체를 부르는 이름으로만 쓴다.</p>
+<p><code>Framework</code>는 모듈 이름에 붙이지 않는다. <a href="../decisions/0020-framework-plan-on-hold.html">결정 20</a>(공용 Framework 계획과 구현 보류)의 <code>{Prefix}{System}Framework</code> 형식은 이름이 길다. 또한 UE 5.8.3에는 서버에서 UMG를 제어하는 실험 플러그인 <code>UIFramework</code>가 있어 <code>KSIUIFramework</code> 같은 이름이 그 플러그인과 혼동된다 (<code>&lt;Engine&gt;/Plugins/Experimental/UIFramework/UIFramework.uplugin</code>). <code>KSI Framework</code>는 문서에서 공용 시스템 전체를 부르는 이름으로만 쓴다.</p>
 <p>접두사 자리에는 일반 단어를 쓰지 않는다. 접두사는 엔진·외부 플러그인과 이름이 겹치지 않게 하고 공용 코드의 출처를 드러내야 한다. <code>GameFramework</code>는 엔진 헤더 폴더(<code>#include &quot;GameFramework/Character.h&quot;</code>)와 ModularGameplay의 <code>UGameFrameworkComponent</code>와 섞인다. <code>GameModule</code>은 프로젝트의 주 게임 모듈을 뜻하는 엔진 용어이고, <code>Public</code>은 모듈 폴더와 <code>Build.cs</code>의 용어다. <code>Game</code>과 <code>Common</code>으로 시작하는 엔진 모듈도 많다. 예를 들어 <code>Common</code>을 접두사로 쓰면 <code>UCCLUIActionRouter</code>가 CommonUI의 <code>UCommonUIActionRouterBase</code>와 거의 같은 <code>UCommonUIActionRouter</code>가 된다. 접두사 뒤의 시스템 부분에는 일반 단어를 써도 된다.</p>
 <p>2026-10-11 UE 5.8.3 소스에서 <code>KSI</code>의 이름 충돌을 확인했다. 엔진의 모듈 규칙 파일 이름 2,549개와 플러그인 이름 895개 중 <code>KSI</code>로 시작하는 이름은 없었다. 엔진의 C++·C# 소스에도 <code>KSI</code>로 시작하는 식별자가 없었고, 착수 전 CCL 저장소에도 쓰는 곳이 없었다.</p>
 <p>모듈 이름은 첫 분리 뒤 바꾸지 않는다. 네이티브 타입의 경로 <code>/Script/&lt;Module&gt;</code>을 모듈 이름이 정하기 때문이다 (<code>&lt;Engine&gt;/Source/Runtime/CoreUObject/Private/Misc/PackageName.cpp:2324</code>). 모듈 이름을 바꾸면 그 모듈의 모든 타입에 리다이렉트가 다시 필요하다.</p>

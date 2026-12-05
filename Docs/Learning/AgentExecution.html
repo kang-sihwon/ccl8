@@ -51,7 +51,7 @@
 </code></pre>
 <p>이동만 멈추면 예약이 남을 수 있다. <code>AbortIntent</code>로 실행 의도를 정리하고 StateTree 로직과 이동을 멈춘 뒤 Controller의 소유를 해제한다.</p>
 <h2 id="5-표현과-삶을-분리한-이유">5. 표현과 삶을 분리한 이유</h2>
-<p>결정 18은 개인의 삶과 Actor/Mass 표현의 분리를 요구했다. 코드에서 분석하면, 값 기록을 정본으로 두면 화면에 없던 동안의 자원·기억을 새 Actor에 연결할 수 있다.</p>
+<p><a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>(Agent의 자원·경험 누적)은 개인의 삶과 Actor/Mass 표현의 분리를 요구했다. 코드에서 분석하면, 값 기록을 정본으로 두면 화면에 없던 동안의 자원·기억을 새 Actor에 연결할 수 있다.</p>
 <p>반대로 포인터를 개인의 ID로 쓰면 Actor 파괴 후 같은 사람임을 판단하기 어렵다. 현재 구현은 영구 ID와 기록 Handle·Lease, 표현 객체를 구분한다.</p>
 <h2 id="6-현재-mass-진입과-반환">6. 현재 Mass 진입과 반환</h2>
 <p>Mass 진입은 Store의 Agent를 찾고 쓰기 실행권을 얻은 뒤 Entity를 만든다.</p>

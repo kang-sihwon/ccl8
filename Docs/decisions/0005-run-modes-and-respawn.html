@@ -19,7 +19,7 @@ refines: [3]
 <h3 id="배경">배경</h3>
 <p>사용자는 평소 작업은 Standalone에서 수행하고 서버 테스트는 Dedicated Server와 Listen Server에서 진행한다고 지정했다. 사망 처리는 사망한 플레이어만 개별 재스폰하는 안으로 구현하도록 지시했다.</p>
 <h3 id="결정">결정</h3>
-<p>기본 흐름은 Standalone, Dedicated Server와 Listen Server에서 동작하도록 구현한다. 사망한 플레이어는 재도전 입력으로 시작 지점에 새 캐릭터를 생성하며 다른 플레이어의 진행은 유지한다. 결정 3의 초기 실행 계획을 이 방식으로 구체화한다. 최종 접속 인원과 협동·대전 규칙은 아직 미정이다.</p>
+<p>기본 흐름은 Standalone, Dedicated Server와 Listen Server에서 동작하도록 구현한다. 사망한 플레이어는 재도전 입력으로 시작 지점에 새 캐릭터를 생성하며 다른 플레이어의 진행은 유지한다. <a href="0003-multiplayer-first-order.html">결정 3</a>(멀티플레이 구현과 제작 순서)의 초기 실행 계획을 이 방식으로 구체화한다. 최종 접속 인원과 협동·대전 규칙은 아직 미정이다.</p>
 <p>사망과 캐릭터 생성은 서버가 결정한다. 서버가 없는 Standalone에서도 같은 권위 경로를 사용한다. 상세 설계와 검증 상태는 <a href="../MultiplayerFoundation.html">MultiplayerFoundation</a>이 소유한다.</p>
 <h3 id="트레이드오프">트레이드오프</h3>
 <p>Standalone은 평소 반복 작업을 단순하게 하지만 복제와 원격 입력 문제를 드러내지 못한다. 두 서버 형태에서 별도 검증이 필요하다. 개별 재스폰은 생존자의 조작을 유지하지만 파티 전체 재시작이나 동료 부활 규칙은 포함하지 않는다.</p>

@@ -6,7 +6,7 @@
 <h1 id="framework-단계-3">Framework 단계 3</h1>
 <p>상위 문서는 <a href="../FrameworkPlan.html">FrameworkPlan</a>이다.</p>
 <h2 id="단계-3-구현과-검증">단계 3 구현과 검증</h2>
-<p>2026-10-12 <code>KSICombat</code> 분리와 AbilitySystem·Actions 정리를 완료했다. <a href="../decisions/0025-shared-combat-split.html">결정 25</a>의 경계를 적용했으며 기준 커밋은 <code>dbdd174dcdae6019918ae2dfb1c4c64c9d732eab</code>이다. 공용 판정은 특정 캐릭터·인벤토리·Agent를 요구하지 않는다. 피해·팀·스태미나·가드·패링과 무기·탄약은 CCL이 연결한다.</p>
+<p>2026-10-12 <code>KSICombat</code> 분리와 AbilitySystem·Actions 정리를 완료했다. <a href="../decisions/0025-shared-combat-split.html">결정 25</a>(공용 전투와 게임 정책의 분리)의 경계를 적용했으며 기준 커밋은 <code>dbdd174dcdae6019918ae2dfb1c4c64c9d732eab</code>이다. 공용 판정은 특정 캐릭터·인벤토리·Agent를 요구하지 않는다. 피해·팀·스태미나·가드·패링과 무기·탄약은 CCL이 연결한다.</p>
 <h3 id="책임수명과-의존">책임·수명과 의존</h3>
 <p><code>Source/KSICombat/</code>의 직접 의존은 Core·CoreUObject·Engine·GameplayAbilities·GameplayTags·GameplayTasks다. 다른 KSI 모듈, CCL, Mass·StateTree와 <code>/Game/</code> 에셋 경로를 참조하지 않는다. CCL과 제작 모듈 CCLEditor는 KSICombat을 직접 의존한다. 정의 에셋과 게임 정책의 소유자는 CCL이다.</p>
 <table>

@@ -25,23 +25,23 @@
 </tbody>
 </table>
 <h2 id="파일-경계와-실행-범위">파일 경계와 실행 범위</h2>
-<p>AI는 <a href="Direction.html">Direction</a>의 합의된 제작 범위에서 <code>Source/</code>, <code>Config/</code>, <code>Build.cs</code>, <code>Target.cs</code>, <code>.uproject</code>와 에셋을 작성·수정하고 검증한다. 매 파일의 재승인은 받지 않는다. 근거는 <a href="decisions/0002-ai-led-production.html">결정 2</a>다. 리뷰만 요청한 작업은 리뷰로 끝낸다.</p>
+<p>AI는 <a href="Direction.html">Direction</a>의 합의된 제작 범위에서 <code>Source/</code>, <code>Config/</code>, <code>Build.cs</code>, <code>Target.cs</code>, <code>.uproject</code>와 에셋을 작성·수정하고 검증한다. 매 파일의 재승인은 받지 않는다. 근거는 <a href="decisions/0002-ai-led-production.html">결정 2</a>(AI 주도 제작과 사용자 검토)다. 리뷰만 요청한 작업은 리뷰로 끝낸다.</p>
 <p>구현 전에 관련 기획·아트·사양 문서를 읽고 목표, 변경 범위, 검증 기준을 해당 문서에 적는다. 통상적인 구현 선택은 AI가 판단하고 기록한다. 장르·핵심 경험·콘텐츠 범위의 변경, Orbis 원본 수정, 유료 구매, 외부 공개는 사용자의 별도 지시를 따른다.</p>
 <p>기준 환경은 Windows와 UE 5.8.3 소스 빌드다. 실제 엔진 버전은 <code>&lt;Engine&gt;/Build/Build.version</code>에서 확인한다. 엔진 소스는 읽기 전용 참고 자료이고, 경로는 로컬 설정에 둔다(<a href="AgentContextTools.html">AgentContextTools</a>).</p>
 <p>빌드 타깃은 <code>CCL</code>, <code>CCLEditor</code>, <code>CCLServer</code>, <code>CCLClient</code>다. <code>CCLClient</code>는 서버 코드를 뺀 시연용 클라이언트 패키지에만 쓴다(<a href="Packaging.html">Packaging</a>). 분리 모듈의 목록·의존·독립 검사용 최소 프로젝트는 <a href="FrameworkPlan.html">FrameworkPlan</a>이 소유한다. 그 밖의 프로젝트 빌드 타깃은 실행하지 않는다. 엔진 전체 재빌드와 대형 인덱스 생성은 필요성과 비용을 먼저 사용자에게 제시한다.</p>
 <h2 id="코드-관례">코드 관례</h2>
 <ul>
 <li>Epic C++ Coding Standard의 <code>A</code>, <code>U</code>, <code>F</code>, <code>E</code>, <code>I</code> 타입 접두사와 불리언 변수의 <code>b</code> 접두사를 쓴다.</li>
-<li>헤더의 클래스·구조체 불리언 멤버는 <code>uint8 bDead = 0;</code>처럼 <code>uint8</code>로 선언하고 0 또는 1만 저장한다. 근거는 <a href="decisions/0004-header-bool-members.html">결정 4</a>다. 함수 반환값·매개변수와 <code>.cpp</code> 지역 변수는 <code>bool</code>을 쓸 수 있고, 엔진 오버라이드와 외부 인터페이스의 시그니처는 원래 타입을 유지한다.</li>
-<li>코드 주석의 설명은 한국어로 쓴다. 식별자, 엔진 API 이름, 영어가 더 정확한 용어는 영어로 쓰고, 클래스·인터페이스처럼 한국어로 써도 뜻이 같은 용어는 한국어로 쓸 수 있다. 새로 쓰거나 고치는 주석에만 적용하고 기존 주석을 일괄 번역하지 않는다. 식별자와 커밋 메시지는 영어다. 근거는 <a href="decisions/0071-code-comment-language.html">결정 71</a>이다.</li>
-<li><code>auto</code>는 람다를 담는 변수, 반복자, 이름이 긴 템플릿 타입, <code>Cast&lt;T&gt;</code>·<code>FindFragment&lt;T&gt;</code>처럼 오른쪽에 타입이 드러나는 결과에만 쓴다. 그 밖의 지역 변수는 타입을 적는다. 바꾸는 줄에만 적용하며 검사기는 보지 않으므로 리뷰가 확인한다. 근거는 <a href="decisions/0072-auto-usage.html">결정 72</a>다.</li>
+<li>헤더의 클래스·구조체 불리언 멤버는 <code>uint8 bDead = 0;</code>처럼 <code>uint8</code>로 선언하고 0 또는 1만 저장한다. 근거는 <a href="decisions/0004-header-bool-members.html">결정 4</a>(헤더의 불리언 멤버 타입)다. 함수 반환값·매개변수와 <code>.cpp</code> 지역 변수는 <code>bool</code>을 쓸 수 있고, 엔진 오버라이드와 외부 인터페이스의 시그니처는 원래 타입을 유지한다.</li>
+<li>코드 주석의 설명은 한국어로 쓴다. 식별자, 엔진 API 이름, 영어가 더 정확한 용어는 영어로 쓰고, 클래스·인터페이스처럼 한국어로 써도 뜻이 같은 용어는 한국어로 쓸 수 있다. 새로 쓰거나 고치는 주석에만 적용하고 기존 주석을 일괄 번역하지 않는다. 식별자와 커밋 메시지는 영어다. 근거는 <a href="decisions/0071-code-comment-language.html">결정 71</a>(코드 주석 언어)이다.</li>
+<li><code>auto</code>는 람다를 담는 변수, 반복자, 이름이 긴 템플릿 타입, <code>Cast&lt;T&gt;</code>·<code>FindFragment&lt;T&gt;</code>처럼 오른쪽에 타입이 드러나는 결과에만 쓴다. 그 밖의 지역 변수는 타입을 적는다. 바꾸는 줄에만 적용하며 검사기는 보지 않으므로 리뷰가 확인한다. 근거는 <a href="decisions/0072-auto-usage.html">결정 72</a>(`auto` 사용 범위)다.</li>
 <li>UE의 문자열·컨테이너·오브젝트 참조 타입을 쓴다. 리플렉션과 에디터 노출은 필요한 범위에만 붙인다.</li>
 <li>전방 선언과 직접 필요한 헤더만 include한다. 모듈 의존은 해당 <code>Build.cs</code>에 적는다.</li>
 <li>책임, 수명, 상태 소유자, 네트워크 권위를 설계에서 설명한다. 멀티플레이 범위와 미정 요구는 <a href="GameDesign.html">GameDesign</a>을 따른다.</li>
 <li>폴더·모듈·성능 목표는 요구사항이 정해진 뒤 고른다.</li>
 </ul>
 <h2 id="코드-작업-완료-검증">코드 작업 완료 검증</h2>
-<p>코드 작업을 마칠 때 최종 변경 상태에서 다음을 순서대로 실행한다. 근거는 <a href="decisions/0012-generate-and-build-after-code.html">결정 12</a>와 <a href="decisions/0029-repository-rule-check-on-completion.html">결정 29</a>다. 문서만 바꾼 작업에는 적용하지 않는다.</p>
+<p>코드 작업을 마칠 때 최종 변경 상태에서 다음을 순서대로 실행한다. 근거는 <a href="decisions/0012-generate-and-build-after-code.html">결정 12</a>(코드 작업 후 프로젝트 파일 생성과 빌드)와 <a href="decisions/0029-repository-rule-check-on-completion.html">결정 29</a>다. 문서만 바꾼 작업에는 적용하지 않는다.</p>
 <ol>
 <li>사용 중인 엔진의 <code>GenerateProjectFiles.bat</code>을 <code>CCL.uproject</code> 대상으로 실행한다. 새 파일이 없어도 실행한다.</li>
 <li>생성에 성공하면 <code>CCLEditor Win64 Development</code>를 빌드한다. 다른 타깃·플랫폼이 작업 대상이면 그 구성도 빌드한다.</li>

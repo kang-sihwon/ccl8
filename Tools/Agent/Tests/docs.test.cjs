@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { anchors, htmlAnchors, slug, checkRepository, main } = require('../docs.cjs');
+const { anchors, htmlAnchors, slug, decisionMentions, checkRepository, main } = require('../docs.cjs');
 
 function repository(t, files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ccl8-docs-'));
@@ -137,4 +137,20 @@ test('the command exits by outcome and rejects unknown modes', t => {
   } finally {
     process.stderr.write = stderr;
   }
+});
+
+test('the first unlinked decision mention fails in an uncommitted document', t => {
+  const root = repository(t, {
+    'Docs/README.md': '# 지도\n\n[결정](decisions/) [잎](Leaf.html)\n',
+    'Docs/decisions/0001-a.md': '# 결정\n',
+    'Docs/decisions/0002-b.md': '# 결정\n',
+    'Docs/Leaf.html': '<main><p><a href="decisions/0001-a.md">결정 1</a>(요지)과 결정 2, 결정 3개, <code>결정 2</code></p></main>\n',
+  });
+  const found = checkRepository(root).findings.filter(finding => finding.kind === 'decision-ref');
+  assert.deepEqual(found.map(finding => finding.text), ['Docs/Leaf.html:1: first mention of 결정 2 has no link']);
+});
+
+test('decision mentions skip code, units, and know their link', () => {
+  const mentions = decisionMentions('a.md', '[결정 4](decisions/0004-x.md), 결정 5, `결정 6`, 결정 7개\n');
+  assert.deepEqual(mentions.map(m => [m.number, m.linked]), [[4, true], [5, false]]);
 });

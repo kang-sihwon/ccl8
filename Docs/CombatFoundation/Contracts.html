@@ -101,7 +101,7 @@
 <p>전투는 Agent 기억이나 퀘스트를 직접 호출하지 않는다. 확정된 결과는 대상 Actor의 컴포넌트 중 <code>IKSIHitReceiver</code>를 구현한 것에 전달된다. <code>UCCLAgentComponent</code>가 이 계약으로 피격 기억을 기록한다.</p>
 <p>Instant 효과는 지속 중인 핸들이 없을 수 있으므로 적용 성공은 <code>WasSuccessfullyApplied()</code>로 확인한다. 체력 변경 통지가 사망을 연결하고 AttributeSet은 구체적인 캐릭터를 참조하지 않는다. 월드 위험의 <code>TakeDamage</code>는 GAS 체력 효과를 한 번 적용하고 관찰한 체력 감소량을 반환한다.</p>
 <h2 id="구조-계약">구조 계약</h2>
-<p>2026-10-11 전체 소스 검토의 지적으로 전투 기반과 콘텐츠의 경계를 다시 나눴다. 원칙은 <a href="../decisions/0009-genre-independent-base-systems.html">결정 9</a>의 공통 계약·콘텐츠 분리다.</p>
+<p>2026-10-11 전체 소스 검토의 지적으로 전투 기반과 콘텐츠의 경계를 다시 나눴다. 원칙은 <a href="../decisions/0009-genre-independent-base-systems.html">결정 9</a>(장르에 독립적인 베이스 시스템)의 공통 계약·콘텐츠 분리다.</p>
 <table>
 <thead>
 <tr>

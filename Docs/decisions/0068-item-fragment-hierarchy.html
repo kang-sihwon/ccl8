@@ -46,7 +46,7 @@ supersedes_part: [16]
 </tbody>
 </table>
 <ul>
-<li><a href="0016-tagged-slots-and-attachments.html">결정 16</a>이 Weapon에 둔 한손·양손 사용 방식(<code>HandUsage</code>)을 HandEquipment로 옮긴다. 방패도 손을 점유하기 때문이다. 값은 OneHanded와 TwoHanded만 두고, 한손 무기를 양손으로 잡는 전환은 나중에 넣는다.</li>
+<li><a href="0016-tagged-slots-and-attachments.html">결정 16</a>(장비 슬롯과 부착 위치의 태그 설정)이 Weapon에 둔 한손·양손 사용 방식(<code>HandUsage</code>)을 HandEquipment로 옮긴다. 방패도 손을 점유하기 때문이다. 값은 OneHanded와 TwoHanded만 두고, 한손 무기를 양손으로 잡는 전환은 나중에 넣는다.</li>
 <li>Display, Stack, Combat, Consumable Fragment는 만들지 않는다. 이름·아이콘·최대 중첩 수는 정의 필드다. HarvestTool은 채집 루프를 설계할 때까지 만들지 않는다.</li>
 <li><code>MaxStackCount</code>는 한 칸의 최대 개수인 정의 값이다. 실제 개수는 인스턴스의 <code>Quantity</code>다. 장비는 기본값 1을 쓰고 소모품과 재료는 높여 설정한다. Usable은 한 번 쓸 때 <code>Quantity</code>를 1 줄이며 별도 사용 횟수를 두지 않는다.</li>
 <li>각 Fragment는 자기 검증(<code>Validate</code>)과 인스턴스 상태 타입을 선언한다. 정의 클래스는 Fragment 종류를 직접 알지 않는다.</li>

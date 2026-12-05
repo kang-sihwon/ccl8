@@ -25,7 +25,7 @@
 </tbody>
 </table>
 <p>현재 기준 <code>d4888b0</code>은 2026-10-31의 <code>main</code>이며 로컬 원격 추적과 같았다. 원격 서버를 새로 조회한 결과는 아니다. Agent 저장 기반은 2026-10-12에 <code>Source/KSIAgent/</code>로 옮겨져(<a href="../FrameworkPlan/Stage4.html#코드-위치의-전후-비교">Framework 파일 이동표</a>) <code>FCCLAgentStore</code>, <code>FCCLAgentHandle</code>, <code>FCCLAgentLease</code>, <code>FCCLAgentRecord</code>, <code>FCCLFeatureRegistry</code>는 현재 <code>FKSI*</code>다. 발췌의 출처에는 커밋과 함수 이름을 적었고 상대 링크는 현재 체크아웃을 연다.</p>
-<p><code>6867271</code>이 선택적 Feature·Store·스냅샷의 최초 구현이다. 이전에는 이 지속 Agent 기반이 없었다. 이후 생활 실행과 Mass 연결이 추가됐으며 공통 쓰기 계약은 유지됐다. 정본은 결정 18과 <a href="../AgentFoundation.html">AgentFoundation</a>이다.</p>
+<p><code>6867271</code>이 선택적 Feature·Store·스냅샷의 최초 구현이다. 이전에는 이 지속 Agent 기반이 없었다. 이후 생활 실행과 Mass 연결이 추가됐으며 공통 쓰기 계약은 유지됐다. 정본은 <a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>과 <a href="../AgentFoundation.html">AgentFoundation</a>이다.</p>
 <h2 id="2-actor가-사라진-뒤의-개인">2. Actor가 사라진 뒤의 개인</h2>
 <p>주민 Actor가 언로드돼도 부채·기억·목표가 사라져서는 안 된다. 동시에 화면에 있는 Actor와 먼 지역 간략 실행기가 같은 시간을 두 번 진행하면 안 된다.</p>
 <p>따라서 개인의 정체성과 현재 실행 객체를 나누고, 현재 상태를 바꿀 권한을 하나만 발급해야 한다. 이 실행권은 디스크 잠금이나 멀티스레드 mutex와는 다르다.</p>

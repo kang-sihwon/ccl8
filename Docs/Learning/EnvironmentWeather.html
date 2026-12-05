@@ -8,7 +8,7 @@
 <h2 id="비교-기준과-변경-이유">비교 기준과 변경 이유</h2>
 <p>범위는 자연환경 6단계이다. 비교 기준은 <code>a817082</code>의 수동 표면 입력과 <code>c8816e7</code>에 커밋된 자연 날씨이며 전체 해시와 브랜치 관계는 <a href="EnvironmentEvidence.html">비교 근거</a>에 있다. 이 장이 처음 쓰였을 때 인용한 미커밋 작업 트리(<code>WT-2026-10-10</code>)는 <code>c8816e7</code>에 커밋됐다. 현재 기준은 2026-10-31의 <code>main</code>인 <code>d4888b0</code>이다. 코드가 <code>Source/KSI*/</code> 모듈로 옮겨진 위치는 <a href="../FrameworkPlan/Stage4.html#코드-위치의-전후-비교">Framework 파일 이동표</a>를 따른다.</p>
 <p><code>5a640bf</code>와 <code>a5c79b0</code>는 날씨 구현·표현의 검증을 기록한 문서 커밋이다. 그 해시에 날씨 신규 소스까지 들어 있다고 가정하지 않는다. 비교한 소스는 처음에는 미커밋 <code>WT-2026-10-10</code>이었고 <code>c8816e7</code>에 커밋됐으며, 아래 발췌는 <code>d4888b0</code>에서 다시 대조했다. 당시 파일 해시는 <a href="EnvironmentEvidence.html">비교 근거</a>에 남아 있다.</p>
-<p>처음 물 실험은 비·기온을 지정해 보존을 확인하면 충분했다. <a href="../decisions/0019-natural-environment-and-labs.html">결정 19</a>는 일조·계절·날씨의 연결을 요구했고 <a href="../EnvironmentPlan/Weather.html#계산-계약">날씨 계산 계약</a>은 지역 기후와 지속 대기 상태를 기존 표면에 붙이기로 했다. 당시 기록된 이유와 여기서 계산한 예시를 구분한다.</p>
+<p>처음 물 실험은 비·기온을 지정해 보존을 확인하면 충분했다. <a href="../decisions/0019-natural-environment-and-labs.html">결정 19</a>(자연 환경의 상호작용과 기능별 실험장)는 일조·계절·날씨의 연결을 요구했고 <a href="../EnvironmentPlan/Weather.html#계산-계약">날씨 계산 계약</a>은 지역 기후와 지속 대기 상태를 기존 표면에 붙이기로 했다. 당시 기록된 이유와 여기서 계산한 예시를 구분한다.</p>
 <p><code>FKSIClimate</code>는 기준 기온·수분 공급·반응 시간 같은 정의다. <code>FKSIWeatherState</code>는 현재 기온·수증기·구름 같은 변하는 값이다. <code>Forcing</code>은 물·눈 계산에 넘기는 외부 입력이다. 정의, 상태, 소비자 입력을 구분하면 강제 실험과 자연 진행을 같은 표면 모델에 연결할 수 있다.</p>
 <h2 id="이전-수동-입력과-모드-전환">이전 수동 입력과 모드 전환</h2>
 <p>출처: <code>a817082</code>, <a href="../../Source/KSIEnvironment/Private/KSISurfaceSimulation.cpp">CCLSurfaceSimulation.cpp</a>, <code>bool FCCLSurfaceSimulation::ChangeForcing</code>. 실제 코드의 연속 발췌이며 들여쓰기만 정리했다.</p>

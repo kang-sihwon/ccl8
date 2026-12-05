@@ -100,5 +100,5 @@
 </code></pre>
 <p>콘텐츠 규칙은 <code>UCCLExpeditionComponent</code>가 판단하고, 금화·구매 실행은 <code>UCCLAccountComponent</code>에 맡긴다. <code>Talk</code>는 원정 승리와 수령 상태를 확인한 뒤 계정에 금화 보상을 요청하고, 성공하면 수령 상태와 훈련 포인트를 갱신한다. <code>Buy</code>는 상호작용과 상품을 확인한 뒤 계정의 <code>Purchase</code>를 호출한다. 서버의 잔액 원본은 <code>FCCLLifeSimulation::Economy</code>에 있고, AccountComponent의 <code>BalanceView</code>는 소유자에게 복제하는 표시 값이다. 근거는 <code>Source/CCL/Campaign/CCLExpeditionComponent.cpp</code>의 <code>Talk</code>·<code>Buy</code>·<code>GetCoins</code>, <code>Source/CCL/Agents/CCLAccountComponent.cpp</code>의 <code>Purchase</code>·<code>Resolve</code>·<code>GetBalance</code>다.</p>
 <p>계정의 구매 경로는 인벤토리 알림을 묶고 물건을 추가한 뒤 경제 거래를 실행한다. 거래가 실패하면 추가 전 인벤토리를 복원하고 성공 알림을 내보내지 않는다. 금화·재고·거래 원장의 검증과 확정은 경제 실행이 맡는다. 그래서 인벤토리는 마을의 가격이나 퀘스트 조건을 모른 채 물건을 보관한다.</p>
-<p>보관·성장 공통 컴포넌트에는 상점·퀘스트 조건을 넣지 않는다(<a href="decisions/0009-genre-independent-base-systems.html">결정 9</a>). 범용 퀘스트 그래프 대신 단일 원정 상태를 쓰면 구현·저장 검증 범위가 줄어든다. 퀘스트를 여럿 만들 때 정의 에셋과 개별 상태로 나눈다.</p>
+<p>보관·성장 공통 컴포넌트에는 상점·퀘스트 조건을 넣지 않는다(<a href="decisions/0009-genre-independent-base-systems.html">결정 9</a>: 장르에 독립적인 베이스 시스템). 범용 퀘스트 그래프 대신 단일 원정 상태를 쓰면 구현·저장 검증 범위가 줄어든다. 퀘스트를 여럿 만들 때 정의 에셋과 개별 상태로 나눈다.</p>
 </main></body></html>

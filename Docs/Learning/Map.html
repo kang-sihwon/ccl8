@@ -37,7 +37,7 @@
 </tbody>
 </table>
 <p>현재 기준 <code>d4888b0</code>은 2026-10-31의 <code>main</code>이며 로컬 원격 추적과 같았다. 원격 서버를 새로 조회한 결과는 아니다. <code>996bf49</code>가 지도 자료 수집을 <code>Source/CCL/Map/</code>의 <code>CCLMap*</code>에서 <code>Source/KSIMap/</code>의 <code>KSIMap*</code>으로 옮겼다. 이전 발췌는 <code>0931fbf</code> 시점의 <code>CCL*</code> 이름 그대로 두고, 현재 발췌는 <code>d4888b0</code>의 <code>KSI*</code> 이름이다. 두 코드는 접두사만 다르다. 상대 링크는 현재 체크아웃을 연다.</p>
-<p>이전 기준에는 지도 시스템(<code>Source/CCL/Map/CCLMapSystem.cpp</code>)과 화면(<code>UI/CCLMapScreen.cpp</code>)이 없었다. 지도 시스템은 지금 <code>Source/KSIMap/Private/KSIMapSystem.cpp</code>에 있고 화면은 CCL에 남아 있다. <code>0931fbf</code>의 최초 도입을 현재 기준과 대조한다. 요구·기존 확인은 결정 18과 <a href="../AgentFoundation/Verification.html#직접-확인">AgentFoundation</a>에 있다.</p>
+<p>이전 기준에는 지도 시스템(<code>Source/CCL/Map/CCLMapSystem.cpp</code>)과 화면(<code>UI/CCLMapScreen.cpp</code>)이 없었다. 지도 시스템은 지금 <code>Source/KSIMap/Private/KSIMapSystem.cpp</code>에 있고 화면은 CCL에 남아 있다. <code>0931fbf</code>의 최초 도입을 현재 기준과 대조한다. 요구·기존 확인은 <a href="../decisions/0018-agent-lives-from-resources.html">결정 18</a>과 <a href="../AgentFoundation/Verification.html#직접-확인">AgentFoundation</a>에 있다.</p>
 <h2 id="2-해결할-문제">2. 해결할 문제</h2>
 <p>전체 지도를 열었다는 이유로 먼 적의 위치나 주민의 숨은 목적까지 나타나면 정보 공개 규칙이 깨진다. 미니맵에서 보이지 않는 적이 전체 지도에만 보이는 불일치도 피해야 한다.</p>
 <p>현재는 공개 지형과 관찰자별 마커를 나눈다. 다만 표시 필터는 클라이언트에 이미 전달된 Actor 정보를 서버 수준에서 숨기는 보안 장치는 아니다. 네트워크 관련성·복제 공개 범위는 별도 계약이다.</p>
