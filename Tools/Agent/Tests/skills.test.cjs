@@ -43,6 +43,17 @@ test('missing trigger, missing path and a mirror-only skill are errors', t => {
   assert.ok(messages.some(message => /exists only here/.test(message)));
 });
 
+test('files under an upstream folder keep their links unchecked', t => {
+  const files = {
+    'alpha/SKILL.md': valid,
+    'alpha/references/notes.md': 'notes',
+    'alpha/references/pack/upstream/rules.md': 'See `references/absent.md` and [x](missing.md).',
+  };
+  const root = repository(t, Object.fromEntries(Object.entries(files).flatMap(([file, text]) =>
+    [[`.agents/skills/${file}`, text], [`.claude/skills/${file}`, text]])));
+  assert.deepEqual(checkRepository(root), []);
+});
+
 test('a changed mirror file is reported against the canonical tree', t => {
   const root = repository(t, {
     '.agents/skills/alpha/SKILL.md': valid,

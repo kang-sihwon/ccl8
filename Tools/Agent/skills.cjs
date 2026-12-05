@@ -23,6 +23,8 @@ const SKILL_REF = /`([a-z][a-z0-9]*(?:-[a-z0-9]+)+)`/g;
 const CODE_PATH_REF = /`((?:\.\.?\/|references\/|examples\/|agents\/|features\/)[^`\s]*(?:\.\w+|\/))`/g;
 const LINK_REF = /\]\(([^)\s#]+)(?:#[^)]*)?\)/g;
 const INLINE_CODE = /`[^`]*`/g;
+// Third-party files copied byte for byte keep their upstream links, so path checks skip any upstream/ folder.
+const UPSTREAM_DIR = /(^|\/)upstream\//;
 
 function stripFences(text) {
   let fence = null;
@@ -113,7 +115,7 @@ function lintSkill(skillDir, knownSkills) {
 
   const lines = stripFences(text);
   if (lines.length > MAX_SKILL_LINES && !TOOL_MANAGED.has(name)) report('warn', `SKILL.md has ${lines.length} lines, budget ${MAX_SKILL_LINES}`);
-  const docs = [file, ...listFiles(skillDir).filter(rel => rel.endsWith('.md') && rel !== 'SKILL.md').map(rel => path.join(skillDir, rel))];
+  const docs = [file, ...listFiles(skillDir).filter(rel => rel.endsWith('.md') && rel !== 'SKILL.md' && !UPSTREAM_DIR.test(rel)).map(rel => path.join(skillDir, rel))];
   for (const doc of docs) {
     const docLines = doc === file ? lines : stripFences(fs.readFileSync(doc, 'utf8'));
     docLines.forEach((line, index) => {
