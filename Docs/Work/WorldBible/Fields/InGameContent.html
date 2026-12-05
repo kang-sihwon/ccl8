@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+summary: "인게임 시스템 작업(W1~W10)의 위치와, 소설 뒤에 하는 시작 지역 정밀층·게임 퀘스트를 다룬다. 시스템의 큰 결정과 작업 표는 InGameParallel이 소유한다. 플레이어는 모든 갈래를 배우고 큰 스킬 트리로 시작한다"
+depends_on:
+  - ref: "../../InGameParallel.html#작업-후보"
+    uses: "W1~W10의 범위와 필요한 큰 결정"
+  - ref: "Novel.html#원고"
+    uses: "게임 시점(소설 주인공, 같은 시대 다른 인물, 소설 이후)"
+  - ref: "Geography.html#대륙-배치"
+    uses: "시작 지역의 위치"
+owner: "주 줄"
+status: "draft"
+last_reviewed: 2026-12-05
+pending_reviews: []
+---
+-->
+<title>분야: 인게임 콘텐츠</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="분야-ingamecontent">인게임 콘텐츠</h1>
+<p>상위 문서는 <a href="../Fields.html">세계관 분야 트리</a>다. 상위 의존은 이 파일 머리말의 <code>depends_on</code>이 소유하고, 상위 결론이 바뀌었을 때의 재검토 절차는 ccl8-docs의 "문서 트리" 항목(doc-tree)을 따른다. 행의 앵커(<code>#…</code>)는 다른 문서가 가리키므로 바꾸려면 가리키는 문서도 함께 고친다.</p>
+<h2 id="범위">범위</h2>
+<ul>
+<li><strong>다룸:</strong> 인게임 시스템 작업의 분리 상태, 시작 지역 정밀층, 게임 퀘스트·동료·짧은 대사</li>
+<li><strong>다루지 않음:</strong> 시스템 사양(소유 사양서), 큰 결정 표(InGameParallel)</li>
+<li><strong>관련 문서:</strong> <a href="../../InGameParallel.html">InGameParallel</a>, <a href="../../../GameDesign.html">GameDesign</a></li>
+</ul>
+<h2 id="세부-분야">세부 분야</h2>
+<p>분리 칸: [지금]은 바로 다른 세션으로 뗄 수 있고, [조건]은 "나눌 조건"이 채워지면 뗄 수 있고, [주 줄]은 결정이나 합치는 일이라 주 줄에서 한다. "정함"은 이미 정한 행이다. 결론은 결정 87 전까지 모두 후보다.</p>
+<table>
+<thead><tr><th>세부 분야</th><th>현재 결론</th><th>분리</th><th>나눌 조건</th><th>근거</th><th>담당</th></tr></thead>
+<tbody>
+<tr id="인게임-시스템"><td>인게임 시스템(W1~W10)</td><td><a href="../../InGameParallel.html#권장-진행">InGameParallel 권장 진행</a>을 따른다. W1·W10 설계와 W3 구현은 지금 시작할 수 있고, 구현은 한 번에 한 세션만 한다</td><td>[지금]</td><td>W4·W6·W8은 묶음 B 뒤, W5·W9는 묶음 C 뒤</td><td>B1~B16</td><td>주 줄</td></tr>
+<tr id="시작-지역-정밀층"><td>시작 지역 정밀층</td><td>미정. 옛 벨레스·이그니스는 빠졌다</td><td>[조건]</td><td>소설 뒤 게임 시점이 정해지면 지역마다 세션으로 뗀다(character-creator)</td><td>P12</td><td>주 줄</td></tr>
+<tr id="게임-퀘스트"><td>게임 퀘스트</td><td>미정</td><td>[조건]</td><td>시작 지역 정밀층 뒤에 퀘스트 줄마다 세션으로 뗀다(quest-designer)</td><td>P13</td><td>주 줄</td></tr>
+</tbody>
+</table>
+<h2 id="하위-문서">하위 문서</h2>
+<p>아직 없다. 행 하나가 커져 다른 세션이 맡는 편이 낫고 나눌 조건이 채워지면 <code>InGameContent/</code> 폴더에 하위 문서로 뗀다. 나중에 뗄 행: 시작 지역 정밀층, 게임 퀘스트.</p>
+</main></body></html>

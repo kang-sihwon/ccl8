@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+---
+summary: "장마다 붙는 시뮬레이션 절(NPC 일과, 경제, 법·치안, 평판, 소유, 생태, 정보 전파, 인구, 상속, 제작)과 사회 시뮬레이션 설계(W4)를 다룬다. 코드 구조는 다루지 않는다. NPC 성격 변동과 메인 스토리 보호는 결정 82로 정했다"
+depends_on:
+  - ref: "Polities.html#법과-치안"
+    uses: "법·치안·현상금 규칙"
+  - ref: "Polities.html#화폐와-교역"
+    uses: "경제 흐름"
+  - ref: "Culture.html#정보-매체"
+    uses: "소문·정보 전파"
+  - ref: "Creatures.html#서식과-분포"
+    uses: "생태 동역학"
+  - ref: "../../InGameParallel.html#작업-후보"
+    uses: "W4 범위와 필요한 큰 결정"
+owner: "주 줄"
+status: "draft"
+last_reviewed: 2026-12-05
+pending_reviews: []
+---
+-->
+<title>분야: 시뮬레이션 기반</title>
+<style>body{font-family:system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;line-height:1.6}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem;vertical-align:top}code{background:#f2f2f2;padding:0 .2rem}</style>
+</head><body><main>
+<h1 id="분야-simulation">시뮬레이션 기반</h1>
+<p>상위 문서는 <a href="../Fields.html">세계관 분야 트리</a>다. 상위 의존은 이 파일 머리말의 <code>depends_on</code>이 소유하고, 상위 결론이 바뀌었을 때의 재검토 절차는 ccl8-docs의 "문서 트리" 항목(doc-tree)을 따른다. 행의 앵커(<code>#…</code>)는 다른 문서가 가리키므로 바꾸려면 가리키는 문서도 함께 고친다.</p>
+<h2 id="범위">범위</h2>
+<ul>
+<li><strong>다룸:</strong> 각 장의 시뮬레이션 절, W4 사회 시뮬레이션 설계</li>
+<li><strong>다루지 않음:</strong> 코드 구조(ccl8-design), 플레이어 보상·전투(game-designer-assistant)</li>
+<li><strong>관련 문서:</strong> 정본 장 <a href="../../../Narrative/World/Simulation.html">Simulation</a></li>
+</ul>
+<h2 id="세부-분야">세부 분야</h2>
+<p>분리 칸: [지금]은 바로 다른 세션으로 뗄 수 있고, [조건]은 "나눌 조건"이 채워지면 뗄 수 있고, [주 줄]은 결정이나 합치는 일이라 주 줄에서 한다. "정함"은 이미 정한 행이다. 결론은 결정 87 전까지 모두 후보다.</p>
+<table>
+<thead><tr><th>세부 분야</th><th>현재 결론</th><th>분리</th><th>나눌 조건</th><th>근거</th><th>담당</th></tr></thead>
+<tbody>
+<tr id="성격-변동"><td>NPC 성격 변동과 메인 스토리 보호</td><td>정함(<a href="../../../decisions/0082-npc-trait-drift-and-main-story-protection.html">결정 82</a>)</td><td>정함</td><td>없음</td><td>결정 82</td><td>주 줄</td></tr>
+<tr id="장별-시뮬레이션"><td>장별 시뮬레이션 절</td><td>미정</td><td>[조건]</td><td>따로 떼지 않는다. 각 장의 초안 세션이 함께 채운다</td><td>PSIM</td><td>주 줄</td></tr>
+<tr id="사회-시뮬레이션-설계"><td>사회 시뮬레이션 설계(W4)</td><td>미정</td><td>[조건]</td><td>묶음 B가 끝나면 설계 세션으로 뗀다(simulation-designer)</td><td>W4</td><td>주 줄</td></tr>
+</tbody>
+</table>
+<h2 id="하위-문서">하위 문서</h2>
+<p>아직 없다. 행 하나가 커져 다른 세션이 맡는 편이 낫고 나눌 조건이 채워지면 <code>Simulation/</code> 폴더에 하위 문서로 뗀다. 나중에 뗄 행: 장별 시뮬레이션 절, 사회 시뮬레이션 설계(W4).</p>
+</main></body></html>
