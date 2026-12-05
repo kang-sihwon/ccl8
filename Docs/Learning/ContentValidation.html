@@ -42,7 +42,7 @@
 <p>무기 클래스가 있어도 공격 정의·AbilitySet·부착 자료가 연결되지 않으면 의도한 무기로 작동하지 않는다. 에디터에서는 찾던 에셋이 패키지에 없을 수도 있다.</p>
 <p>따라서 코드 존재, 에셋 생성, 컴파일, 자동 검사, 실제 화면과 패키지 실행을 서로 다른 증거로 남긴다. 한 단계 성공으로 다른 단계까지 통과 처리하지 않는다.</p>
 <h2 id="3-에디터-전용-코드와-패키지">3. 에디터 전용 코드와 패키지</h2>
-<p><code>WITH_EDITOR</code>는 에디터 코드 포함 여부를 가르는 컴파일 조건이다. 이 장의 제작 도구는 처음에는 런타임 모듈 <code>CCL</code> 안에 있어서 함수 선언이 게임 빌드에도 남고 내부 에디터 코드만 제외됐다. 지금은 <code>CCLEditor</code> 모듈에 있고 함수 안에도 <code>WITH_EDITOR</code> 가드가 남아 있다. <code>CCL.uproject</code>는 이 모듈을 <code>Editor</code> 종류로 선언하고, 모듈이 <code>CCL</code>을 참조하므로 게임 빌드에는 들어가지 않는다.</p>
+<p><code>WITH_EDITOR</code>는 에디터 코드 포함 여부를 가르는 컴파일 조건이다. 이 장의 제작 도구는 처음에는 런타임 모듈 <code>CCL</code> 안에 있어서 함수 선언이 게임 빌드에도 남고 내부 에디터 코드만 제외됐다. 지금은 <code>CCLEditor</code> 모듈에 있고 함수 안에도 <code>WITH_EDITOR</code> 가드가 남아 있다. <code>CCL.uproject</code>는 이 모듈을 <code>Editor</code> 종류로 선언하므로 게임 빌드에는 들어가지 않는다(<code>CCL.uproject:23-24</code>).</p>
 <p><code>UPackage</code>는 저장되는 에셋의 패키지다. <code>NewObject</code>로 객체를 만들고 AssetRegistry에 등록한 뒤 <code>UPackage::SavePackage</code>로 디스크에 저장하는 단계는 서로 다르다. <code>MarkPackageDirty</code>만 호출하면 저장 완료가 아니다.</p>
 <p>Commandlet은 에디터의 배치 작업 실행 경로다. 테스트에서 사용하는 <code>-NullRHI</code>는 렌더링 없이 실행하기 위한 옵션이므로 화면 품질의 증거가 될 수 없다. 패키징의 Cook은 에셋을 대상 플랫폼 실행에 맞게 준비하는 단계다. 이 구분은 UE4에도 존재했으며 현재 스크립트와 API 사용은 이 프로젝트의 UE5 기준이다.</p>
 <h2 id="4-이전의-전투-월드-구성">4. 이전의 전투 월드 구성</h2>

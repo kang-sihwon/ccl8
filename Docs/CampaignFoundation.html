@@ -10,7 +10,7 @@
 <p>플레이어 대 적 전투를 유지하고 월드 진행은 서버가 결정한다. 접속자는 같은 진행 상태를 보고, 각자의 사망·재스폰은 독립적으로 처리한다. 협동·대전의 최종 규칙과 게스트 성장 저장은 이 단계에서 정하지 않았다.</p>
 <p>보스의 첫 버전은 전투 에셋과 애니메이션을 재사용한다. 최종 외형과 패턴 보강은 StudyRoadmap의 단계 5에서 한다. 진행 맵은 이동·전투 검증 맵과 분리하고 World Partition과 Nanite 구성을 따른다(<a href="decisions/0010-prefer-current-ue5-systems.html">결정 10</a>: UE5 신규·현행 시스템 우선).</p>
 <h2 id="구성">구성</h2>
-<p>진행 맵은 <code>Campaign</code>이며 서쪽 마을, 중앙의 일반 적 2명, 동쪽 보스 구역으로 구성한다. 에디터 시작 맵과 서버 기본 맵이 <code>/Game/Maps/Campaign</code>이다.</p>
+<p>진행 맵은 <code>Campaign</code>이었고 서쪽 마을, 중앙의 일반 적 2명, 동쪽 보스 구역으로 구성했다. 맵 리셋 전에는 에디터 시작 맵과 서버 기본 맵이 <code>/Game/Maps/Campaign</code>이었고, 지금은 둘 다 <code>/Game/Level/Empty</code>다(<code>Config/DefaultEngine.ini:8-10</code>).</p>
 <ul>
 <li>일반 적과 보스는 Director가 서버에서 생성하고, 이 맵의 적은 자동 재생성하지 않는다.</li>
 <li>일반 적을 모두 처치한 뒤 보스를 생성하므로 보스를 먼저 공격할 수 없다.</li>
@@ -91,60 +91,50 @@ void NotifyEnemyDefeated(ACCLEnemyCharacter* Enemy);
 <h2 id="검증-상태">검증 상태</h2>
 <p>UE 5.8.3에서 캠페인 기본·콘텐츠·성장·Dedicated를 다시 확인한 결과는 <a href="QA/FullReviewReverification-2026-10-11.html">2026-10-11 재검증 기록</a>이 소유한다. 아래는 2026-10-07 노트북의 UE 5.9.0 기록이다.</p>
 <h3 id="2026-10-07-ue-590">2026-10-07 UE 5.9.0</h3>
-<p>최종 내비게이션 복구 후 다시 검사한 결과다. 경로는 저장소 기준으로 적었다.</p>
+<p>최종 내비게이션 복구 후 다시 검사한 결과다. 당시 근거는 <code>Saved/StageValidation/</code>의 로컬 로그였고, 2026-10-31에 로컬 로그 경로를 문서에서 뺐다.</p>
 <table>
 <thead>
 <tr>
 <th>항목</th>
 <th>상태</th>
-<th>로컬 근거</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>프로젝트 생성·CCLEditor 빌드</td>
 <td>통과</td>
-<td></td>
 </tr>
 <tr>
 <td>World Partition·Nanite 진행 맵 생성</td>
 <td>종료 코드 0</td>
-<td></td>
 </tr>
 <tr>
 <td>Standalone 진행·개별 재스폰</td>
 <td>통과</td>
-<td></td>
 </tr>
 <tr>
 <td>Dedicated와 승리 후 늦은 접속</td>
 <td>통과</td>
-<td></td>
 </tr>
 <tr>
 <td>Listen 원격·호스트, Dedicated 왕복 지연 100ms·손실 2%와 늦은 접속</td>
 <td>통과</td>
-<td></td>
 </tr>
 <tr>
 <td>기존 전투 회귀</td>
 <td>Standalone·Dedicated 통과</td>
-<td></td>
 </tr>
 <tr>
 <td>기존 이동 회귀</td>
 <td>Standalone 통과</td>
-<td></td>
 </tr>
 <tr>
 <td>기본 서버 맵</td>
 <td>맵 인자 없이 Campaign 로드 후 정상 종료</td>
-<td></td>
 </tr>
 <tr>
 <td>화면 검사</td>
 <td>마을·도로·보스·승리 목표와 체력 표시 확인, 표지판 회전 수정</td>
-<td></td>
 </tr>
 </tbody>
 </table>

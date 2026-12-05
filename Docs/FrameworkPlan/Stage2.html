@@ -149,11 +149,11 @@ if (Box.Capture(Saved))
 </tbody>
 </table>
 <p>독립 검사에 복사한 KSICore와 KSIInventory 소스는 최종 원본과 바이트 단위로 일치한다. 두 모듈의 헤더·구현·Build.cs에는 CCL·전투·음식·환경 타입 참조가 없다. 재현 명령은 <code>Tools/Validation/run_framework_isolation.ps1 -Module KSICore</code>와 <code>-Module KSIInventory</code>다. 독립 프로젝트는 CCL 설정·맵·에셋을 복사하지 않는다. 확장 상태 복제는 <code>Tools/Validation/run_inventory_network.ps1</code>로 재현한다.</p>
-<p>최종 실행 검사는 빌드 종료 뒤 순서대로 수행했다. 빌드와 동시에 시작한 UI·이전 저장 검사에서는 게임 검사에 도달하기 전 엔진 시작 단계의 대기·시간 초과가 있어 성공 근거에서 제외했다. 소스 엔진을 공유하는 독립 빌드 뒤에는 UBT로 CCL 메타데이터를 복구했다. 이 최초 검사에는 패키징·패키지 실행을 포함하지 않았다. 다른 UE 버전, Iris 전환과 실제 두 번째 프로젝트의 장기 배포도 검증하지 않았다. 단계 3-4는 별도 검토 대상으로 유지한다.</p>
+<p>최종 실행 검사는 빌드 종료 뒤 순서대로 수행했다. 빌드와 동시에 시작한 UI·이전 저장 검사에서는 게임 검사에 도달하기 전 엔진 시작 단계의 대기·시간 초과가 있어 성공 근거에서 제외했다. 소스 엔진을 공유하는 독립 빌드 뒤에는 UBT로 CCL 메타데이터를 복구했다. 이 최초 검사에는 패키징·패키지 실행을 포함하지 않았다. 다른 UE 버전, Iris 전환과 실제 두 번째 프로젝트의 장기 배포도 검증하지 않았다. 단계 3-4는 별도 검토 대상으로 유지한다. 두 단계는 같은 날 마쳤다(<a href="Stage3.html#단계-3-구현과-검증">단계 3</a>, <a href="Stage4.html#단계-4-구현과-검증">단계 4</a>).</p>
 <h3 id="패키지-검증과-제출-범위">패키지 검증과 제출 범위</h3>
 <p>2026-10-12 Windows Development의 Game·Server 패키지 생성과 실행 검증을 완료했다. 상세 실행 결과, 남은 쿠킹 경고와 재현 명령은 <a href="../Packaging/Records.html#framework-분리-후-gameserver-패키지">Framework 분리 후 Game·Server 패키지</a>가 소유한다. 처음 패키지에서 발견한 화면용 글꼴의 서버 생성자 로딩을 수정한 뒤 프로젝트 생성·Editor 빌드·163개 자동 검사와 패키지 회귀를 다시 확인했다.</p>
 <p>제출 범위는 <code>KSICore</code>, <code>KSIInventory</code>, CCL 어댑터와 호출부, 모듈·리다이렉트 설정, 독립·복제·음식 검사 도구다. 분리의 기반으로 사용한 <a href="../ProgressionFoundation/Verification.html#2026-10-11-설계-후속-수정">코드 설계 후속 보완</a>의 장비 알림·카탈로그·음식/무기 서비스·선택적 시간 진행·표면 공유 발행본과 해당 회귀 도구도 함께 포함한다. 기존 <code>Guide.md</code>의 설계 초안 링크와 미추적 <code>CodeStructurePlan.md</code>는 이 제출에서 제외한다. 에셋은 수정하거나 재저장하지 않았다.</p>
-<p>독립 검사 뒤 공용 모듈 소스는 바뀌지 않았으며, 최종 패키지 검사에는 서버 생성자 보완까지 포함한다. 단계 3-4는 착수하지 않았다.</p>
+<p>독립 검사 뒤 공용 모듈 소스는 바뀌지 않았으며, 최종 패키지 검사에는 서버 생성자 보완까지 포함한다. 이 기록 시점에 단계 3-4는 착수하지 않았다.</p>
 <h3 id="당시-실행-근거의-출처">당시 실행 근거의 출처</h3>
 <p>위 표는 기존 검증의 결론·검사 범위·측정값을 정리한 기록이다. 파일명·소스 manifest·캡처·실행 자료의 원래 목록은 <a href="https://github.com/kang-sihwon/ccl8/blob/5eee908ac059031b099aabf0f84b2c6d0329b656/Docs/FrameworkPlan.md">로그 경로 정리 전 원문</a>에서 확인한다. 이번 문서 정리는 검사를 다시 실행했다는 뜻이 아니다.</p>
 </main></body></html>

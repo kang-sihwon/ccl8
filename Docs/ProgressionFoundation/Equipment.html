@@ -58,7 +58,7 @@
 </ul>
 <p>구현 위치는 <code>Source/CCL/Items/CCLItemFragments.h</code>, <code>CCLLoadoutComponent.cpp</code>, <code>Source/CCL/UI/SCCLInventoryWidget.cpp</code>다.</p>
 <h2 id="재설계-계약">재설계 계약</h2>
-<p>2026-11-19에 정한 목표 구조다. 구현 전이며 진행은 <a href="../Work/ItemRedesign.html">아이템 축 재설계 작업 지도</a>가 소유한다. 검토 과정과 대안은 <a href="ItemRedesign-2026-11-19.html">아이템 축 재설계 검토</a>에 있다.</p>
+<p>2026-11-19에 정한 목표 구조다. 2026-11-20에 단계 1(편집 객체)과 단계 2(Fragment 계층과 정의 재생성)를 구현했고, 손 입력과 능력 출처(단계 3)부터는 구현 전이다. 진행은 <a href="../Work/ItemRedesign.html">아이템 축 재설계 작업 지도</a>가 소유한다. 검토 과정과 대안은 <a href="ItemRedesign-2026-11-19.html">아이템 축 재설계 검토</a>에 있다.</p>
 <h3 id="fragment">Fragment</h3>
 <p>근거는 <a href="../decisions/0068-item-fragment-hierarchy.html">결정 68</a>이다. 모든 Fragment는 공용 루트 <code>FKSIItemFragmentData</code>를 상속하고 <code>Validate</code>, <code>GetInstanceStateType</code>, <code>ValidateState</code>를 필요한 만큼 재정의한다. 루트 이름은 바꾸지 않는다. 바꾸면 <code>CCLFrameworkMigrationTests.cpp</code>의 리다이렉트 표를 고쳐야 하는데, 공백 들여쓰기인 이 표는 한 줄만 바꿔도 <code>format</code> 검사가 표 전체의 재정렬을 요구하기 때문이다(2026-11-20 판단). 정의 클래스는 Fragment를 돌며 이 함수를 부를 뿐 종류를 알지 않는다.</p>
 <table>
