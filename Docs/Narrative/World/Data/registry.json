@@ -30,11 +30,11 @@
       "first_source": "Docs/decisions/0084-world-direction-and-pillars.html",
       "aliases": [],
       "relations": [],
-      "truth": "재능은 원리가 다른 일곱 갈래(마법, 기, 신성·암흑, 주술, 정령, 변신, 정신)이고, 원리가 같은 것은 하위 유파로 둔다",
+      "truth": "재능은 원리가 다른 일곱 갈래(마법, 기, 신성, 주술, 정령, 변신, 정신)이고, 원리가 같은 것은 하위 유파로 둔다. 흑마법은 마법 갈래의 유파다",
       "beliefs": [],
       "reveal": null,
       "locked": true,
-      "lock_decision": 84
+      "lock_decision": 87
     },
     {
       "id": "TRM-0002",

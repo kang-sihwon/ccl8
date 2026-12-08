@@ -22,9 +22,9 @@
 <h2 id="방법">방법</h2>
 <ul>
 <li><strong>스킬:</strong> novel-writer(큰 흐름), power-system-designer(원리표, 상성, 대응표), mythology-creator(핵심 질문, 창세, 신, 대재앙) / worldbuilding-studio(역사·사회 인과, P5로 넘길 시대·사건 후보), game-designer-assistant(전투 기둥 정합, 수치 제외), ccl8-narrative(절차), ccl8-docs(결정·지도). 기술 고증이 막히면 reference-research를 쓴다. 근거 조사는 P2b의 <a href="../../Narrative/Research/2026-12-03-magic-system-design.html">하드 마법 설계 방법</a>과 <a href="../../Narrative/Research/2026-12-03-technology-precedents.html">판타지 속 과학 기술 전례</a>다.</li>
-<li><strong>순서:</strong> 세계 원리 grilling 1라운드 → 큰 흐름 grilling → 큰 흐름에 맞춘 재능·기술 grilling → 초안(큰 흐름 후보 포함) → 독립 검토 → 사용자 승인 → 결정 87 → 정본 반영</li>
+<li><strong>순서:</strong> 세계 원리 grilling 1라운드 → 큰 흐름 grilling → 큰 흐름에 맞춘 재능·기술 grilling → 초안(큰 흐름 후보 포함) → 독립 검토 → 사용자 승인 → <a href="../../decisions/0087-talent-branch-wording-p4-first.html">결정 87</a>(P4 1차: 재능 갈래 문구)과 결정 88 → 정본 반영</li>
 <li><strong>초안:</strong> <code>Docs/Narrative/Drafts/2026-12-01-world-bible/</code>에 우주론, 재능, 기술 세 파일. 칸마다 확정·후보·가정을 표시하고, 이름은 모두 "임시: …"로 둔다. 사건과 시대는 P5의 연표 후보로만 표시한다.</li>
-<li><strong>산출물:</strong> 초안 셋, 독립 검토 기록, 결정 87, Cosmology·Powers의 확정 절, <code>powers.json</code>의 TAL·SCH·TEC 항목</li>
+<li><strong>산출물:</strong> 초안 셋, 독립 검토 기록, 결정 87(1차)과 결정 88, Cosmology·Powers의 확정 절, <code>powers.json</code>의 TAL·SCH·TEC 항목</li>
 <li><strong>검증:</strong> <a href="Principles.html#검증">공통 검증</a>, <code>node Tools/Agent/lore.cjs check</code>, 점검표의 피할 조합과 점검 질문 대조</li>
 </ul>
 
@@ -45,7 +45,7 @@
 </table>
 
 <h3 id="순서와-깊이-변경">순서와 깊이 변경</h3>
-<p>2026-12-04 사용자가 두 가지를 정했다. 결정 84는 소설 기획을 P4~P6 뒤에 두었으므로 이 변경은 결정 87에 적는다.</p>
+<p>2026-12-04 사용자가 두 가지를 정했다. 결정 84는 소설 기획을 P4~P6 뒤에 두었으므로 이 변경은 결정 88에 적는다.</p>
 <ul>
 <li><strong>큰 흐름 먼저:</strong> 세부 표보다 이야기의 큰 흐름이 먼저다. P4 안에서 큰 흐름 후보를 잡고, 그 흐름이 쓰는 갈래와 기술만 깊게 채운다. 세부 소설 기획은 원래 자리에 남는다.</li>
 <li><strong>장르 관습 기본값:</strong> 재능 갈래는 판타지 장르에서 흔히 쓰는 모습을 그대로 쓰고, 달라지는 점만 정한다. 역사에 따른 변화는 P5에서 정한다. 특정 작품의 고유 이름과 설정 조합은 가져오지 않는다.</li>
@@ -81,8 +81,11 @@
 </table>
 
 <h4 id="기술과-경지-비교">기술과 경지 비교</h4>
-<p>체계는 <a href="../../Narrative/Drafts/2026-12-01-world-bible/2026-12-05-power-tiers-draft.html">경지·계급 체계 초안</a>이 소유한다. 2026-12-05 사용자가 기술 경계를 바꿨다. 몸을 단련해도 총알은 못 막으므로 이야기 시점의 총과 수류탄도 하급은 쉽게 이긴다. 1라운드 Q7의 "개인으로 하위와 겨우 대등"을 고치며 결정 87에 적는다.</p>
+<p>체계는 <a href="../../Narrative/Drafts/2026-12-01-world-bible/2026-12-05-power-tiers-draft.html">경지·계급 체계 초안</a>이 소유한다. 2026-12-05 사용자가 기술 경계를 바꿨다. 몸을 단련해도 총알은 못 막으므로 이야기 시점의 총과 수류탄도 하급은 쉽게 이긴다. 1라운드 Q7의 "개인으로 하위와 겨우 대등"을 고치며 결정 88에 적는다.</p>
 
 <h2 id="산출물">산출물</h2>
-<p>아직 없다.</p>
+<ul>
+<li><a href="../../decisions/0087-talent-branch-wording-p4-first.html">결정 87</a>(P4 1차, 2026-12-08): 재능 일곱 갈래의 셋째 갈래를 신성으로 바꾸고 암흑을 마법 갈래 안의 흑마법 유파로 옮겼다. 주술은 네 유파이고 유전 표식은 두지 않는다. 그래서 <a href="#grilling-기록">grilling 기록</a>의 Q2와 Q3에 나오는 "암흑"은 악마와 계약한 흑마법사로 읽는다. 표의 답은 답한 날의 기록이라 고치지 않는다.</li>
+<li>남은 P4 결론은 결정 88에서 정한다.</li>
+</ul>
 </main></body></html>
