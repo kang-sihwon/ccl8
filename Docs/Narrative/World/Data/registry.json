@@ -45,11 +45,11 @@
       "first_source": "Docs/decisions/0084-world-direction-and-pillars.html",
       "aliases": [],
       "relations": [],
-      "truth": "기술은 재능 갈래가 아니라 재능 전체와 맞서는 별도 축이고, 재능과 무관한 순수 과학이다",
+      "truth": "기술은 재능 갈래가 아니라 재능 전체와 맞서는 별도 축이고, 재능 없이 공부로 익히는 지식이다. 마석 술식을 포함하고 재능자의 몸과 그릇의 힘을 연료로 쓰지 않는다",
       "beliefs": [],
       "reveal": null,
       "locked": true,
-      "lock_decision": 84
+      "lock_decision": 88
     },
     {
       "id": "TRM-0003",
